@@ -1,0 +1,49 @@
+paper_claim	paper_lines	lean_declaration	scope_class	scope_notes
+Theorem 1.1(1)-(2): Zariski density and open balls for closed curves	268-274		NOT-FORMALIZED	Not formalized: character varieties, reductive group schemes over Z and compact real forms are not in Lean's library (Mathlib).
+Theorem 1.1: 4 phi(2 M_G) <= 8 d_G^2 for M_G = 2 d_G^2	269	RedChar.thm_1_1_degree_bound	UNCONDITIONAL	The arithmetic inequality only, for every natural number d. The field-degree bound [L:Q] <= 4 phi(2 M_G) is not formalized.
+Section 1.1, Section 3.2, Proposition 7.2: E_1 = Q(sqrt 2, sqrt(1+sqrt 2), i) is octic	276-280, 442, 1254	RedChar.sec3_2_E1_degree	UNCONDITIONAL	The degree of the subfield of C generated over Q by sqrt 2, sqrt(1+sqrt 2) and i is 8.
+Theorem 1.2: punctured curves	282-288		NOT-FORMALIZED	Not formalized: relative character varieties are not in Lean's library.
+Theorem 1.3: genus one, abelian varieties, products and fibrations	290-297		NOT-FORMALIZED	Not formalized: character varieties of higher-dimensional varieties are not in Lean's library.
+Lemma 2.1: central Z-isogeny lifting and component bijection	350-363		NOT-FORMALIZED	Not formalized: needs reductive group schemes and character varieties.
+Eq. (10): |P^vee / Q^vee| = det(A)	383-386	RedChar.eq_10_index	UNCONDITIONAL	For every integer matrix A with det(A) != 0, the index of Z^r in {v in Q^r : A v in Z^r} is |det(A)|. The identification with |Z(G)| is not formalized.
+Lemma 3.1: Chevalley involution theta and compact real form K	402-413		NOT-FORMALIZED	Not formalized: Chevalley group schemes and their pinnings are not in Lean's library.
+Proposition 3.2(1): density of U_1(E/F)^s	451	RedChar.prop_3_2_1_dense	UNCONDITIONAL	Euclidean density in (S^1)^s of U^s for any subgroup U of S^1 containing a point of infinite order. The rank formula rk U_1(E/F) = r_2(F) and the existence of the unit are not formalized.
+Proposition 3.2(1): Zariski density in (C^x)^s	451	RedChar.prop_3_2_1_zariski	UNCONDITIONAL	A polynomial in s variables vanishing at all s-tuples of powers of a nonzero z of infinite order is zero. The rank formula and the existence of the unit are not formalized.
+Proposition 3.2(1): rk U_1(E/F) = r_2(F)	451, 459-463		NOT-FORMALIZED	Not formalized: the rank of relative norm-one unit groups.
+Proposition 3.2(2): T(mu_2M) and the Tits group lie in Gamma	452		NOT-FORMALIZED	Not formalized: needs the Chevalley group G(O_E) and the involution theta.
+Proposition 3.2(3), proof: a^2 + b^2 = 1, R(w), D(w) in SL_2, theta(R) = R, theta(D) = D^-1	466-478	RedChar.prop_3_2_3_rotation	UNCONDITIONAL	Over any field with 2 != 0 and i^2 = -1, for any w != 0, with theta(g) = (g^T)^-1.
+Proposition 3.2(3), proof: sigma(a) = a, sigma(b) = b, sigma(R) = R, sigma(D) = D^-1	470-478	RedChar.prop_3_2_3_sigma	UNCONDITIONAL	For any ring endomorphism sigma of a field with 2 != 0, i^2 = -1 and w != 0, with sigma(i) = -i and sigma(w) = w^-1.
+Proposition 3.2(3), proof: a and b have no denominators	469-470	RedChar.prop_3_2_3_integral	UNCONDITIONAL	For any subring O containing i of a field with 2 != 0 and i^2 = -1, when w = 1 + 2x and w^-1 = 1 + 2y with x, y in O.
+Proposition 3.2(3), proof: iota(a) = cos theta, iota(b) = sin theta	480	RedChar.prop_3_2_3_cos_sin	UNCONDITIONAL	For w = e^{i theta}, theta real.
+Proposition 3.2(3): iota(Gamma) is Euclidean-dense in K	453		NOT-FORMALIZED	Not formalized: closed subgroups and Lie algebras of compact Lie groups K are not available in the needed form.
+Lemma 3.3, proof: s_alpha_k(alpha_j^vee) = alpha_j^vee - A_kj alpha_k^vee	499	RedChar.sec3_3_simpleRefl_coroot	UNCONDITIONAL	The definition of the simple reflection on coroot coordinates, checked on basis vectors.
+Lemma 3.3: c_Cox = -(I + U)^-1 (I + L)	490-496	RedChar.lem_3_3_coxeter_matrix	UNCONDITIONAL	For every integer matrix A with diagonal entries 2.
+Lemma 3.3, eq. (21): I - c_Cox = (I + U)^-1 A	490-496	RedChar.lem_3_3_cartan_factor	UNCONDITIONAL	For every integer matrix A (no condition on the diagonal).
+Lemma 3.3: det(I - c_Cox) = det(A)	490-496	RedChar.lem_3_3_det	UNCONDITIONAL	For every integer matrix A.
+Lemma 3.3: (I - c_Cox)^-1 = A^-1 (I + U) in (1/d) M_r(Z)	490-496	RedChar.lem_3_3_inverse	UNCONDITIONAL	For every integer matrix A with det(A) != 0: invertibility over Q, the inverse formula, and det(A) (I - c_Cox)^-1 = adj(A) (I + U).
+Proposition 3.4(1): h in (1/(N d^2)) Q^vee in (1/(2M)) Q^vee	513	RedChar.prop_3_4_1_seed	UNCONDITIONAL	Also t_0 = exp(2 pi i h) has order dividing 2M. The inclusion t_0 in Gamma uses Proposition 3.2(2), which is not formalized.
+Proposition 3.4(2): [t_0, n_cCox] = c_tot	514	RedChar.prop_3_4_2_commutator	PROVED-GIVEN	Proved for any group G with a homomorphism from T(C) = (C^x)^r and an element n whose conjugation acts on T(C) as c_Cox; that action of the Tits lift is the explicit hypothesis hn (Section 3.1, [Con14]).
+Proposition 3.4(2), type A complex-matrix identity in SL_{r+1}(C), with the lifts n_alpha(1) of Section 3.1	391-399, 514, 521-523	RedChar.prop_3_4_2_typeA	UNCONDITIONAL	For every r: an injective diagonal torus map and the lifts n_alpha_j(1) in SL_{r+1}(C), given by explicit matrices; conjugation by n_cCox = n_alpha_1(1) ... n_alpha_r(1) acts on the torus as c_Cox, and [t_0, n_cCox] = exp(2 pi i v) for every v in Q^r. No hypothesis. Membership in Gamma is not addressed.
+Proposition 3.4(3): t^{c_Cox} = 0	515	RedChar.prop_3_4_3_no_fixed	UNCONDITIONAL	Over any field of characteristic zero, for every integer matrix A with det(A) != 0.
+Lemma 3.3, proof, for root systems: s_alpha_k acts on coroot coordinates by simpleRefl	499-501	RedChar.sec3_3_coreflection	UNCONDITIONAL	For every crystallographic root pairing in Mathlib over a field of characteristic zero, with a base and an ordering of its simple roots; A is Mathlib's Cartan matrix of the base.
+Section 3.3, for root systems: c_Cox = s_alpha_1 ... s_alpha_r acts by coxeter A	485-488	RedChar.sec3_3_coxeter_action	UNCONDITIONAL	Same setting: the ordered product of Mathlib's coreflections acts on coroot coordinates by the matrix coxeter A.
+Lemma 3.3 and eq. (10), for root systems: det(I - c_Cox) = det(A) != 0	383-386, 490-496	RedChar.lem_3_3_root_system_det	UNCONDITIONAL	For every finite crystallographic root system in Mathlib over a field of characteristic zero.
+Proposition 3.4(3), for root systems: t^{c_Cox} = 0	515, 524	RedChar.prop_3_4_3_root_system	UNCONDITIONAL	For every finite crystallographic root system in Mathlib: the Coxeter element fixes no nonzero vector of the coroot space N.
+Proposition 3.4(3): Z_K(t_0, n_cCox) is finite when z_k(t_0) = t	515		NOT-FORMALIZED	Not formalized: centralizers in compact Lie groups.
+Theorem 3.5: genus one	655-661		NOT-FORMALIZED	Not formalized: character varieties.
+Theorem 4.1: universal root-pole transversality	697-708		NOT-FORMALIZED	Not formalized: compact Lie groups and their character gradients.
+Remark 4.2: SU(3) counterexample to [PX00, Lemma 2.1.34]	917-921		NOT-FORMALIZED	Not formalized: real dimensions of subsets of SU(3).
+Lemma 4.3: minimal adjoint-orbit dimension and Cartan transversality	923-929		NOT-FORMALIZED	Not formalized: adjoint orbits of compact Lie groups.
+Proposition 4.4: local density transfer for Goldman flows	958-968		NOT-FORMALIZED	Not formalized: Goldman twist flows.
+Theorem 5.1: nonempty open ball in S_c	994-996		NOT-FORMALIZED	Not formalized: character varieties.
+Lemma 5.2: upstairs real-form Zariski density	1067-1069		NOT-FORMALIZED	Not formalized: character varieties.
+Proposition 6.1: irreducibility and dimension for g >= 2	1095-1101		NOT-FORMALIZED	Not formalized: relative representation varieties.
+Lemma 6.3: injectivity of Lambda at the exhibited pair	1119-1138	RedChar.lem_6_3_injective	PROVED-GIVEN	For linear isometries of a real inner product space and two subspaces with zero intersection, given as explicit hypotheses the fixed-space facts that the proof uses for the pair (A(eps), B): Ad_C and Ad_CA fix t_A, fixed vectors of Ad_B^-1 lie in t_B, fixed vectors of Ad_CA lie in t_A. Lean proves injectivity exactly, without the limiting argument.
+Lemma 6.3: injectivity on a nonempty Zariski-open subset of K x K	1119-1125		NOT-FORMALIZED	Not formalized: the construction of the pair (Lemma 4.3) and the Zariski-open locus.
+Theorem 6.4: punctured curves	1141-1143		NOT-FORMALIZED	Not formalized: character varieties.
+Corollary 7.1: abelian varieties, products, split fibrations	1218-1225		NOT-FORMALIZED	Not formalized: character varieties.
+Proposition 7.2, eq. (71): 4 phi(4 d^2) <= 8 d^2 and 2 phi(4 d^2) <= 4 d^2	1249-1251	RedChar.prop_7_2_bounds	UNCONDITIONAL	The arithmetic inequalities only, for every natural number d.
+Proposition 7.2: degrees 8, 16, 48, 64 at d_G = 1, 2, 3, 4	1254-1257, 1262	RedChar.prop_7_2_values	UNCONDITIONAL	The values 4 phi(4), 2 phi(16), 4 phi(36), 2 phi(64) only.
+Proposition 7.2 with eq. (10): d = det(A) for G_2, F_4, E_8, E_7, E_6	1254-1256	RedChar.prop_7_2_det_exceptional	UNCONDITIONAL	det of Mathlib's Cartan matrices: 1 for G_2, F_4, E_8; 2 for E_7; 3 for E_6.
+Proposition 7.2 with eq. (10): d = det(A) for types A, B, C, D	1255, 1257	RedChar.prop_7_2_det_classical	UNCONDITIONAL	det of Mathlib's rank-n Cartan matrices: n + 1 for A; 2 for B and C (n >= 1); 4 for D (n >= 2).
+Proposition 7.2, eq. (71), and eq. (16): exact degree [E:Q]	436-438, 1249-1251, 1261-1262		NOT-FORMALIZED	Not formalized: the degree of the field E = F(zeta_2M) of Section 3.2 for general M.

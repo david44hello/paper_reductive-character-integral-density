@@ -1,0 +1,1466 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,positioning,calc}
+\usepackage{xurl}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,pdftitle={Coccia--Litt's (2025) Conjecture Is True for Closed Curves Across All Nine Symmetry Families},pdfauthor={Dave Goel}]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openquestion}{Open Question}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\sat}{sat}
+\DeclareMathOperator{\htroot}{ht}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Mod}{Mod}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\PSp}{PSp}
+\DeclareMathOperator{\Spin}{Spin}
+\DeclareMathOperator{\Ugrp}{U}
+\DeclareMathOperator{\Rep}{Rep}
+
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\bG}{\mathbb{G}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\fg}{\mathfrak{g}}
+\newcommand{\fk}{\mathfrak{k}}
+\newcommand{\ft}{\mathfrak{t}}
+\newcommand{\fh}{\mathfrak{h}}
+\newcommand{\fl}{\mathfrak{l}}
+\newcommand{\fz}{\mathfrak{z}}
+\newcommand{\fsu}{\mathfrak{su}}
+\newcommand{\fsl}{\mathfrak{sl}}
+\newcommand{\git}{\mathbin{/\!/}}
+
+\title[Integral Points in Reductive Character Varieties]{Coccia--Litt's (2025) Conjecture Is True for Closed Curves Across All Nine Symmetry Families}
+\author{Dave Goel}
+\subjclass[2020]{Primary 14D20, 20G30; Secondary 14G05, 22E46, 53D30}
+\keywords{Character varieties, Betti moduli spaces, integral points, Chevalley group schemes, Goldman twist flows, Coxeter elements, Zariski density}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 16, 2026. This version: December 16, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove Coccia and Litt's potential integral density conjecture for every smooth projective curve $X$ of genus $g \ge 1$ and every connected reductive Chevalley group scheme $G/\bZ$, across all nine Killing--Cartan types and all components. Representations $\pi_1(X) \to G(\cO_L)$ over one explicit genus-independent number field $L$, whose degree is bounded solely in terms of the root system of $G$ (a fixed octic field for every simply connected group), are Zariski-dense in every complex component and dense in a nonempty open subset of every compact component. The same method covers punctured curves of genus $g \ge 3$ and balanced genus $2$ with quasi-unipotent or compact-realizable semisimple boundary data (yielding the full reduced fiber when all boundary classes are regular semisimple). A separate algebraic descent settles all complex abelian varieties, and an explicit $\SU(3)$ example refutes an auxiliary lemma of Pickrell and Xia. Elementary steps of the proofs are verified in Lean.\footnotemark
+\end{abstract}
+\footnotetext{Parts of the proofs are formalized in Lean~4; Theorems~1.1--1.3 themselves remain outside the formalization. The formalization was checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. It covers Lemma~3.3, the lattice index in~(10), the Cartan determinants, the seed denominator, torsion and fixed-vector calculations in Proposition~3.4, the matrix identities and density of powers given a point of infinite order in Proposition~3.2, the octic degree, and the totient bounds. The commutator calculation assumes the lift's action on the torus, which is proved explicitly for complex special linear groups; membership in the arithmetic subgroup lies outside the formalization. The injectivity step of Lemma~6.3 assumes the fixed-space conditions at the exhibited pair. Lean source: \url{https://github.com/david44hello/paper_reductive-character-integral-density/tree/v1.08/lean}}
+
+\section{Introduction}\label{sec:intro}
+
+Let $Y$ be a smooth connected complex algebraic variety admitting a smooth projective compactification $\overline{Y}$ with simple normal crossings divisor $D = \overline{Y} \setminus Y = \bigcup_{j=1}^n D_j$. Let $G/\bZ$ be a Chevalley group scheme over $\bZ$, that is, a smooth affine group scheme with connected reductive fibers admitting a fiberwise maximal $\bZ$-torus $T \subset G$ (which is split over $\bZ$ by Minkowski's theorem; see~\cite[Definition~5.1.1]{Con14}). The representation scheme $\Hom(\pi_1(Y), G)$ is affine of finite presentation over $\bZ$, and we define the integral $G$-character variety of $Y$ as its categorical conjugation quotient
+\begin{equation}\label{eq:char-var}
+X_G(Y) := \Hom(\pi_1(Y), G) \git_\bZ G = \Spec \bZ[\Hom(\pi_1(Y), G)]^G.
+\end{equation}
+We write $\chi_G : G \to G \git_{\ad} G := \Spec \bZ[G]^G$ for the adjoint quotient morphism. When $D \neq \emptyset$, small meridians $\gamma_j \in \pi_1(Y)$ around $D_j$ induce the boundary morphism $p_D : X_G(Y) \to (G \git_{\ad} G)^n$ over $\bZ$. For a number field $K_0 \subset \bC$ and an integral tuple $C = (C_1,\dots,C_n) \in (G \git_{\ad} G)(\cO_{K_0})^n$, the relative character variety is the fiber $X_{G,C}(Y) := p_D^{-1}(C)$ over $\cO_{K_0}$.
+
+Simpson's integrality conjecture for rigid local systems~\cite[p.~9]{Sim92} led to several arithmetic breakthroughs: Esnault--Groechenig~\cite[Theorem~1.1]{EG18} for cohomologically rigid local systems with finite determinant and quasi-unipotent local monodromy, Klevdal--Patrikis~\cite[Theorem~1.2]{KP22} for $G$-cohomologically rigid local systems, de Jong--Esnault~\cite[Theorem~1.1]{dJE24} for $\ell$-adic companions, and Litt's potential density question for $\GL_r$-Betti moduli~\cite[Question~5.4.3]{Lit24}. Coccia and Litt~\cite[Conjecture~1.1.1]{CL25} formulated the general potential integral density conjecture: for any Chevalley group $G/\bZ$ and integral boundary data $C$ over $\cO_{K_0}$, there should exist a finite extension $L/K_0$ such that $X_{G,C}(Y)(\cO_L)$ is Zariski-dense in $X_{G,C}(Y)_\bC$.
+
+Previously, potential integral density was known for type-$A_1$ groups ($\SL_{2,\bZ}$ and $\PGL_{2,\bZ}$) on arbitrary smooth quasi-projective varieties by Coccia--Litt~\cite[Theorem~1.1.2]{CL25}, via trace coordinates for rank-two local systems and mapping class group dynamics. It was also proved for $\SL_r$ on smooth curves with arbitrary quasi-unipotent Jordan boundary data by a rank-induction proof using filtered free-module local systems and Dehn-twist submersions~\cite[Theorem~1.1]{Ope26}. All eight remaining Killing--Cartan families ($B_n, C_n, D_n, G_2, F_4, E_6, E_7, E_8$), non-simply-connected type $A_n$ ($n \ge 2$), and abelian varieties beyond type $A_1$ stayed open.
+
+In this paper we give a uniform Lie-theoretic proof that works simultaneously for every connected reductive Chevalley group $G/\bZ$ across all nine Killing--Cartan types (Figure~\ref{fig:landscape} and Table~\ref{tab:landscape}). We settle Coccia--Litt's Conjecture~1.1.1 in full for all closed curves of genus $g \ge 1$ across every connected component (genus $g = 0$ is trivial since $\pi_1(\bP^1) = 1$ and $X_G(\bP^1) = \Spec \bZ$). For punctured curves with quasi-unipotent or compact-realizable semisimple boundary classes, we prove the result for all $g \ge 3$ and balanced $g = 2$; this covers the full reduced fiber $X_{G,C}(\Sigma_{g,n})_{\bC,\mathrm{red}}$ when every $C_j$ is regular semisimple, whereas non-regular boundary classes with nontrivial unipotent monodromy outside $\SL_r$ remain open. Finally, by an independent algebraic descent argument (Corollary~\ref{cor:higher-dim}), we prove potential integral density across every irreducible component for all complex abelian varieties.
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, scale=0.89, transform shape]
+\definecolor{priorBlue}{RGB}{5,150,105}
+\definecolor{priorBlueFill}{RGB}{209,250,229}
+\definecolor{openGray}{RGB}{214,221,230}
+\definecolor{openGrayHatch}{RGB}{148,163,184}
+\definecolor{openGrayText}{RGB}{17,24,39}
+\definecolor{provedGreen}{RGB}{21,128,61}
+\definecolor{provedFill}{RGB}{134,239,172}
+\definecolor{provedPartialFill}{RGB}{187,247,208}
+
+\begin{scope}[yshift=5.80cm]
+  \node[anchor=west, font=\footnotesize\bfseries] at (0, 3.38)
+    {(a) Previously known (Coccia--Litt 2025~\cite{CL25}; $\SL_r$ curves 2026~\cite{Ope26})};
+
+  \foreach \yy/\rlbl in {2.73/{Closed $g=1$}, 1.95/{Closed $g\ge 2$}, 1.17/{Punctured $\Sigma_{g,n}$}, 0.39/{Abelian $A$ ($\dim \ge 1$)}} {
+    \node[anchor=east, font=\scriptsize] at (2.70, \yy) {\rlbl};
+  }
+
+  \fill[openGray] (2.8,0) rectangle (14.44,3.12);
+  \fill[pattern=north east lines, pattern color=openGrayHatch!65] (4.14,0) rectangle (14.44,3.12);
+  \fill[priorBlueFill] (2.8,0) rectangle (4.14,3.12);
+  \draw[priorBlue, line width=0.95pt] (2.8,0) rectangle (4.14,3.12);
+  \fill[priorBlueFill] (4.14,0.78) rectangle (5.48,3.12);
+  \draw[priorBlue, line width=0.85pt, densely dashed] (4.14,0.78) rectangle (5.48,3.12);
+
+  \draw[black!45, line width=0.45pt] (4.14,0) -- (4.14,3.12);
+  \draw[black!45, line width=0.45pt] (5.48,0) -- (5.48,3.12);
+  \foreach \col in {1,...,7} {
+    \pgfmathsetmacro{\cx}{5.48 + \col * 1.12}
+    \draw[black!40, line width=0.4pt] (\cx,0) -- (\cx,3.12);
+  }
+  \foreach \row in {1,2,3} {
+    \pgfmathsetmacro{\ry}{\row * 0.78}
+    \draw[black!40, line width=0.4pt] (2.8,\ry) -- (14.44,\ry);
+  }
+  \draw[line width=0.65pt, black!80] (2.8,0) rectangle (14.44,3.12);
+
+  \node[anchor=north, font=\scriptsize\bfseries] at (3.47, -0.06) {$A_1$};
+  \node[anchor=north, font=\scriptsize\bfseries] at (4.81, -0.06) {$A_{n\ge 2}$};
+  \foreach \i/\lbl in {0/{$B_n$},1/{$C_n$},2/{$D_n$},3/{$G_2$},4/{$F_4$},5/{$E_6$},6/{$E_7$},7/{$E_8$}} {
+    \pgfmathsetmacro{\cx}{5.48 + (\i + 0.5) * 1.12}
+    \node[anchor=north, font=\scriptsize\bfseries] at (\cx, -0.06) {\lbl};
+  }
+
+  \foreach \yy in {2.73,1.95,1.17,0.39} {
+    \node[font=\tiny\bfseries, text=priorBlue!85!black] at (3.47, \yy) {\cite{CL25}};
+  }
+  \foreach \yy in {2.73,1.95,1.17} {
+    \node[font=\tiny\bfseries, text=priorBlue!85!black] at (4.81, \yy) {$\SL_r$ only};
+  }
+  \node[font=\tiny\bfseries, text=openGrayText] at (4.81, 0.39) {? OPEN};
+  \node[font=\scriptsize\bfseries, text=openGrayText, fill=openGray, align=center, inner sep=3pt] at (9.96, 1.56)
+    {? OPEN across all eight classical ($B_n, C_n, D_n$)\\and exceptional ($G_2, F_4, E_6, E_7, E_8$) Lie families};
+\end{scope}
+
+\begin{scope}[yshift=0.45cm]
+  \node[anchor=west, font=\footnotesize\bfseries] at (0, 4.18)
+    {(b) This paper (Theorems~\ref{thm:closed}--\ref{thm:abelian}): uniform Chevalley proof across all nine Lie types};
+  \node[anchor=east, font=\tiny, text=provedGreen!85!black, align=right] at (2.70, 3.48)
+    {$d = |Z(\widetilde{G})|$\\closed $[L:\bQ]$};
+
+  \fill[provedFill] (2.8,0) rectangle (14.44,3.12);
+  \fill[provedPartialFill] (4.14,0.78) rectangle (14.44,1.56);
+  \draw[provedGreen!45, line width=0.4pt] (4.14,0) -- (4.14,3.12);
+  \draw[provedGreen!45, line width=0.4pt] (5.48,0) -- (5.48,3.12);
+  \foreach \col in {1,...,7} {
+    \pgfmathsetmacro{\cx}{5.48 + \col * 1.12}
+    \draw[provedGreen!45, line width=0.4pt] (\cx,0) -- (\cx,3.12);
+  }
+  \foreach \row in {1,2,3} {
+    \pgfmathsetmacro{\ry}{\row * 0.78}
+    \draw[provedGreen!45, line width=0.4pt] (2.8,\ry) -- (14.44,\ry);
+  }
+  \draw[priorBlue, line width=1.05pt] (2.83,0.03) rectangle (4.11,3.09);
+  \draw[priorBlue, line width=0.95pt, densely dashed] (4.17,0.81) rectangle (5.45,3.09);
+  \draw[provedGreen, line width=0.95pt] (2.8,0) rectangle (14.44,3.12);
+
+  \foreach \yy/\rlbl in {2.73/{Closed $g=1$}, 1.95/{Closed $g\ge 2$}, 1.17/{Punctured $\Sigma_{g,n}$}, 0.39/{Abelian $A$ ($\dim \ge 1$)}} {
+    \node[anchor=east, font=\scriptsize] at (2.70, \yy) {\rlbl};
+  }
+
+  \node[anchor=south, font=\tiny, text=provedGreen!85!black, align=center] at (3.47, 3.16) {$2$\\$16$};
+  \node[anchor=north, font=\scriptsize\bfseries] at (3.47, -0.06) {$A_1$};
+  \node[anchor=south, font=\tiny, text=provedGreen!85!black, align=center] at (4.81, 3.16) {$n{+}1$\\$\le 8(n{+}1)^2$};
+  \node[anchor=north, font=\scriptsize\bfseries] at (4.81, -0.06) {$A_{n\ge 2}$};
+
+  \foreach \i/\lbl/\dlbl/\flbl in {
+    0/{$B_n$}/{$2$}/{$16$},
+    1/{$C_n$}/{$2$}/{$16$},
+    2/{$D_n$}/{$4$}/{$64$},
+    3/{$G_2$}/{$1$}/{\textbf{8}},
+    4/{$F_4$}/{$1$}/{\textbf{8}},
+    5/{$E_6$}/{$3$}/{$48$},
+    6/{$E_7$}/{$2$}/{$16$},
+    7/{$E_8$}/{$1$}/{\textbf{8}}} {
+    \pgfmathsetmacro{\cx}{5.48 + (\i + 0.5) * 1.12}
+    \node[anchor=south, font=\tiny, text=provedGreen!85!black, align=center] at (\cx, 3.16) {\dlbl\\\flbl};
+    \node[anchor=north, font=\scriptsize\bfseries] at (\cx, -0.06) {\lbl};
+  }
+
+  \foreach \yy in {2.73,1.95,1.17,0.39} {
+    \node[font=\tiny\bfseries, text=priorBlue!85!black] at (3.47, \yy) {\cite{CL25}};
+  }
+  \node[font=\tiny\bfseries, text=provedGreen!85!black, align=center] at (4.81, 2.73) {all\\[-1pt]comp.};
+  \node[font=\tiny\bfseries, text=provedGreen!85!black, align=center] at (4.81, 1.95) {all\\[-1pt]comp.};
+  \node[font=\tiny\bfseries, text=provedGreen!85!black, align=center] at (4.81, 1.17) {semi-\\[-1pt]simple};
+  \node[font=\tiny\bfseries, text=provedGreen!85!black] at (4.81, 0.39) {Proved};
+
+  \node[font=\scriptsize\bfseries, text=provedGreen!85!black, fill=provedFill, align=center, text width=8.3cm, inner sep=2pt] at (9.96, 2.34)
+    {PROVED: Zariski-dense $\cO_L$-points \& open ball\\in every component (Theorems~\ref{thm:closed}, \ref{thm:g1})};
+  \node[font=\scriptsize\bfseries, text=provedGreen!85!black, align=center, inner sep=0.5pt] at (9.96, 1.17)
+    {PROVED: Quasi-unipotent / compact semisimple\\[-1pt]($g\ge 3$ or balanced $g=2$; Theorem~\ref{thm:punctured})};
+  \node[font=\scriptsize\bfseries, text=provedGreen!85!black, fill=provedFill, align=center, text width=8.3cm, inner sep=1.5pt] at (9.96, 0.39)
+    {PROVED: Every component of $X_G(A)_\bC$ (Theorem~\ref{thm:abelian})};
+
+  \fill[openGray!55, rounded corners=1.5pt] (2.8, -1.16) rectangle (14.44, -0.50);
+  \draw[openGrayText!75, line width=0.5pt, rounded corners=1.5pt] (2.8, -1.16) rectangle (14.44, -0.50);
+  \node[font=\tiny, text=black!88, align=center, inner ysep=3.5pt] at (8.62, -0.83)
+    {\textbf{Open frontier:} non-regular unipotent boundary outside $\SL_r$;\\punctured $g \in \{0, 1\}$ and unbalanced $g = 2$; non-compact eigenvalues};
+\end{scope}
+\end{tikzpicture}
+\caption{Potential integral density for reductive $G$-character varieties across all nine Killing--Cartan Lie families. \textbf{(a)}~Previously known results cover $A_1$~\cite{CL25} and $\SL_r$ on curves~\cite{Ope26}, while all eight other families, non-simply-connected $A_{n\ge 2}$, and abelian varieties beyond $A_1$ stayed open (hatched gray). \textbf{(b)}~In this paper (Theorems~\ref{thm:closed}--\ref{thm:abelian}) we settle all nine families uniformly with genus-independent closed-curve field degrees $[L:\bQ]\le 8d_G^2$ (the octic field $E_1$ of degree~$8$ works for every simply connected group). Lighter green marks the quasi-unipotent or compact semisimple punctured regime (full reduced fiber when regular semisimple), with prior regions outlined.}
+\label{fig:landscape}
+\end{figure}
+
+\begin{table}[t!]
+\centering
+\caption{Coverage of Coccia--Litt's potential integral density conjecture across all nine Killing--Cartan Lie types ($d = |Z(\widetilde{G})| = \det(I - c_{\mathrm{Cox}})$; the closed-curve field $L = E$ of Theorem~\ref{thm:closed} and \S\ref{subsec:sl2-density} has degree $[L:\bQ]$ independent of genus $g$).}
+\label{tab:landscape}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lclll@{}}
+\toprule
+Lie type & $d = |Z(\widetilde{G})|$ & Prior status & This paper (closed / punctured / abelian) & Closed $[L:\bQ]$ (all / sc) \\
+\midrule
+$A_1$ & $2$ & Proved~\cite{CL25} & Uniform proof, all comp.\ \& open balls & $16$ / $8$ \\
+$A_n$ ($n\ge 2$) & $n+1$ & $\SL_r$ curves~\cite{Ope26} & All $\pi_1(G_{\mathrm{der}})$ comp.; semisimp.\ punct.; abelian & $\le 8(n+1)^2$ / $8$ \\
+$B_n$ ($n\ge 2$) & $2$ & Open & All comp.; semisimp.\ punct.; abelian & $16$ / $8$ \\
+$C_n$ ($n\ge 3$) & $2$ & Open & All comp.; semisimp.\ punct.; abelian & $16$ / $8$ \\
+$D_n$ ($n\ge 4$) & $4$ & Open & All comp.; semisimp.\ punct.; abelian & $64$ / $8$ \\
+$G_2$ & $1$ & Open & All comp.; semisimp.\ punct.; abelian & \textbf{8} ($E_1$) / \textbf{8} \\
+$F_4$ & $1$ & Open & All comp.; semisimp.\ punct.; abelian & \textbf{8} ($E_1$) / \textbf{8} \\
+$E_6$ & $3$ & Open & All 3 comp.\ of $E_{6,\mathrm{ad}}$; semisimp.\ punct.; abelian & $48$ / $8$ \\
+$E_7$ & $2$ & Open & All 2 comp.\ of $E_{7,\mathrm{ad}}$; semisimp.\ punct.; abelian & $16$ / $8$ \\
+$E_8$ & $1$ & Open & Full $E_8$; semisimp.\ punct.; abelian & \textbf{8} ($E_1$) / \textbf{8} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Main Theorems}\label{subsec:main-theorems}
+
+Let $G/\bZ$ be a connected reductive Chevalley group scheme with derived subgroup $G_{\mathrm{der}} = D(G)$, simply connected cover $\widetilde{G} = \prod_{i=1}^m G_i$ of $G_{\mathrm{der}}$, maximal central torus $Z \subset Z_G$, and finite fundamental group $\pi_1(G_{\mathrm{der}}) = \ker(\widetilde{G} \to G_{\mathrm{der}}) \subset Z(\widetilde{G})(\bC)$. Set $d_G := \lcm_{1 \le i \le m} |Z(G_i)|$ (with $d_G = 1$ when $G$ is a torus). Under the central $\bZ$-isogeny~\eqref{eq:central-isogeny}, the image of the product of the pinned compact real forms $\widetilde{K} = \prod_{i=1}^m K_i$ (Lemma~\ref{lem:theta}) and the compact central torus $Z(\bR_{\mathrm{cpt}}) \cong (S^1)^s$ is the pinned compact real form $K_G := \pi(\widetilde{K} \times Z(\bR_{\mathrm{cpt}})) \subset G(\bC)$.
+
+\begin{theorem}[Closed smooth projective curves, all connected reductive Chevalley groups and all components]\label{thm:closed}
+Let $G/\bZ$ be a connected reductive Chevalley group scheme, and let $X$ be a smooth connected complex projective curve of genus $g \ge 1$. Set $M_G := 2 d_G^2$. There is an explicit number field $L \subset \bC$, equipped with a fixed complex embedding $\iota_{v_1} : L \hookrightarrow \bC$ compatible with $K_G$, whose degree satisfies $[L:\bQ] \le 4\varphi(2M_G) \le 8d_G^2$ independently of both $g$ and the complex structure of $X$, such that:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item the integral points $X_G(X)(\cO_L)$ coming from genuine integral representations $\Hom(\pi_1(X), G(\cO_L))$ are Zariski-dense in every irreducible component of $X_G(X)_\bC$, indexed bijectively by $\pi_1(G_{\mathrm{der}})$;
+\item inside the compact character variety $\cM_{K_G}(X) = \Hom(\pi_1(X), K_G)/K_G$, the Euclidean closure of the image of $\Hom(\pi_1(X), G(\cO_L)) \cap \Hom(\pi_1(X), K_G)$ contains a nonempty Euclidean open set in every connected component of $\cM_{K_G}(X)$, and coincides with all of $\cM_{K_G}(X)$ when $g = 1$.
+\end{enumerate}
+\end{theorem}
+
+Over any base number field $K_0$ we pass to the compositum $L K_0$ and settle~\cite[Conjecture~1.1.1]{CL25} for all smooth projective curves of genus $g \ge 1$. When $G$ is simply connected, simple, and has trivial center ($G_2, F_4, E_8$, so $d_G = 1$), or more generally for any simply connected group $G$ (Proposition~\ref{prop:field-degree}), we need only the single octic field
+\[
+E_1 := \bQ\big(\sqrt{2}, \sqrt{1+\sqrt{2}}, i\big)
+\]
+for every $g \ge 1$. As we explain in Remark~\ref{rem:ergodicity}, part~(2) upgrades to full Euclidean density if mapping class group ergodicity on $\cM_{K,c}(\Sigma_g)$ is proved without the refuted codimension-two claim~\cite[Lemma~2.1.34]{PX00}. In Theorem~\ref{thm:closed} itself we use neither ergodicity nor Strong Approximation.
+
+\begin{theorem}[Punctured curves with quasi-unipotent or compact-realizable semisimple boundary data]\label{thm:punctured}
+Let $G/\bZ$ be a connected reductive Chevalley group scheme, and let $\Sigma_{g,n}$ be a smooth connected complex algebraic curve of genus $g$ with $n \ge 1$ punctures. Fix an integral tuple $C = (C_1,\dots,C_n) \in (G \git_{\ad} G)(\cO_{K_0})^n$ of semisimple adjoint-quotient classes over a number field $K_0 \subset \bC$ whose images in $(G/G_{\mathrm{der}})(\bC)$ multiply to $1$, and suppose each $C_j$ is quasi-unipotent (eigenvalues of order dividing $N \ge 1$ in a faithful representation of $G$) or compact-realizable at $K_0 \hookrightarrow \bC$ ($C_j \in \chi_G(K_G)$). Assume either that $g \ge 3$, or that $g = 2$ and the lifted conjugacy classes admit representatives in a maximal torus of $\widetilde{G}$ whose product lies in $Z(\widetilde{G})$. Let $\cO^{\mathrm{ss}} = (\cO_1^{\mathrm{ss}},\dots,\cO_n^{\mathrm{ss}})$ be the corresponding closed semisimple conjugacy classes in $G(\bC)$, and write $\cM_{G,\cO^{\mathrm{ss}}}(\Sigma_{g,n})_{\bC,\mathrm{red}}$ for the reduced semisimple-conjugacy-class relative character variety. Then for a finite extension $L/K_0$ (explicitly $L = K_0 E_1(\zeta_{4 N d_G^3})$ in the quasi-unipotent case):
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item the integral points from $\Hom_{\cO^{\mathrm{ss}}}(\pi_1(\Sigma_{g,n}), G(\cO_L))$ are Zariski-dense in every irreducible component of $\cM_{G,\cO^{\mathrm{ss}}}(\Sigma_{g,n})_{\bC,\mathrm{red}}$ with no genericity assumption on $C$, and their compact closure contains a nonempty Euclidean open set in every connected component of $\cM_{K_G, C^{\mathrm{ss}}}(\Sigma_{g,n})$;
+\item if every boundary class $C_j$ is regular semisimple, then $\cM_{G,\cO^{\mathrm{ss}}}(\Sigma_{g,n})_{\bC,\mathrm{red}} = X_{G,C}(\Sigma_{g,n})_{\bC,\mathrm{red}}$, so $X_{G,C}(\Sigma_{g,n})(\cO_L)$ is Zariski-dense in every irreducible component of $X_{G,C}(\Sigma_{g,n})_{\bC,\mathrm{red}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Genus one, complex abelian varieties, and higher-dimensional projective varieties]\label{thm:abelian}
+Let $G/\bZ$ be a connected reductive Chevalley group scheme.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(Genus one.)} For an elliptic curve $E_{\mathrm{ell}}$, each irreducible component $X_{G,c}(E_{\mathrm{ell}})_\bC$ ($c \in \pi_1(G_{\mathrm{der}})$) is dominated by the Borel--Friedman--Morgan Levi torus product $S_c(\bC)^2 \times Z(\bC)^2$. The $\cO_L$-integral points of Theorem~\ref{thm:closed} are simultaneously Euclidean-dense in every connected component of $\cM_{K_G}(E_{\mathrm{ell}})$ and Zariski-dense in every irreducible component of $X_G(E_{\mathrm{ell}})_\bC$, including isolated zero-dimensional components.
+\item \emph{(Abelian varieties of arbitrary dimension.)} For any complex abelian variety $A$ of dimension $m \ge 1$, there exists a finite extension $L/\bQ$ such that $X_G(A)(\cO_L)$ is Zariski-dense in every irreducible component of $X_G(A)_\bC$.
+\item \emph{(Products of curves and split fibrations.)} Potential Zariski density of $\cO_L$-integral points holds in every irreducible component of $X_G(X_1 \times \cdots \times X_k)_\bC$ dominated by a component of $\prod_{i=1}^k X_{H_i}(X_i)_\bC \to X_G(X_1 \times \cdots \times X_k)_\bC$ coming from commuting connected reductive Chevalley $\bZ$-subgroup schemes twisted by finite central characters. It also holds in $f^*(X_G(X))_\bC \subset X_G(Y)_\bC$ whenever $f : Y \to X$ is a smooth projective morphism from a connected variety $Y$ onto a smooth projective curve $X$ of genus $g \ge 1$ that admits a section.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Outline of the proof}\label{subsec:architecture}
+
+In higher rank, finding integral points on $X_G(\Sigma_g)$ is hard since the surface relation $\prod_{\ell=1}^g [a_\ell, b_\ell] = 1$ resists trace-coordinate methods outside $\SL_2$. In our proof we do not use Strong Approximation or mapping class group ergodicity, and we work in three parts that apply uniformly across all nine Killing--Cartan types:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Compact-dense integral subgroup and Coxeter seed (\S\ref{sec:coxeter-g1}).} Over a quadratic extension $E \supset E_1 = \bQ(\sqrt{2}, \sqrt{1+\sqrt{2}}, i)$ of a mixed-signature field $F$, by Dirichlet's unit theorem we get an infinite-order norm-one unit $w \in U_1(E_1/F_1)$ whose image at one place $v_1$ lies on $S^1$ with dense powers. Passing to a congruence power $w \equiv 1 \pmod{2\cO_{E_1}}$, we obtain integral rotation and diagonal matrices in each simple-root $\SL_2$, and we check that they generate a subgroup of $\Gamma \subset K \cap G(\cO_E)$ which is dense in $K$ with no denominators (Proposition~\ref{prop:sl2-density}). To reach nontrivial connected components indexed by $c \in Z(G)$ and boundary products $c_{\mathrm{tot}}$, we use the Cartan factorization $I - c_{\mathrm{Cox}} = (I + U)^{-1} A$ (Lemma~\ref{lem:cartan-factor}) and build a single integral commutator $[t_0, n_{c_{\mathrm{Cox}}}] = c_{\mathrm{tot}}$ in $\Gamma$ (Proposition~\ref{prop:coxeter-seed}).
+\item \emph{Inflating a slice to a real open ball via Goldman twists (\S\S\ref{sec:transversality}--\ref{sec:punctured}).} From density of $\Gamma$ in $K$ we get a half-dimensional family of representations (the handlebody locus when $c = 1$, or a Coxeter-seeded family when $c \neq 1$) inside the compact closure $S_c$. Since $S_c$ is closed and invariant under the mapping class group, we close Dehn twist orbits along simple curves whose holonomy is topologically cyclic, and we inflate this slice along real-analytic Goldman flows (Proposition~\ref{prop:cyclic-transfer}). By Poincar\'e--Lefschetz annulus duality we reduce submersion onto a full open ball in $\cM_{K,c}(\Sigma_g)$ to a Lie-algebraic spanning condition, which we prove across all nine types by a height-weighted order-$\varepsilon^2$ root-pole expansion (Theorem~\ref{thm:root-pole}; in Remark~\ref{rem:px-counterexample} we show why~\cite[Lemma~2.1.34]{PX00} fails already in $\SU(3)$). On punctured curves we cut off a closed block $\Sigma_{\mathrm{blk}}$, and by mixed two-torus injectivity (Lemma~\ref{lem:mixed-torus}) we extend the open ball to $\cM_{K,C}(\Sigma_{g,n})$.
+\item \emph{Maximal reality gives Zariski density (\S\ref{subsec:thm1-proof}, \S\ref{sec:corollaries}).} Since the real dimension of the compact representation manifold equals the complex dimension of the irreducible complex fiber $\Phi_{G,g}^{-1}(c)$~\cite[Corollary~4.1.4]{AA16}, we show that any nonempty Euclidean open ball in $\cM_{K,c}(\Sigma_g)^{\mathrm{good}}$ is already Zariski-dense in $X_{G,c}(\Sigma_g)_\bC$ (Lemma~\ref{lem:upstairs-zariski}). For complex abelian varieties we argue separately from finite-morphism integrality via~\cite{BMR05, Cot23} (Corollary~\ref{cor:higher-dim}).
+\end{enumerate}
+
+\section{Integral Character Varieties and Central \texorpdfstring{$\bZ$}{Z}-Isogeny Reduction}\label{sec:isogeny}
+
+In this section we set up the integral GIT quotient over $\bZ$, and we reduce Theorem~\ref{thm:closed} integrally to a single simply connected almost simple Chevalley group with a central twist.
+
+\subsection{Integral representation schemes and GIT quotients}\label{subsec:git}
+
+Let $\Pi = \langle \gamma_1,\dots,\gamma_q \mid r_1,\dots,r_m \rangle$ be a finitely presented group, and let $G/\bZ$ be a connected reductive Chevalley group scheme as in~\cite[Definition~5.1.1]{Con14} and~\cite[\S 1.1]{CL25}. Since $G$ is affine and finitely presented over $\bZ$, the functor $R \mapsto \Hom(\Pi, G(R))$ is represented by the closed affine $\bZ$-subscheme $\Hom(\Pi, G) \subset G^q$ cut out by $r_\ell(\gamma_1,\dots,\gamma_q) = 1$ ($1 \le \ell \le m$).
+
+Since $G/\bZ$ is reductive with connected fibers, it is power reductive over $\bZ$, so by Franjou and van der Kallen~\cite[Theorem~3, p.~172]{FvdK08} the invariant ring
+\begin{equation}\label{eq:inv-ring}
+A_G(\Pi) := \bZ[\Hom(\Pi, G)]^G
+\end{equation}
+is a finitely generated $\bZ$-algebra. We set $X_G(\Pi) := \Spec A_G(\Pi)$, which is an affine $\bZ$-scheme of finite type. Over any field $k$ of characteristic zero, $G$-invariants commute with the flat base change $\bZ \to k$, so $X_G(\Pi)_k = \Spec(k[\Hom(\Pi, G)_k]^G)$ is the usual GIT character variety whose $\bC$-points classify closed $G(\bC)$-orbits, that is, $G$-completely reducible representations $\rho : \Pi \to G(\bC)$~\cite[Corollary~3.7]{BMR05}.
+
+For any commutative ring $R$ (and especially $R = \cO_L$), the quotient map $q_G : \Hom(\Pi, G) \to X_G(\Pi)$ over $\bZ$ induces
+\begin{equation}\label{eq:quotient-map}
+q_G(R) : \Hom(\Pi, G(R)) \longrightarrow X_G(\Pi)(R),
+\end{equation}
+so any representation $\rho : \Pi \to G(\cO_L)$ gives an $\cO_L$-integral point $[\rho] = q_G(\cO_L)(\rho) \in X_G(\Pi)(\cO_L)$. Writing $G \git_{\ad} G := \Spec \bZ[G]^G$, we have the boundary morphism $p_D : X_G(\Sigma_{g,n}) \to (G \git_{\ad} G)^n$ over $\bZ$, and any $\rho : \pi_1(\Sigma_{g,n}) \to G(\cO_L)$ sending the meridians $\gamma_j$ into $C_j \in (G \git_{\ad} G)(\cO_L)$ produces $[\rho] \in X_{G,C}(\Sigma_{g,n})(\cO_L)$.
+
+\subsection{Central \texorpdfstring{$\bZ$}{Z}-isogeny and component bijection}\label{subsec:central-isogeny}
+
+Every split connected reductive Chevalley group scheme $G/\bZ$ fits into a canonical central $\bZ$-isogeny~\cite[Corollary~5.3.3, Theorem~6.1.16]{Con14}:
+\begin{equation}\label{eq:central-isogeny}
+\pi : \widetilde{G} \times_\bZ Z \longrightarrow G, \qquad \widetilde{G} = \prod_{i=1}^m G_i,
+\end{equation}
+where $Z \subset Z_G$ is the maximal central torus ($Z \cong \bG_{m,\bZ}^s$), each $G_i/\bZ$ is a split simply connected almost simple Chevalley group scheme of one of the nine Killing--Cartan types, and $\mu := \ker(\pi)$ is a finite multiplicative central $\bZ$-group scheme. Write $\pi_{\mathrm{der}} : \widetilde{G} \to G_{\mathrm{der}} = D(G)$ for the restriction of $\pi$ to $\widetilde{G} \times \{1\}$~\cite[Theorem~5.3.1]{Con14}, and identify
+\begin{equation}\label{eq:pi1-Gder}
+\pi_1(G_{\mathrm{der}}) = \ker(\pi_{\mathrm{der}}(\bC)) \subset Z(\widetilde{G})(\bC) = \prod_{i=1}^m Z(G_i)(\bC).
+\end{equation}
+The finite abelian group $\pi_1(G_{\mathrm{der}})$ has exponent dividing $d_G := \lcm_{1 \le i \le m} |Z(G_i)|$.
+
+Let $\Sigma_g$ be a closed orientable surface of genus $g \ge 1$ with fundamental group
+\begin{equation}\label{eq:surface-pi1}
+\pi_1(\Sigma_g) = \left\langle a_1, b_1, \dots, a_g, b_g \;\middle|\; \prod_{\ell=1}^g [a_\ell, b_\ell] = 1 \right\rangle, \qquad [a, b] := a b a^{-1} b^{-1}.
+\end{equation}
+For $c = (c_1,\dots,c_m) \in Z(\widetilde{G})(\cO_L)$ over $\cO_L \subset \bC$, define the $c$-twisted representation scheme over $\cO_L$ (equivalently, representations of the one-holed surface $\Sigma_{g,1}$ with central boundary holonomy $c_1 = c^{-1}$ under $\prod_{\ell=1}^g [a_\ell, b_\ell] c_1 = 1$):
+\begin{equation}\label{eq:hom-c}
+\Hom_c(\pi_1(\Sigma_g), \widetilde{G}) := \left\{ (a_1, b_1, \dots, a_g, b_g) \in \widetilde{G}^{2g} : \prod_{\ell=1}^g [a_\ell, b_\ell] = c \right\} = \prod_{i=1}^m \Hom_{c_i}(\pi_1(\Sigma_g), G_i),
+\end{equation}
+with complex categorical quotient $X_{\widetilde{G},c}(\Sigma_g)_\bC := \Hom_c(\pi_1(\Sigma_g), \widetilde{G})_\bC \git \widetilde{G}$ and compact real locus $\cM_{\widetilde{K},c}(\Sigma_g) := \Hom_c(\pi_1(\Sigma_g), \widetilde{K})/\widetilde{K}$, where $\widetilde{K} = \prod_{i=1}^m K_i$ and $K_G := \pi(\widetilde{K} \times Z(\bR_{\mathrm{cpt}}))$.
+
+\begin{lemma}[Central $\bZ$-isogeny lifting and component bijection on closed curves]\label{lem:isogeny-lift}
+Let $G/\bZ$ be a connected reductive Chevalley group scheme with central $\bZ$-isogeny~\eqref{eq:central-isogeny}, and let $g \ge 1$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item For every $c \in \pi_1(G_{\mathrm{der}}) \subset Z(\widetilde{G})(\bC)$, the map induced by $\pi$ factors through $\Hom(\pi_1(\Sigma_g), G)_\bC$ and descends to a finite morphism of complex affine schemes of finite type
+\begin{equation}\label{eq:pi-bar}
+\overline{\pi}_c : X_{\widetilde{G}, c}(\Sigma_g)_\bC \times Z(\bC)^{2g} \longrightarrow X_G(\Sigma_g)_\bC.
+\end{equation}
+\item As $c$ ranges over $\pi_1(G_{\mathrm{der}})$, the images $X_{G,c}(\Sigma_g)_\bC := \im(\overline{\pi}_c)$ are the connected (and simultaneously irreducible) components of $X_G(\Sigma_g)_\bC$, and their intersections with $\cM_{K_G}(\Sigma_g)$ (viewed inside $X_G(\Sigma_g)(\bC)$ via the Kempf--Ness embedding, using $\mu(\bC) \subset \widetilde{K} \times Z(\bR_{\mathrm{cpt}})$) are the connected components of $\cM_{K_G}(\Sigma_g)$, each equal to the finite quotient $(\cM_{\widetilde{K}, c}(\Sigma_g) \times Z(\bR_{\mathrm{cpt}})^{2g})/\mu(\bC)^{2g}$. This gives canonical bijections
+\begin{equation}\label{eq:pi0-bijection}
+\pi_0(\cM_{K_G}(\Sigma_g)) \xrightarrow{\;\sim\;} \pi_0(X_G(\Sigma_g)_\bC) \xrightarrow{\;\sim\;} \pi_1(G_{\mathrm{der}}).
+\end{equation}
+\item For every number field $L \subset \bC$ with $c \in Z(\widetilde{G})(\cO_L)$, if $(\tilde{\rho}, \chi) \in \Hom_c(\pi_1(\Sigma_g), \widetilde{G}(\cO_L)) \times \Hom(\pi_1(\Sigma_g), Z(\cO_L))$, then $\rho := \pi \circ (\tilde{\rho}, \chi)$ lies in $\Hom(\pi_1(\Sigma_g), G(\cO_L))$ and maps to $[\rho] \in X_G(\Sigma_g)(\cO_L)$ in the component indexed by $c$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1) and~(3), let $(\tilde{a}_\ell, \tilde{b}_\ell)_{\ell=1}^g \in \Hom_c(\pi_1(\Sigma_g), \widetilde{G}(R))$ and $(z_\ell, w_\ell)_{\ell=1}^g \in Z(R)^{2g}$ over any subring $R \subset \bC$ containing the coordinates of $c$. Because $\pi$ is a $\bZ$-group-scheme homomorphism and $Z$ is central, $a_\ell := \pi(\tilde{a}_\ell, z_\ell)$ and $b_\ell := \pi(\tilde{b}_\ell, w_\ell)$ lie in $G(R)$ and satisfy
+\[
+\prod_{\ell=1}^g [a_\ell, b_\ell] = \pi\!\left(\prod_{\ell=1}^g [\tilde{a}_\ell, \tilde{b}_\ell],\, 1\right) = \pi(c, 1) = 1
+\]
+since $c \in \ker(\pi_{\mathrm{der}})$. This establishes~(3) integrally. Over $\bC$, the preimage of $\Hom(\pi_1(\Sigma_g), G)_\bC$ under $\pi^{2g} : (\widetilde{G} \times Z)^{2g} \to G^{2g}$ is the disjoint union $\bigsqcup_{c \in \pi_1(G_{\mathrm{der}})} (\Hom_c(\pi_1(\Sigma_g), \widetilde{G})_\bC \times Z(\bC)^{2g})$. Finite \'etale descent upstairs for the free central action of $\mu(\bC)^{2g}$ gives
+\[
+\bC[\Hom(\pi_1(\Sigma_g), G)_\bC] \cong \prod_{c \in \pi_1(G_{\mathrm{der}})} \bC[\Hom_c(\pi_1(\Sigma_g), \widetilde{G})_\bC \times Z(\bC)^{2g}]^{\mu(\bC)^{2g}}.
+\]
+Taking $\widetilde{G}(\bC)$-invariants commutes with the action of $\mu(\bC)^{2g}$. This identifies the $c$-th factor of $X_G(\Sigma_g)_\bC$ with the finite quotient $(X_{\widetilde{G},c}(\Sigma_g)_\bC \times Z(\bC)^{2g})/\mu(\bC)^{2g}$, which establishes~(1) and shows that the factors are pairwise disjoint.
+
+We now verify~(2). By Ho--Liu~\cite[Theorem~1]{HL04} (building on~\cite[Theorem~1]{HL03}, \cite[Theorem~7.2]{AMM98}, and~\cite[Theorem~3.13(b)]{MW98}), the map $\pi_0(\cM_{K_G}(\Sigma_g)) \to \pi_1((K_G)_{\mathrm{ss}}) = \pi_1(G_{\mathrm{der}})$ is a bijection. Every compact component is therefore nonempty and connected. On the complex side, when $g \ge 2$, each fiber $\Hom_{c_i}(\pi_1(\Sigma_g), G_i)_\bC = \Phi_{G_i, g}^{-1}(c_i)$ is irreducible by Aizenbud--Avni~\cite[Corollary~4.1.4]{AA16} (via Frobenius's formula, Liebeck--Shalev~\cite[Theorem~1.1]{LS05}, and Lang--Weil). The genus-one case $g = 1$ is handled separately in Theorem~\ref{thm:g1} below. Consequently, every product $X_{\widetilde{G},c}(\Sigma_g)_\bC \times Z(\bC)^{2g}$ is irreducible. Its finite quotient via $\overline{\pi}_c$ is therefore an irreducible connected component, which yields~\eqref{eq:pi0-bijection}.
+\end{proof}
+
+By Lemma~\ref{lem:isogeny-lift} we reduce Theorem~\ref{thm:closed} to building one number field $L$ (depending only on $d_G$) such that: (i)~norm-one integral units in $Z(\cO_L)$ are Euclidean-dense in $Z(\bR_{\mathrm{cpt}}) \cong (S^1)^s$ at $v_1$ and Zariski-dense in $Z(\bC)$; and (ii)~for each simply connected simple factor $G_i$ and each $c_i \in Z(G_i)$, the image of $\Hom_{c_i}(\pi_1(\Sigma_g), G_i(\cO_L)) \cap \Hom_{c_i}(\pi_1(\Sigma_g), K_i)$ has Euclidean closure containing a nonempty open subset of $\cM_{K_i, c_i}(\Sigma_g)$ (all of $\cM_{K_i, c_i}(\Sigma_1)$ when $g = 1$) and is Zariski-dense in $X_{G_i, c_i}(\Sigma_g)_\bC$. Since $|Z(G_i)| \mid d_G$ for every $i$, we set $M := 2 d_G^2$ and get one field $L = E$ that works for all $G_i$ and $Z$ at once.
+
+\section{Compact-Dense Arithmetic Subgroups, Universal Coxeter Seed, and Genus One}\label{sec:coxeter-g1}
+
+Throughout \S\ref{sec:coxeter-g1}, let $G/\bZ$ be a split simply connected almost simple Chevalley group scheme of rank $r \ge 1$ over $\bZ$, with split maximal $\bZ$-torus $T \subset B \subset G$, root system $\Phi = \Phi^+ \sqcup \Phi^-$, simple roots $\Delta = \{\alpha_1,\dots,\alpha_r\}$, simple coroots $\Delta^\vee = \{\alpha_1^\vee,\dots,\alpha_r^\vee\}$, Cartan matrix $A = (A_{ij})$ with $A_{ij} = \langle \alpha_i, \alpha_j^\vee \rangle$, coroot lattice $Q^\vee = \bigoplus_{j=1}^r \bZ \alpha_j^\vee = X_*(T)$, and coweight lattice $P^\vee = \{v \in Q^\vee \otimes_\bZ \bQ : \langle \alpha_i, v \rangle \in \bZ\;\forall\, i\}$. The center $Z(G)(\bC) \subset T(\bC)$ identifies with $P^\vee/Q^\vee$ via $v + Q^\vee \mapsto \exp(2\pi i v)$, of order
+\begin{equation}\label{eq:center-order}
+d := |Z(G)| = |P^\vee / Q^\vee| = \det(A).
+\end{equation}
+
+\subsection{Chevalley pinning, canonical involution \texorpdfstring{$\theta$}{theta}, and integral Weyl lifts}\label{subsec:pinning}
+
+Fix a pinning of $(G, T, B)$ over $\bZ$~\cite[Theorems~4.1.4, 5.1.8, 6.1.16]{Con14}: for each $\alpha \in \Delta$, a unique $\bZ$-homomorphism $\varphi_\alpha : \SL_{2,\bZ} \to G$ sends upper and lower unipotents to pinned root-group isomorphisms $x_{\pm\alpha} : \bG_{a,\bZ} \xrightarrow{\sim} U_{\pm\alpha}$ and the diagonal torus to $\alpha^\vee$:
+\begin{equation}\label{eq:pinning-sl2}
+\varphi_\alpha\!\begin{pmatrix} 1 & u \\ 0 & 1 \end{pmatrix} = x_\alpha(u), \qquad
+\varphi_\alpha\!\begin{pmatrix} 1 & 0 \\ u & 1 \end{pmatrix} = x_{-\alpha}(u), \qquad
+\varphi_\alpha\!\begin{pmatrix} t & 0 \\ 0 & t^{-1} \end{pmatrix} = \alpha^\vee(t).
+\end{equation}
+For each $\alpha \in \Delta$, put
+\begin{equation}\label{eq:tits-lift}
+n_\alpha(1) := x_\alpha(1) x_{-\alpha}(-1) x_\alpha(1) = \varphi_\alpha\!\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} \in N_G(T)(\bZ) \subset G(\bZ),
+\end{equation}
+which acts on $T$ as the simple reflection $s_\alpha \in W = N_G(T)/T$. Let $\widetilde{W} := \langle n_\alpha(1) : \alpha \in \Delta \rangle \subset N_G(T)(\bZ)$ be the finite integral Tits group. Conjugating by $\widetilde{W}$ equips every root $\beta \in \Phi$ with an integral homomorphism $\varphi_\beta : \SL_{2,\bZ} \to G$.
+
+\begin{lemma}[Canonical $\bZ$-Chevalley involution, Weyl invariance, and compact real form]\label{lem:theta}
+There is a unique $\bZ$-automorphism $\theta \in \Aut_\bZ(G)$ of order two satisfying
+\begin{equation}\label{eq:theta-def}
+\theta(t) = t^{-1} \quad (t \in T), \qquad \theta(x_\alpha(u)) = x_{-\alpha}(-u) \quad (\alpha \in \Delta,\; u \in \bG_a).
+\end{equation}
+This involution satisfies three additional properties:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item For each $\alpha \in \Delta$, we have $\theta \circ \varphi_\alpha = \varphi_\alpha \circ \theta_{\SL_2}$, where $\theta_{\SL_2}(g) = (g^T)^{-1}$ on $\SL_{2,\bZ}$.
+\item For each $\alpha \in \Delta$, $\theta(n_\alpha(1)) = n_\alpha(1)$. Hence $\theta$ fixes $\widetilde{W} \subset G(\bZ)$ pointwise, and~\eqref{eq:theta-def} holds for every root $\beta \in \Phi$.
+\item Over $\bC$, the map $\tau(g) := \theta(\overline{g})$ is an antiholomorphic Cartan involution. Its fixed-point subgroup $K := G(\bC)^\tau = \{g \in G(\bC) : \overline{g} = \theta(g)\}$ is a connected maximal compact subgroup (the compact real form) of $G(\bC)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The tuple $(T, B^-, \{x_{-\alpha}(-\cdot)\}_{\alpha\in\Delta})$ is a pinning of $G$ for the opposite Borel $B^-$ with the same Cartan matrix and negated cocharacters $\alpha^\vee \mapsto -\alpha^\vee$. Existence and uniqueness of $\theta$ therefore follow from~\cite[Theorem~6.1.17]{Con14}. On $\SL_{2,\bZ}$, checking diagonal and unipotent generators directly confirms that $\theta_{\SL_2}(g) = (g^T)^{-1}$ satisfies~(1) and $\theta^2 = \id_G$. For~(2), the matrix $n = \bigl(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\bigr)$ satisfies $(n^T)^{-1} = (-n)^{-1} = n$. Thus $\theta(n_\alpha(1)) = n_\alpha(1)$, and conjugating by $\widetilde{W}$ extends~(1) to all $\beta \in \Phi$.
+
+We turn to~(3). Differentiating $\tau$ on the Chevalley basis $\{H_\alpha\}_{\alpha\in\Delta} \cup \{X_\alpha\}_{\alpha\in\Phi}$ of $\fg_\bC = \Lie(G(\bC))$ gives $d\theta(H_\alpha) = -H_\alpha$ and $d\theta(X_\alpha) = -X_{-\alpha}$. Put $\ft := \Lie(T(\bC) \cap K) = \bigoplus_{\alpha \in \Delta} i\bR H_\alpha$, $A_\alpha := X_\alpha - X_{-\alpha}$, and $B_\alpha := i(X_\alpha + X_{-\alpha})$ for $\alpha \in \Phi^+$. The fixed real Lie algebra is then the compact form
+\begin{equation}\label{eq:compact-lie}
+\fk = \ft \;\oplus\; \bigoplus_{\alpha \in \Phi^+} \big(\bR A_\alpha \oplus \bR B_\alpha\big),
+\end{equation}
+whose Killing form is negative definite. Let $K^\circ \subset G(\bC)$ be the connected compact subgroup with Lie algebra $\fk$. Any $g \in G(\bC)^\tau$ normalizes $\fk$, so it also normalizes $K^\circ$. By the Cartan polar decomposition $G(\bC) = K^\circ \cdot \exp(i\fk)$, write $g = k \exp(Y)$ with $k \in K^\circ$ and $Y \in i\fk$. Since $\tau(g) = g$, we obtain $k\exp(-Y) = k\exp(Y)$ and hence $\exp(2Y) = 1$. Because $\exp$ is injective on $i\fk$, this forces $Y = 0$ and $g = k \in K^\circ$. Therefore $K = K^\circ$ is connected.
+\end{proof}
+
+\subsection{Number field tower \texorpdfstring{$E/F$}{E/F} and elementary \texorpdfstring{$\SL_2$}{SL2} density in \texorpdfstring{$K$}{K}}\label{subsec:sl2-density}
+
+To get an infinite-order norm-one unit on $S^1$ without Strong Approximation, we need a quadratic extension $E/F$ whose base field $F$ has mixed signature: a totally real $F$ would force $U_1(E/F)$ to be finite, but a complex place ($r_2(F) \ge 1$) gives $U_1(E/F)$ positive rank $r_2(F)$ by Dirichlet's unit theorem while a real place $v_1$ maps it into $S^1$. We also include the factor $d^2$ below so that the $2M$-th roots of unity absorb the denominator of $(I - c_{\mathrm{Cox}})^{-1}$ in Lemma~\ref{lem:cartan-factor} and Proposition~\ref{prop:coxeter-seed}. We fix an integer $N \ge 1$ ($N = 1$ for closed curves in Theorem~\ref{thm:closed}; $N$ equal to the least common multiple of lifted orders in the quasi-unipotent case of Theorem~\ref{thm:punctured}) and set
+\begin{equation}\label{eq:M-def}
+M := 2 N d^2 \ge 2.
+\end{equation}
+Then $4 \mid 2M = 4 N d^2$, so $i \in \bQ(\zeta_{2M})$ and $\zeta_{2M} := e^{\pi i/M} \notin \bR$. We build the tower $\bQ \subset F_0 \subset F \subset E$ in three steps:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item We put $F_0 := \bQ(\zeta_{2M} + \zeta_{2M}^{-1}, \sqrt{2}) = \bQ(\zeta_{2M}, \sqrt{2})^+ \subset \bR$, which is totally real of degree $[F_0:\bQ] \le \varphi(2M)$. We let $w_1 : F_0 \hookrightarrow \bR$ be the canonical inclusion ($\zeta_{2M} = e^{\pi i/M}$, $\sqrt{2} > 0$), and we choose a second real embedding $w_0 : F_0 \hookrightarrow \bR$ with $w_0(\sqrt{2}) = -\sqrt{2}$.
+\item We set $\alpha := 1 + \sqrt{2} \in \cO_{F_0}^\times$ ($w_0(\alpha) < 0 < w_1(\alpha)$) and $F := F_0(\sqrt{\alpha}) \subset \bR$ ($\sqrt{\alpha} > 0$). Then $F$ has a complex place $v_0 \mid w_0$ ($r_2(F) \ge 1$) and the real inclusion $v_1 : F \hookrightarrow \bR$ extending $w_1$.
+\item We set $E := F(\zeta_{2M}) = F(i) \subset \bC$ (since $4 \mid 2M$ puts $\sin(\pi/M) \in \bQ(\zeta_{2M})^+ \subset F_0$), with canonical complex inclusion $\iota_{v_1} : E \hookrightarrow \bC$ extending $v_1$ with $\iota_{v_1}(i) = +i$. Then $[E:F] = 2$,
+\begin{equation}\label{eq:E-degree}
+[E:\bQ] = 4[F_0:\bQ] \le 4\varphi(2M),
+\end{equation}
+and the nontrivial automorphism $\sigma \in \Gal(E/F)$ acts as complex conjugation under $\iota_{v_1}$ ($\sigma(\zeta_{2M}) = \zeta_{2M}^{-1}$, $\sigma(i) = -i$).
+\end{enumerate}
+
+Every such $E$ contains the fixed octic subfield $E_1 := \bQ(\sqrt{2}, \sqrt{1+\sqrt{2}}, i)$ (at $N = d = 1$, $2M = 4$, over $F_1 = \bQ(\sqrt{2}, \sqrt{1+\sqrt{2}})$). We define the integral subgroup
+\begin{equation}\label{eq:Gamma-def}
+\Gamma := \{g \in G(\cO_E) : \sigma(g) = \theta(g)\} \subset G(\cO_E).
+\end{equation}
+With $N = 1$ and $d = d_G$, we take $L := E$ as the closed-curve field of Theorem~\ref{thm:closed}. Under $\iota_{v_1}$ the involution $\sigma$ is complex conjugation, so $\iota_{v_1}(\Gamma) \subset K$ integrally.
+
+\begin{proposition}[Integral torsion containment, norm-one units, and elementary Euclidean density]\label{prop:sl2-density}
+Let $E/F$ and $\Gamma \subset G(\cO_E)$ be defined by~\eqref{eq:M-def}--\eqref{eq:Gamma-def}. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item The norm-one unit group $U_1(E/F) := \{u \in \cO_E^\times : u\,\sigma(u) = 1\}$ has free abelian rank $r_2(F) \ge 1$ (and $\rk U_1(E_1/F_1) = r_2(F_1) = 1$). Hence for every split $\bZ$-subtorus $S \cong \bG_{m,\bZ}^s \subset T$ (and likewise for a split central torus $S = Z$ with $\Gamma_Z := \{z \in Z(\cO_E) : \sigma(z) = z^{-1}\}$), $S(\cO_E) \cap \Gamma$ (respectively $Z(\cO_E) \cap \Gamma_Z$) identifies with $U_1(E/F)^s$, which is Euclidean-dense in $S(\bR_{\mathrm{cpt}}) \cong (S^1)^s$ at $v_1$ and Zariski-dense in $S(\bC) \cong (\bC^\times)^s$.
+\item Both $T(\mu_{2M}) := \{\exp(2\pi i h) : h \in \frac{1}{2M} Q^\vee\} \subset T(\cO_E)$ and $\widetilde{W} \subset G(\bZ)$ lie in $\Gamma$. In particular, $Z(G)(\bC) \subset T(\mu_{2M}) \subset \Gamma$.
+\item Under $\iota_{v_1} : \Gamma \hookrightarrow K$, $\iota_{v_1}(\Gamma)$ is Euclidean-dense in $K$. More generally, for every number field $L \subset \bC$ containing $E_1$ (extending $\iota_{v_1}|_{E_1}$), $K \cap G(\cO_L)$ is Euclidean-dense in $K$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)~Since $2M \ge 4$, $E$ is totally imaginary ($r_1(E) = 0$) with $r_2(E) = [F:\bQ] = r_1(F) + 2r_2(F)$. By Dirichlet's Unit Theorem, $\rk\cO_E^\times = r_1(F) + 2r_2(F) - 1$ and $\rk\cO_F^\times = r_1(F) + r_2(F) - 1$. Because $\Nm_{E/F}(\cO_F^\times) = (\cO_F^\times)^2$ has finite index in $\cO_F^\times$, the kernel $U_1(E/F) = \ker(\Nm_{E/F})$ has rank
+\begin{equation}\label{eq:U1-rank}
+\rk U_1(E/F) = \rk\cO_E^\times - \rk\cO_F^\times = r_2(F) \ge 1.
+\end{equation}
+Any infinite-order $w_0 \in U_1(E/F)$ maps under $\iota_{v_1}$ to a non-torsion point on $S^1$, so $\langle \iota_{v_1}(w_0) \rangle$ is Euclidean-dense in $S^1$ and Zariski-dense in $\bC^\times$. Taking $s$-fold products yields~(1).
+
+(2)~Every element $t \in T(\mu_{2M})$ has the form $\prod_{j=1}^r \alpha_j^\vee(\zeta_{2M}^{k_j}) \in T(\cO_E)$. Because $\sigma(\zeta_{2M}) = \zeta_{2M}^{-1}$, we have $\sigma(t) = t^{-1} = \theta(t)$, which puts $t$ in $\Gamma$. Since $d P^\vee \subset Q^\vee$ and $d \mid 2M$, it follows that $Z(G)(\bC) \subset T(\mu_d) \subset T(\mu_{2M}) \subset \Gamma$. The inclusion $\widetilde{W} \subset \Gamma$ comes from Lemma~\ref{lem:theta}(2).
+
+(3)~Choose an infinite-order unit $u_1 \in U_1(E_1/F_1)$ using~(1). The finite group $(\cO_{E_1}/2\cO_{E_1})^\times$ has some order $m_0 \ge 1$. The power $w := u_1^{m_0} \in U_1(E_1/F_1)$ still has infinite order, and now satisfies $w \equiv w^{-1} \equiv 1 \pmod{2\cO_{E_1}}$. Set
+\begin{equation}\label{eq:rot-ab}
+a := \frac{w + w^{-1}}{2}, \qquad b := \frac{w - w^{-1}}{2i}.
+\end{equation}
+Since $w \pm w^{-1} \in 2\cO_{E_1}$ and $i \in \cO_{E_1}^\times$, both $a$ and $b$ belong to $\cO_{E_1}$ with no denominators. From $\sigma(w) = w^{-1}$ and $\sigma(i) = -i$, we verify $\sigma(a) = a$, $\sigma(b) = b$, and
+\[
+a^2 + b^2 = \frac{(w + w^{-1})^2 - (w - w^{-1})^2}{4} = 1.
+\]
+The two matrices
+\[
+R(w) := \begin{pmatrix} a & b \\ -b & a \end{pmatrix}, \qquad D(w) := \begin{pmatrix} w & 0 \\ 0 & w^{-1} \end{pmatrix} \in \SL_2(\cO_{E_1})
+\]
+therefore satisfy $\theta_{\SL_2}(R(w)) = R(w) = \sigma(R(w))$ and $\theta_{\SL_2}(D(w)) = D(w)^{-1} = \sigma(D(w))$. Applying Lemma~\ref{lem:theta}(1), we see that $\varphi_\alpha(R(w))$ and $\varphi_\alpha(D(w))$ both lie in $G(\cO_{E_1}) \cap \Gamma$ (and hence in $K \cap G(\cO_L)$ whenever $L \supset E_1$) for every $\alpha \in \Delta$.
+
+Under $\iota_{v_1}$, write $\iota_{v_1}(w) = e^{i\vartheta}$ with $\vartheta/\pi \notin \bQ$. Then $\iota_{v_1}(a) = \cos\vartheta$ and $\iota_{v_1}(b) = \sin\vartheta$. The closed subgroup $H_\alpha := \overline{\langle \iota_{v_1}(\varphi_\alpha(R(w))), \iota_{v_1}(\varphi_\alpha(D(w))) \rangle}$ inside $\varphi_\alpha(\SU(2))$ therefore contains both $\varphi_\alpha(\SO(2))$ and $\varphi_\alpha(\Ugrp(1))$. Its Lie algebra contains $A_\alpha = d\varphi_\alpha\bigl(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\bigr)$ and $iH_\alpha = d\varphi_\alpha\bigl(\begin{smallmatrix} i & 0 \\ 0 & -i \end{smallmatrix}\bigr)$, together with their bracket $[iH_\alpha, A_\alpha] = 2 B_\alpha$, so it is all of $d\varphi_\alpha(\fsu(2))$. Hence $\varphi_\alpha(\SU(2)) \subset \overline{\iota_{v_1}(\Gamma)}$ for every $\alpha \in \Delta$. Since the simple-root $\fsu(2)$-subalgebras generate $\fk$ under brackets and $K$ is connected by Lemma~\ref{lem:theta}(3), we conclude that $\overline{\iota_{v_1}(\Gamma)} = K$.
+\end{proof}
+
+\subsection{Universal Coxeter commutator seed}\label{subsec:coxeter-seed}
+
+Fix an ordering $\Delta = \{\alpha_1,\dots,\alpha_r\}$ of the simple roots, let $c_{\mathrm{Cox}} := s_{\alpha_1} s_{\alpha_2} \cdots s_{\alpha_r} \in W$ be the corresponding Coxeter element, and set
+\begin{equation}\label{eq:n-cox}
+n_{c_{\mathrm{Cox}}} := n_{\alpha_1}(1) n_{\alpha_2}(1) \cdots n_{\alpha_r}(1) \in \widetilde{W} \subset \Gamma.
+\end{equation}
+
+\begin{lemma}[Exact Cartan factorization of $I - c_{\mathrm{Cox}}$ on $Q^\vee$]\label{lem:cartan-factor}
+In the basis $\Delta^\vee = (\alpha_1^\vee,\dots,\alpha_r^\vee)$ of $Q^\vee$, write the Cartan matrix as $A = 2I + L + U$, with $L$ strictly lower-triangular and $U$ strictly upper-triangular. Then the matrix of $c_{\mathrm{Cox}}$ on $Q^\vee$ is $-(I + U)^{-1}(I + L)$, and
+\begin{equation}\label{eq:cartan-factor}
+I - c_{\mathrm{Cox}} = (I + U)^{-1} A.
+\end{equation}
+Hence $I - c_{\mathrm{Cox}}$ is invertible over $\bQ$, $\det(I - c_{\mathrm{Cox}}|_{Q^\vee}) = \det(A) = d$, and $(I - c_{\mathrm{Cox}})^{-1} = A^{-1}(I + U) \in \frac{1}{d} M_r(\bZ)$.
+\end{lemma}
+
+\begin{proof}
+Let $v = \sum_{j=1}^r v_j \alpha_j^\vee \in Q^\vee \otimes_\bZ \bQ$ and $w := c_{\mathrm{Cox}}(v) = \sum_{j=1}^r w_j \alpha_j^\vee$. Put $v^{(r)} := v$ and $v^{(k-1)} := s_{\alpha_k}(v^{(k)})$ for $k = r, r-1, \dots, 1$, so $v^{(0)} = w$. Since $s_{\alpha_k}(\alpha_j^\vee) = \alpha_j^\vee - A_{kj}\alpha_k^\vee$ and $A_{kk} = 2$, step $k$ alters only the $k$-th entry:
+\[
+v^{(k-1)}_k = v^{(k)}_k - \sum_{j=1}^r A_{kj} v^{(k)}_j = -v^{(k)}_k - \sum_{j<k} A_{kj} v^{(k)}_j - \sum_{j>k} A_{kj} v^{(k)}_j.
+\]
+At step $k$, coordinates with $j \le k$ still equal $v_j$, coordinates with $j > k$ already equal $w_j$, and $v^{(k-1)}_k = w_k$. Moving the $j > k$ terms to the left gives $w_k + \sum_{j>k} A_{kj} w_j = -v_k - \sum_{j<k} A_{kj} v_j$, which in matrix form reads $(I + U)w = -(I + L)v$. Because $I + U$ is unipotent over $\bZ$, we solve for $c_{\mathrm{Cox}} = -(I + U)^{-1}(I + L)$. Subtracting from $I$ yields $I - c_{\mathrm{Cox}} = (I + U)^{-1}(2I + L + U) = (I + U)^{-1} A$. Passing to determinants gives $\det(I - c_{\mathrm{Cox}}) = \det(A) = d \ge 1$, so $d(I - c_{\mathrm{Cox}})^{-1} = d A^{-1}(I + U)$ belongs to $M_r(\bZ)$.
+\end{proof}
+
+\begin{proposition}[Universal Coxeter commutator seed]\label{prop:coxeter-seed}
+Let $N \ge 1$ and $M = 2 N d^2$ as in~\eqref{eq:M-def}, and let $c_{\mathrm{tot}} = \exp(2\pi i v) \in T(\bC)$ with $v \in \frac{1}{N} P^\vee$. Define
+\begin{equation}\label{eq:coxeter-seed}
+h := (I - c_{\mathrm{Cox}})^{-1}(v), \qquad t_0 := \exp(2\pi i h).
+\end{equation}
+Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $h \in \frac{1}{N d^2} Q^\vee \subset \frac{1}{2M} Q^\vee$, so $t_0 \in T(\mu_{2M}) \subset \Gamma \subset G(\cO_E)$;
+\item $[t_0, n_{c_{\mathrm{Cox}}}] = t_0 n_{c_{\mathrm{Cox}}} t_0^{-1} n_{c_{\mathrm{Cox}}}^{-1} = c_{\mathrm{tot}}$ in $\Gamma$;
+\item $\ft^{c_{\mathrm{Cox}}} = 0$, and whenever $\fz_\fk(t_0) = \ft$, the centralizer $Z_K(t_0, n_{c_{\mathrm{Cox}}})$ is finite.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $|P^\vee/Q^\vee| = d$, the scaled vector $dv$ lies in $\frac{1}{N} Q^\vee$. Lemma~\ref{lem:cartan-factor} shows that $d(I - c_{\mathrm{Cox}})^{-1} \in M_r(\bZ)$ preserves $Q^\vee$. Writing $h = \frac{1}{d^2}\bigl(d(I - c_{\mathrm{Cox}})^{-1}\bigr)(dv)$, we obtain $h \in \frac{1}{N d^2} Q^\vee \subset \frac{1}{2M} Q^\vee$. By Proposition~\ref{prop:sl2-density}(2), the torus element $t_0$ lies in $T(\mu_{2M}) \subset \Gamma$. Next, conjugation by $n_{c_{\mathrm{Cox}}}$ acts on $T$ as $c_{\mathrm{Cox}}$, so
+\[
+[t_0, n_{c_{\mathrm{Cox}}}] = t_0 c_{\mathrm{Cox}}(t_0)^{-1} = \exp\bigl(2\pi i(I - c_{\mathrm{Cox}})h\bigr) = c_{\mathrm{tot}}.
+\]
+Finally, $\det(I - c_{\mathrm{Cox}}|_\ft) = d \neq 0$ forces $\ft^{c_{\mathrm{Cox}}} = 0$. Whenever $\fz_\fk(t_0) = \ft$, we therefore have $\Lie Z_K(t_0, n_{c_{\mathrm{Cox}}}) = \ft^{c_{\mathrm{Cox}}} = 0$, so the centralizer is finite.
+\end{proof}
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, scale=0.87, transform shape]
+\definecolor{colDim}{RGB}{24,78,142}
+\definecolor{colDeg}{RGB}{27,120,55}
+\definecolor{colSC}{RGB}{175,112,14}
+\definecolor{colE8}{RGB}{14,112,62}
+\definecolor{colE6}{RGB}{24,78,142}
+\definecolor{colB3}{RGB}{118,42,131}
+
+\begin{scope}[yshift=5.20cm]
+  \node[anchor=west, font=\footnotesize\bfseries] at (0, 3.88)
+    {(a) Group dimension $\dim K$ vs.\ closed-curve field degree $[L:\bQ]$ across ten representative groups (log scale)};
+  \draw[line width=0.65pt, black!85] (0.9,0) rectangle (13.6,3.60);
+
+  \foreach \yy/\tlbl in {0.126/{3}, 0.823/{8}, 1.316/{16}, 2.097/{48}, 2.618/{100}, 3.264/{248}} {
+    \draw[black!10, line width=0.4pt] (0.9,\yy) -- (13.6,\yy);
+    \draw[black!75, line width=0.5pt] (0.9,\yy) -- (0.80,\yy);
+    \node[anchor=east, font=\scriptsize] at (0.77,\yy) {\tlbl};
+  }
+  \node[rotate=90, anchor=south, font=\scriptsize] at (0.05, 1.80) {Value (log scale)};
+
+  \draw[colSC, line width=0.95pt, densely dotted] (0.9,0.823) -- (13.6,0.823);
+
+  \foreach \xx/\yd/\yg/\glbl in {
+    1.55/0.126/1.316/{$A_1$},
+    2.82/0.823/2.097/{$A_2$},
+    4.09/1.221/0.823/{$G_2$},
+    5.36/1.509/1.316/{$B_3$},
+    6.63/1.509/1.316/{$C_3$},
+    7.90/1.714/2.301/{$D_4$},
+    9.17/2.153/0.823/{$F_4$},
+    10.44/2.442/2.097/{$E_6$},
+    11.71/2.821/1.316/{$E_7$},
+    12.98/3.264/0.823/{$E_8$}} {
+    \draw[black!10, line width=0.4pt] (\xx,0) -- (\xx,3.60);
+    \draw[colDim!75, line width=1.1pt] (\xx-0.14,0) -- (\xx-0.14,\yd);
+    \draw[colDeg!80, line width=1.1pt, densely dashed] (\xx+0.14,0) -- (\xx+0.14,\yg);
+    \node[anchor=north, font=\scriptsize] at (\xx,-0.08) {\glbl};
+    \fill[colDim] (\xx-0.14,\yd) circle (2.6pt);
+    \node[rectangle, fill=colDeg, minimum size=4.8pt, inner sep=0pt] at (\xx+0.14,\yg) {};
+  }
+
+  \node[anchor=east, font=\tiny\bfseries, text=colDim, fill=white, inner sep=1pt] at (12.50,3.34)
+    {$E_8$: $\dim K = 248$};
+
+  \fill[white, opacity=0.96] (1.06,2.46) rectangle (8.75,3.48);
+  \draw[black!40, line width=0.45pt] (1.06,2.46) rectangle (8.75,3.48);
+  \draw[colDim, line width=1.25pt] (1.22,3.28) -- (1.74,3.28);
+  \fill[colDim] (1.48,3.28) circle (2.2pt);
+  \node[anchor=west, font=\tiny] at (1.82,3.28) {Compact Lie group dimension $\dim K$};
+  \draw[colDeg, line width=1.15pt, densely dashed] (1.22,2.96) -- (1.74,2.96);
+  \node[rectangle, fill=colDeg, minimum size=4.2pt, inner sep=0pt] at (1.48,2.96) {};
+  \node[anchor=west, font=\tiny] at (1.82,2.96) {Closed-curve degree $[L:\bQ]$ (adjoint, $\le 8 d_G^2$)};
+  \draw[colSC, line width=1.05pt, densely dotted] (1.22,2.64) -- (1.74,2.64);
+  \node[anchor=west, font=\tiny, text=colSC!90!black] at (1.82,2.64) {Simply connected ($E_1$, incl.\ $G_2,F_4,E_8$): $[L:\bQ]=8$};
+\end{scope}
+
+\begin{scope}[yshift=0.15cm]
+  \node[anchor=west, font=\footnotesize\bfseries] at (0, 3.98)
+    {(b) Complex character-variety dimension $(2g-2)\dim G$ vs.\ flat genus-independent $[L:\bQ]$ ($g = 2$ to $50$)};
+  \draw[line width=0.65pt, black!85] (0.9,0) rectangle (13.6,3.70);
+
+  \foreach \yy/\tlbl in {0.313/{8}, 0.580/{16}, 1.004/{48}, 1.287/{100}, 2.174/{$10^3$}, 3.061/{$10^4$}} {
+    \draw[black!10, line width=0.4pt] (0.9,\yy) -- (13.6,\yy);
+    \draw[black!75, line width=0.5pt] (0.9,\yy) -- (0.80,\yy);
+    \node[anchor=east, font=\scriptsize] at (0.77,\yy) {\tlbl};
+  }
+  \foreach \xx/\glbl in {1.300/{2}, 1.806/{5}, 2.650/{10}, 4.338/{20}, 6.869/{35}, 9.400/{50}} {
+    \draw[black!10, line width=0.4pt] (\xx,0) -- (\xx,3.70);
+    \draw[black!75, line width=0.5pt] (\xx,0) -- (\xx,-0.10);
+    \node[anchor=north, font=\scriptsize] at (\xx,-0.11) {\glbl};
+  }
+  \node[rotate=90, anchor=south, font=\scriptsize] at (0.05, 1.85) {Dim / degree (log)};
+  \node[anchor=north, font=\scriptsize] at (5.35, -0.44) {Curve genus $g$};
+
+  \draw[colE8, line width=1.30pt]
+    (1.300,1.904) -- (1.806,2.438) -- (2.650,2.750) -- (4.338,3.038) -- (6.869,3.263) -- (9.400,3.403);
+  \draw[colE6, line width=1.20pt]
+    (1.300,1.458) -- (1.806,1.992) -- (2.650,2.305) -- (4.338,2.593) -- (6.869,2.817) -- (9.400,2.958);
+  \draw[colB3, line width=1.10pt]
+    (1.300,0.952) -- (1.806,1.486) -- (2.650,1.799) -- (4.338,2.087) -- (6.869,2.311) -- (9.400,2.452);
+
+  \foreach \xx/\ye/\ys/\yb in {
+    1.300/1.904/1.458/0.952,
+    1.806/2.438/1.992/1.486,
+    2.650/2.750/2.305/1.799,
+    4.338/3.038/2.593/2.087,
+    6.869/3.263/2.817/2.311,
+    9.400/3.403/2.958/2.452} {
+    \fill[colE8] (\xx,\ye) circle (2.2pt);
+    \node[rectangle, fill=colE6, minimum size=4.2pt, inner sep=0pt] at (\xx,\ys) {};
+    \fill[colB3] (\xx,\yb) circle (2.0pt);
+  }
+
+  \draw[colE6, line width=1.0pt, dashed] (1.300,1.004) -- (9.400,1.004);
+  \draw[colB3, line width=1.0pt, dash dot] (1.300,0.580) -- (9.400,0.580);
+  \draw[colE8, line width=1.15pt, dashed] (1.300,0.313) -- (9.400,0.313);
+
+  \node[anchor=west, font=\tiny\bfseries, text=colE8] at (9.58,3.403)
+    {$\dim_\bC X_{E_8}(\Sigma_g) \to 24{,}304$};
+  \node[anchor=west, font=\tiny\bfseries, text=colE6] at (9.58,2.958)
+    {$\dim_\bC X_{E_6}(\Sigma_g) \to 7{,}644$};
+  \node[anchor=west, font=\tiny\bfseries, text=colB3] at (9.58,2.452)
+    {$\dim_\bC X_{B_3}(\Sigma_g) \to 2{,}058$};
+
+  \node[anchor=west, font=\tiny\bfseries, text=colE6] at (9.58,1.004)
+    {$E_{6,\mathrm{ad}}$: $[L:\bQ] = 48$};
+  \node[anchor=west, font=\tiny\bfseries, text=colB3] at (9.58,0.580)
+    {$B_3, C_3, E_{7,\mathrm{ad}}$: $[L:\bQ] = 16$};
+  \node[anchor=west, font=\tiny\bfseries, text=colE8] at (9.58,0.313)
+    {$E_8, F_4, G_2$ \& sc: $[L:\bQ] = 8$};
+\end{scope}
+\end{tikzpicture}
+\caption{Quantitative comparison of Lie invariants and genus-independent field degrees (Lemma~\ref{lem:cartan-factor} and Proposition~\ref{prop:field-degree}). \textbf{(a)}~Across ten concrete representative simple groups, the uniform closed-curve field degree $[L:\bQ]\le 8d_G^2$ depends only on the center order $d_G$ (the determinant of the Cartan matrix), not on group dimension: $E_8$ ($\dim K = 248$) requires only the fixed octic field $E_1$ of degree~$8$. \textbf{(b)}~As genus $g$ rises from $2$ to $50$, the moduli dimension $(2g-2)\dim G$ grows linearly to $24{,}304$ for $E_8$ while the uniform integral field degree remains flat.}
+\label{fig:field-degree}
+\end{figure}
+
+\subsection{Complete proof for genus \texorpdfstring{$g = 1$}{g = 1} across all components}\label{subsec:genus-one}
+
+\begin{theorem}[Complete genus $g = 1$ potential integral density across all components]\label{thm:g1}
+Let $G/\bZ$ be a split simply connected almost simple Chevalley group scheme of rank $r$ with center $Z(G)$ of order $d$, let $c \in Z(G)$, and let $E/F$ and $\Gamma \subset G(\cO_E)$ be given by~\eqref{eq:M-def}--\eqref{eq:Gamma-def} with $N = 1$ and $M = 2d^2$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item the complex twisted character variety $X_{G,c}(\Sigma_1)_\bC = \Hom_c(\bZ^2, G)_\bC \git G$ is irreducible, and its compact locus $\cM_{K,c}(\Sigma_1) = \Hom_c(\bZ^2, K)/K$ is connected;
+\item the image of $\Hom_c(\bZ^2, \Gamma)$ in $X_{G,c}(\Sigma_1)(\cO_E)$ is simultaneously Euclidean-dense in $\cM_{K,c}(\Sigma_1)$ and Zariski-dense in $X_{G,c}(\Sigma_1)_\bC$.
+\end{enumerate}
+\end{theorem}
+
+\emph{Proof overview.} Contracting unipotent Jordan parts inside a Borel subgroup of the reductive centralizer $Z_G(x_s, y_s)^\circ$ reduces every commuting or $c$-commuting pair to a semisimple pair. For $c = 1$, Steinberg's connectedness theorem conjugates every semisimple commuting pair into $T(\bC)^2$; for $c \in Z(G) \setminus \{1\}$, Borel--Friedman--Morgan's classification~\cite{BFM02} identifies the Levi torus $S_c$ and type-$A$ derived Levi subgroup $L_c = D(Z_G(S_c)) \cong \prod_j \SL_{n_j,\bZ}$, allowing Proposition~\ref{prop:coxeter-seed} to produce an integral rank-zero seed $(x_0, y_0) \in \Gamma^2$ with $[x_0, y_0] = c$ so that $\Phi_c(s_1, s_2) = [(s_1 x_0, s_2 y_0)]$ dominates both $X_{G,c}(\Sigma_1)_\bC$ and $\cM_{K,c}(\Sigma_1)$. Proposition~\ref{prop:sl2-density}(1) then yields simultaneous Euclidean and Zariski density. We give the complete Jordan-decomposition verification in Appendix~\ref{app:open-ball}.
+
+\section{Universal Root-Pole Transversality and Local Real-Analytic Goldman Twist Flows}\label{sec:transversality}
+
+Throughout \S\S\ref{sec:transversality}--\ref{sec:ribbon-rose}, let $G/\bZ$ be a simply connected almost simple Chevalley group scheme of rank $r \ge 1$, and let $K = \{g \in G(\bC) : \overline{g} = \theta(g)\}$ be its compact real form (Lemma~\ref{lem:theta}) with Lie algebra $\fk$, maximal torus $T = T(\bC) \cap K$, Cartan subalgebra $\ft = \Lie(T)$, and $\Ad_K$-invariant inner product $\langle \cdot, \cdot \rangle$ (the negative Killing form). Write $\Phi = \Phi^+ \sqcup \Phi^-$ for the root system of $(\fg, \fh) = (\fk_\bC, \ft_\bC)$ with simple roots $\Delta = \{\alpha_1,\dots,\alpha_r\}$, and fix a Chevalley basis $\{H_{\alpha_i}\}_{i=1}^r \cup \{E_\alpha\}_{\alpha\in\Phi}$ of $\fg$ with $\overline{E_\alpha} = -E_{-\alpha}$ and $[E_\alpha, E_\beta] = N_{\alpha,\beta} E_{\alpha+\beta}$ ($N_{\alpha,\beta} \in \bZ \setminus \{0\}$ whenever $\alpha + \beta \in \Phi$). For each $\alpha \in \Phi^+$, set
+\begin{equation}\label{eq:A-B-basis}
+A_\alpha := E_\alpha - E_{-\alpha}, \qquad B_\alpha := i(E_\alpha + E_{-\alpha}) \in \fk_\alpha := \fk \cap (\fg_\alpha \oplus \fg_{-\alpha}),
+\end{equation}
+giving $\fk = \ft \oplus \bigoplus_{\alpha \in \Phi^+} \fk_\alpha$ with $\ad(x)(E_\alpha) = i\alpha(x) E_\alpha$ (for real functionals $\alpha \in \ft^*$) and
+\begin{equation}\label{eq:cartan-bracket}
+[x, A_\alpha] = \alpha(x) B_\alpha, \qquad [x, B_\alpha] = -\alpha(x) A_\alpha, \qquad x \in \ft.
+\end{equation}
+Write $\htroot(\gamma) = \sum_{i=1}^r m_i \ge 1$ for the height of $\gamma = \sum_{i=1}^r m_i \alpha_i \in \Phi^+$. Let $K^{\mathrm{reg}} := \{g \in K : \dim \fz_\fk(g) = r\}$ denote regular elements, $K^{\mathrm{cyc}} := \{g \in K : \overline{\langle g \rangle} \text{ is a maximal torus of } K\} \subset K^{\mathrm{reg}}$ topologically cyclic elements, and $\ft^{\mathrm{reg}} := \{x \in \ft : \alpha(x) \notin 2\pi\bZ\;\forall\,\alpha \in \Phi^+\}$.
+
+\subsection{Universal Root-Pole Transversality across all nine Lie types}\label{subsec:root-pole}
+
+In \S\ref{sec:ribbon-rose} we want iterated Goldman twists along the embedded curves $a_1^k b_1^{-1} a_2$ ($k \in \bZ$) to sweep out an open ball in $\cM_{K,c}(\Sigma_g)$. By Poincar\'e--Lefschetz annulus duality~\eqref{eq:annulus-duality} we reduce this to showing that any cocycle $u(a_2)$ that is orthogonal to $\fz_\fk(h t)$ for all regular $h t$ ($t \in T$) lies in $(1 - \Ad_h)(\ft)$. Below we show that this spanning condition holds generically in every simple compact Lie group.
+
+\begin{theorem}[Universal Root-Pole Transversality]\label{thm:root-pole}
+Define the subset
+\begin{equation}\label{eq:U-trans}
+U_{\mathrm{trans}} := \left\{ h \in K : \Big(\operatorname{span}_{t \in T :\, h t \in K^{\mathrm{reg}}} \fz_\fk(h t)\Big)^\perp = (1 - \Ad_h)(\ft) \right\} \subset K.
+\end{equation}
+For any maximal torus $T' = k T k^{-1} \subset K$, write $U_{\mathrm{trans}}(T') := k U_{\mathrm{trans}} k^{-1}$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $U_{\mathrm{trans}}$ is right-$T$-invariant ($U_{\mathrm{trans}} \cdot T = U_{\mathrm{trans}}$) and contains a nonempty real-analytic Zariski-open (hence dense open) subset of $K$.
+\item For every $g \in K^{\mathrm{reg}}$, $\{k \in K : k^{-1} g k \in U_{\mathrm{trans}}\}$ contains a nonempty dense open subset of $K$.
+\item For every $h \in U_{\mathrm{trans}}$ and every $g \in T \cap K^{\mathrm{cyc}}$, the exact group centralizer satisfies $Z_K(g, h) = Z(K)$.
+\end{enumerate}
+\end{theorem}
+
+\emph{Proof overview.} By $\Ad_K$-invariance of $\langle \cdot, \cdot \rangle$ we always have $(1 - \Ad_h)(\ft) \subseteq (\operatorname{span}_{h t \in K^{\mathrm{reg}}} \fz_\fk(h t))^\perp$, so~\eqref{eq:U-trans} is equivalent to the right-$T$-invariant spanning identity
+\begin{equation}\label{eq:spanning-id}
+\operatorname{span}_{t \in T :\, h t \in K^{\mathrm{reg}}} \fz_\fk(h t) + (1 - \Ad_h)(\ft) = \fk.
+\end{equation}
+We let $\{f_1,\dots,f_{2r}\} = \{\operatorname{Re}\chi_j, \operatorname{Im}\chi_j\}_{j=1}^r$ be the real and imaginary parts of the fundamental characters of $K$, with real-analytic $\Ad_K$-equivariant variation maps $F_i : K \to \fk$ defined by $\langle F_i(x), X \rangle = \left.\frac{d}{ds}\right|_{s=0} f_i(x e^{s X})$. By Steinberg~\cite[Theorems~6.1(b) and~8.1]{Ste65}, $\{F_1(x),\dots,F_{2r}(x)\}$ spans $\fz_\fk(x)$ at every $x \in K^{\mathrm{reg}}$, so by real-analyticity on $K$ we reduce part~(1) to exhibiting one height-weighted element $h_{\tau,\varepsilon} = e^{\varepsilon y_\tau}$ that obeys~\eqref{eq:spanning-id}. As we show in Remark~\ref{rem:px-counterexample}, vanishing odd Bernoulli numbers prevent the order-$\varepsilon^1$ expansion from reaching non-simple $B_\gamma$-directions; isolating poles at order $\varepsilon^2$ in a $\tau$-height-weighted basis, we get a lower-triangular block matrix that spans all four families of $\fk$ (Figure~\ref{fig:transversality}). In Appendix~\ref{app:root-pole} we carry out the full Baker--Campbell--Hausdorff calculation and deduce parts~(2) and~(3).
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, scale=0.87, transform shape]
+\definecolor{colCartan}{RGB}{44,123,182}
+\definecolor{colA}{RGB}{116,173,209}
+\definecolor{colSB}{RGB}{171,217,233}
+\definecolor{colNSB}{RGB}{21,128,61}
+\definecolor{colFail}{RGB}{220,38,38}
+\definecolor{colFailFill}{RGB}{252,165,165}
+
+\begin{scope}[yshift=5.95cm]
+  \node[anchor=west, font=\footnotesize\bfseries] at (0, 2.76)
+    {(a) Tangent spanning in $K = \SU(3)$ ($\dim K = 8$): Theorem~\ref{thm:root-pole} vs.\ Remark~\ref{rem:px-counterexample} counterexample};
+  \draw[line width=0.65pt, black!85] (3.2,0) rectangle (14.1,2.50);
+
+  \foreach \k in {0,2,4,6,8} {
+    \pgfmathsetmacro{\xx}{3.2 + \k * 1.04}
+    \draw[black!15, line width=0.4pt] (\xx,0) -- (\xx,2.50);
+    \draw[black!75, line width=0.5pt] (\xx,0) -- (\xx,-0.09);
+    \node[anchor=north, font=\scriptsize] at (\xx,-0.10) {\k};
+  }
+  \node[anchor=north, font=\scriptsize] at (7.36, -0.44) {Real dimension inside $\fsu(3)$ ($\dim_\bR \fsu(3) = 8$)};
+  \draw[black!70, densely dashed, line width=0.75pt] (11.52,0.52) -- (11.52,2.50);
+
+  \node[anchor=east, font=\scriptsize\bfseries, text=colNSB!90!black] at (3.08, 1.96) {Generic $h \in U_{\mathrm{trans}}$};
+  \node[anchor=east, font=\tiny, text=black!70] at (3.08, 1.68) {(Theorem~\ref{thm:root-pole})};
+  \fill[colCartan] (3.20,1.60) rectangle (5.28,2.16);
+  \fill[colA] (5.28,1.60) rectangle (8.40,2.16);
+  \fill[colSB] (8.40,1.60) rectangle (10.48,2.16);
+  \fill[colNSB] (10.48,1.60) rectangle (11.52,2.16);
+  \draw[black!75, line width=0.5pt] (3.20,1.60) rectangle (11.52,2.16);
+  \node[font=\tiny\bfseries, text=white] at (4.24,1.88) {$\ft$ (2)};
+  \node[font=\tiny\bfseries, text=black!90] at (6.84,1.88) {$\varepsilon^1 A_\alpha$ (3)};
+  \node[font=\tiny\bfseries, text=black!90] at (9.44,1.88) {$\varepsilon^1 B_\alpha$ (2)};
+  \node[font=\tiny\bfseries, text=white] at (11.00,1.88) {$\varepsilon^2$ (1)};
+  \node[anchor=west, font=\scriptsize\bfseries, text=colNSB] at (11.72,1.88) {8/8 (full)};
+
+  \node[anchor=east, font=\scriptsize\bfseries, text=colFail] at (3.08, 1.06) {Symmetric $h = h^T$};
+  \node[anchor=east, font=\tiny, text=black!70] at (3.08, 0.78) {(Remark~\ref{rem:px-counterexample})};
+  \fill[colFail!80] (3.20,0.68) rectangle (8.40,1.24);
+  \fill[colFail!40] (8.40,0.68) rectangle (10.48,1.24);
+  \fill[colFailFill] (10.48,0.68) rectangle (11.52,1.24);
+  \draw[colFail, line width=0.65pt] (3.20,0.68) rectangle (10.48,1.24);
+  \draw[colFail, densely dashed, line width=0.7pt] (10.48,0.68) rectangle (11.52,1.24);
+  \node[font=\tiny\bfseries, text=white] at (5.80,0.96) {Centralizer span $\le 5$};
+  \node[font=\tiny\bfseries, text=black!90] at (9.44,0.96) {$(1{-}\Ad_h)\ft{\le}2$};
+  \node[font=\tiny\bfseries, text=colFail] at (11.00,0.96) {$\ge 1$};
+  \node[anchor=west, font=\tiny\bfseries, text=colFail, draw=colFail, fill=colFailFill, inner sep=1.5pt] at (11.68,0.96) {$\le 7$ (codim $1$)};
+
+  \node[anchor=west, font=\tiny, text=colFail!90!black, fill=white, inner sep=1pt] at (3.30, 0.26)
+    {Failure locus $\mathrm{Sym}_{\SU(3)}\!\cdot T$: $\dim_\bR = 5{+}2 = 7$ (codim $1$, refuting~\cite[Lem.~2.1.34]{PX00})};
+\end{scope}
+
+\begin{scope}[yshift=0.35cm]
+  \node[anchor=west, font=\footnotesize\bfseries] at (0, 4.18)
+    {(b) Exact four-family spanning decomposition across $A_2$ and all five exceptional Lie types (Theorem~\ref{thm:root-pole})};
+  \draw[line width=0.65pt, black!85] (2.2,0) rectangle (14.1,3.92);
+
+  \foreach \pct/\xx in {0/2.20, 25/4.60, 50/7.00, 75/9.40, 100/11.80} {
+    \draw[black!12, line width=0.4pt] (\xx,0) -- (\xx,3.92);
+    \draw[black!75, line width=0.5pt] (\xx,0) -- (\xx,-0.09);
+    \node[anchor=north, font=\scriptsize] at (\xx,-0.10) {$\pct\%$};
+  }
+  \node[anchor=north, font=\scriptsize] at (7.0, -0.46) {Share of $\dim K = r + 2|\Phi^+|$ spanned by each family};
+
+  \foreach \yy/\lbl/\cA/\cB/\cC/\rlbl in {
+    3.44/{$A_2$ ($8$)}/2.400/6.000/8.400/{12.5\% $\varepsilon^2$},
+    2.84/{$G_2$ ($14$)}/1.371/5.486/6.857/{28.6\% $\varepsilon^2$},
+    2.24/{$F_4$ ($52$)}/0.738/5.169/5.908/{38.5\% $\varepsilon^2$},
+    1.64/{$E_6$ ($78$)}/0.738/5.169/5.908/{38.5\% $\varepsilon^2$},
+    1.04/{$E_7$ ($133$)}/0.505/5.053/5.558/{42.1\% $\varepsilon^2$},
+    0.44/{$E_8$ ($248$)}/0.310/4.955/5.265/{45.2\% $\varepsilon^2$}} {
+    \node[anchor=east, font=\scriptsize\bfseries] at (2.10, \yy) {\lbl};
+    \fill[colCartan] (2.20,\yy-0.20) rectangle (2.20+\cA,\yy+0.20);
+    \fill[colA] (2.20+\cA,\yy-0.20) rectangle (2.20+\cB,\yy+0.20);
+    \fill[colSB] (2.20+\cB,\yy-0.20) rectangle (2.20+\cC,\yy+0.20);
+    \fill[colNSB] (2.20+\cC,\yy-0.20) rectangle (11.80,\yy+0.20);
+    \draw[black!65, line width=0.45pt] (2.20,\yy-0.20) rectangle (11.80,\yy+0.20);
+    \node[anchor=west, font=\tiny\bfseries, text=colNSB!90!black] at (11.96, \yy) {\rlbl};
+  }
+
+  \draw[black!35, line width=0.45pt, rounded corners=1.5pt] (1.30, -1.56) rectangle (14.40, -1.14);
+  \fill[colCartan] (1.48,-1.44) rectangle (1.80,-1.26);
+  \node[anchor=west, font=\tiny] at (1.86,-1.35) {Cartan $\ft$ ($r$)};
+  \fill[colA] (3.78,-1.44) rectangle (4.10,-1.26);
+  \node[anchor=west, font=\tiny] at (4.16,-1.35) {$\varepsilon^1$ root $A_\alpha$ ($|\Phi^+|$)};
+  \fill[colSB] (6.88,-1.44) rectangle (7.20,-1.26);
+  \node[anchor=west, font=\tiny] at (7.26,-1.35) {$\varepsilon^1$ simple $B_\alpha$ ($r$)};
+  \fill[colNSB] (9.74,-1.44) rectangle (10.06,-1.26);
+  \node[anchor=west, font=\tiny\bfseries, text=colNSB] at (10.12,-1.35) {$\varepsilon^2$ non-simple $B_\gamma$ ($|\Phi^+|-r$)};
+\end{scope}
+\end{tikzpicture}
+\caption{Root-pole transversality and the $\SU(3)$ counterexample (Theorem~\ref{thm:root-pole} and Remark~\ref{rem:px-counterexample}). \textbf{(a)}~In $K = \SU(3)$, a generic $h \in U_{\mathrm{trans}}$ spans all $8$ dimensions, whereas symmetric unitary matrices $h = h^T$ have span of dimension at most $7$. Their right-$T$ translates form a real-codimension-$1$ failure locus that refutes~\cite[Lemma~2.1.34]{PX00}. \textbf{(b)}~Across $A_2$ and all five exceptional Lie types, the height-weighted order-$\varepsilon^2$ non-simple $B_\gamma$ family accounts for up to $45.2\%$ ($112/248$ in $E_8$) of $\dim K$, which shows why order-$\varepsilon^1$ Bernoulli expansions miss nearly half of $\fk$.}
+\label{fig:transversality}
+\end{figure}
+
+\begin{remark}[Comparison with Pickrell--Xia and an explicit $\SU(3)$ codimension-one counterexample to~{\cite[Lemma~2.1.34]{PX00}}]\label{rem:px-counterexample}
+Pickrell and Xia~\cite[Lemma~2.1.34]{PX00} assert a codimension-$\ge 2$ form of~\eqref{eq:spanning-id} from powers of $x \in \ft$ in $\log(e^{\varepsilon y} e^x)$, but two obstructions arise (Figure~\ref{fig:transversality}). At order $\varepsilon^1$, the coefficient is $\frac{\ad(x)}{e^{\ad(x)}-1}(y) = y - \frac{1}{2}[x,y] + \sum_{k\ge 1}\frac{B_{2k}}{(2k)!}\ad(x)^{2k}(y)$. Since every odd Bernoulli number $B_{2k+1}$ ($k \ge 1$) is zero, order $\varepsilon^1$ misses all $|\Phi^+| - r$ non-simple $B_\gamma$-directions, which is $112/248$ of the Lie algebra in $E_8$.
+
+In addition, the real-codimension-$\ge 2$ claim in~\cite[Lemma~2.1.34]{PX00} fails already for $K = \SU(3)$. Here we take $T$ diagonal and we choose $h \in \SU(3)$ symmetric unitary ($h^T = h$) with all entries nonzero; these matrices form a relatively open $5$-dimensional subset of $\SU(3)/\SO(3)$ whose generic point is regular. For any $t \in T$ with $h t \in K^{\mathrm{reg}}$, every $X \in \fsl_3(\bC)$ commuting with $h t$ is a polynomial in $h t$. Since $(h t)^T = t h = h^{-1}(h t) h$, we see that $X^T = h^{-1} X h$, so $X$ lies in a fixed $5$-dimensional complex subspace whose intersection with $\fsu(3)$ has real dimension at most $5$. Adding $(1 - \Ad_h)(\ft)$ adds at most $2$, so for every $g \in T^{\mathrm{reg}}$ the total span has dimension at most $7 < 8$. Since $h t$ is symmetric only when $t h = h t$ (forcing $t$ to be scalar), the right-$T$-saturated failure set $\mathrm{Sym}_{\SU(3)} \cdot T$ has real dimension $5 + 2 = 7$, or real codimension~$1$; we check it directly in Appendix~\ref{app:invariants}. In Theorem~\ref{thm:root-pole} we use only dense openness and never codimension two. In Theorems~\ref{thm:closed}--\ref{thm:abelian} we never use ergodicity, and we cite~\cite[(2.1.3)]{PX00} solely for the elementary Dehn twist identities~\eqref{eq:dehn-twist}.
+\end{remark}
+
+When selecting generic handle holonomies in \S\ref{sec:ribbon-rose}, we also need Cartan subalgebras transverse to the $2r$-dimensional sum $W = \ft_1 + \ft_2$ (or $\fz_\fk(a'_1) + \fz_\fk(b'_1)$). The next lemma gives this transversality in every rank.
+
+\begin{lemma}[Minimal adjoint-orbit dimension and generic Cartan transversality]\label{lem:cartan-trans}
+Let $K$ be a connected compact simple Lie group of rank $r$. For every nonzero $v \in \fk$, the adjoint orbit $\cO_v = \Ad_K(v)$ has dimension $\dim \cO_v \ge 2r$. Hence, for any linear subspace $W \subset \fk$ with $\dim W \le 2r$, the subset
+\begin{equation}\label{eq:cartan-trans}
+\{k \in K : \Ad_k(\ft) \cap W = \{0\}\}
+\end{equation}
+is nonempty, open, and dense in $K$.
+\end{lemma}
+
+\begin{proof}
+Conjugate $v$ into the closed positive Weyl chamber of $\ft \setminus \{0\}$ and choose a simple root $\alpha_0 \in \Delta$ with $\alpha_0(v) > 0$. Its centralizer $\fz_\fk(v)$ is a proper Levi subalgebra with root subsystem $\Phi_L = \{\alpha \in \Phi : \alpha(v) = 0\}$, so $\dim \cO_v = 2|\Phi^+ \setminus \Phi_L^+|$. Root the connected Dynkin diagram at $\alpha_0$. For every $\alpha_j \in \Delta$, induction on the path length $|P_j|$ shows that the path sum $\gamma_j := \sum_{\beta \in P_j} \beta$ is a positive root satisfying $\gamma_j(v) \ge \alpha_0(v) > 0$. Since these roots have distinct supports, $|\Phi^+ \setminus \Phi_L^+| \ge r$, so $\dim \cO_v \ge 2r$.
+
+For any subspace $W \subset \fk$ of dimension $\dim W \le 2r$, consider the compact real-algebraic incidence variety $I := \{(k, [v]) \in K \times \bP(W) : \Ad_{k^{-1}}(v) \in \ft\}$. Since $\cO_v \cap \ft$ is a finite Weyl orbit, each fiber $F_{[v]}$ is a finite union of $Z_K(v)$-cosets, of dimension $\dim K - \dim \cO_v \le \dim K - 2r$. The projection $\pi_1(I) \subset K$ is therefore a closed semi-algebraic set of dimension at most $\dim I \le (\dim W - 1) + (\dim K - 2r) \le \dim K - 1 < \dim K$, so its complement~\eqref{eq:cartan-trans} is nonempty, open, and dense.
+\end{proof}
+
+\subsection{Parabolic annulus duality and local real-analytic Goldman twist flows}\label{subsec:goldman-flows}
+
+Let $\Sigma = \Sigma_{g,b}$ be a compact connected oriented surface of genus $g \ge 2$ with $b \ge 0$ boundary circles $d_1,\dots,d_b$ and fixed conjugacy classes $C_1,\dots,C_b \subset K$ (in \S\ref{sec:ribbon-rose}, $b = 1$ with relation value $c \in Z(K)$ and $C_1 = \{c^{-1}\}$ under $\prod_{i=1}^g [a_i,b_i] c_1 = 1$). Let $\Hom_C(\pi_1(\Sigma), K)^{\mathrm{good}}$ be the open locus where $Z_K(\rho) = Z(K)$ (so $K_{\mathrm{ad}} = K/Z(K)$ acts freely), and set $\cM_{K,C}(\Sigma)^{\mathrm{good}} := \Hom_C(\pi_1(\Sigma), K)^{\mathrm{good}} / K$.
+
+At any $\rho \in \Hom_C(\pi_1(\Sigma), K)^{\mathrm{good}}$, the tangent space to $\cM_{K,C}(\Sigma)^{\mathrm{good}}$ is the parabolic cohomology
+\begin{equation}\label{eq:par-coh}
+T_{[\rho]} \cM_{K,C}(\Sigma)^{\mathrm{good}} = H^1_{\mathrm{par}}(\Sigma, \Ad\rho) := \im\!\Big(H^1(\Sigma, \partial\Sigma; \Ad\rho) \longrightarrow H^1(\Sigma; \Ad\rho)\Big),
+\end{equation}
+identified with cocycles $u \in Z^1(\pi_1(\Sigma), \Ad\rho)$ obeying $u(d_j) \in \im(1 - \Ad_{\rho(d_j)})$ modulo coboundaries $B^1(\pi_1(\Sigma), \Ad\rho)$. Since $\fz_\fk(\rho) = 0$, Poincar\'e--Lefschetz duality paired with $\langle \cdot, \cdot \rangle$ yields a nondegenerate alternating form $\omega$ on $H^1_{\mathrm{par}}(\Sigma, \Ad\rho)$, and the relation differential has zero cokernel (annihilator $H^0(\Sigma; \Ad\rho) = \fz_\fk(\rho) = 0$). Hence $\Hom_C(\pi_1(\Sigma), K)^{\mathrm{good}}$ is a smooth real-analytic manifold of dimension $(2g - 1)\dim K + \sum_{j=1}^b \dim C_j$, and $\cM_{K,C}(\Sigma)^{\mathrm{good}}$ is a smooth symplectic manifold of dimension $(2g - 2)\dim K + \sum_{j=1}^b \dim C_j$.
+
+Let $\gamma \subset \Sigma^\circ$ be an oriented simple interior closed curve, and pick a parallel coefficient $X \in \fz_\fk(\rho(\gamma))$; this makes sense for every $\rho(\gamma) \in K$, including identity and central elements. Choose a collar annulus $N(\gamma) \cong \gamma \times (-\epsilon, \epsilon)$ together with a bump $1$-form $\beta_\gamma = \phi(s)\,ds$ satisfying $\int_{-\epsilon}^\epsilon \phi(s)\,ds = 1$. Extending $X \otimes \beta_\gamma$ by zero outside $N(\gamma)$ gives a cohomology class $\delta_{\gamma, X} \in H^1_{\mathrm{par}}(\Sigma, \Ad\rho)$, tangent to cutting $\Sigma$ along $\gamma$ and regluing by $\exp(s X)$~\cite[(4.4), (4.6), Theorems~4.5 and~4.7]{Gol86}. Integrating over the collar gives the duality pairing
+\begin{equation}\label{eq:annulus-duality}
+\omega([u], \delta_{\gamma, X}) = \pm \langle u(\gamma), X \rangle \qquad \forall\, [u] \in H^1_{\mathrm{par}}(\Sigma, \Ad\rho),\; X \in \fz_\fk(\rho(\gamma)).
+\end{equation}
+Three special cases enter our proofs:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item On a handle generator $b_i$ with $\rho(b_i) = 1$, varying $a_i \mapsto a_i e^{s W}$ while fixing $b_i = 1$ and all other generators gives $\delta_{b_i, W}$ for every $W \in \fk$, with $\omega([u], \delta_{b_i, W}) = \pm \langle u(b_i), W \rangle$.
+\item On a separating interior circle $\sigma$ with central holonomy $\rho(\sigma) \in Z(K)$, every $X \in \fk = \fz_\fk(\rho(\sigma))$ defines the relative conjugation twist $\delta_{\sigma, X}$ with $\omega([u], \delta_{\sigma, X}) = \pm \langle u(\sigma), X \rangle$.
+\item On an interior curve $\gamma$ with regular holonomy $\rho(\gamma) \in K^{\mathrm{reg}}$, the $2r$ class-function gradients $F_1,\dots,F_{2r}$ span $\fz_\fk(\rho(\gamma))$ on $U_{\mathrm{reg}}(\gamma) := \{[\rho] \in \cM_{K,C}(\Sigma)^{\mathrm{good}} : \rho(\gamma) \in K^{\mathrm{reg}}\}$ and generate commuting local real-analytic twist flows $\Xi_{\gamma, f_i}^t$ with tangent vectors $\delta_{\gamma, F_i(\rho(\gamma))}$. Write $\Xi_\gamma^{\mathbf{t}} := \Xi_{\gamma, f_{2r}}^{t_{2r}} \circ \cdots \circ \Xi_{\gamma, f_1}^{t_1}$ for $\mathbf{t} \in \bR^{2r}$ near $0$.
+\end{itemize}
+
+\begin{proposition}[Local topologically-cyclic density transfer for iterated Goldman flows]\label{prop:cyclic-transfer}
+Let $S \subset \cM_{K,C}(\Sigma)$ be a closed $\Gamma_\Sigma$-invariant subset ($\Gamma_\Sigma = \Mod(\Sigma, \partial\Sigma)$), let $W$ be a connected real-analytic manifold, and let $\Psi : W \to \cM_{K,C}(\Sigma)^{\mathrm{good}}$ be a real-analytic map with $\Psi(W) \subset S$. Let $\gamma \subset \Sigma^\circ$ be an oriented simple closed curve such that $\Psi(w_0) \in U_{\mathrm{reg}}(\gamma)$ for some $w_0 \in W$ and
+\begin{equation}\label{eq:ev-submersion}
+\ev_\gamma \circ \Psi : \Psi^{-1}(U_{\mathrm{reg}}(\gamma)) \longrightarrow K^{\mathrm{reg}} / \conj(K)
+\end{equation}
+is a submersion at $w_0$. Then there exist an open neighborhood $W' \subset \Psi^{-1}(U_{\mathrm{reg}}(\gamma))$ of $w_0$ and $\delta > 0$ such that
+\begin{equation}\label{eq:psi-tilde}
+\widetilde{\Psi} : W' \times (-\delta, \delta)^{2r} \longrightarrow \cM_{K,C}(\Sigma)^{\mathrm{good}}, \qquad \widetilde{\Psi}(w, \mathbf{t}) := \Xi_\gamma^{\mathbf{t}}(\Psi(w)),
+\end{equation}
+is well-defined and satisfies $\widetilde{\Psi}(W' \times (-\delta, \delta)^{2r}) \subset S$.
+\end{proposition}
+
+\begin{proof}
+Since $K$ is simply connected, $W$ acts freely on $T^{\mathrm{reg}}$, so $K^{\mathrm{reg}}/\conj(K) \cong T^{\mathrm{reg}}/W$ is a smooth real-analytic manifold. We choose a precompact open neighborhood $W'$ of $w_0$ with $\overline{W'} \subset \Psi^{-1}(U_{\mathrm{reg}}(\gamma))$ on which $\ev_\gamma \circ \Psi$ is a submersion, and we pick $\delta > 0$ small enough that $\Xi_\gamma^{\mathbf{t}}(\Psi(w))$ stays in $U_{\mathrm{reg}}(\gamma)$ on $W' \times (-\delta, \delta)^{2r}$. Since $T^{\mathrm{reg}} \setminus K^{\mathrm{cyc}} = \bigcup_{0\neq \chi \in X^*(T)} \{t \in T^{\mathrm{reg}} : \chi(t) = 1\}$ has Haar measure zero, $K^{\mathrm{cyc}}/\conj(K)$ has full Lebesgue measure in $K^{\mathrm{reg}}/\conj(K)$. Pulling back along the submersion, we see that $W'_{\mathrm{cyc}} := (\ev_\gamma \circ \Psi)^{-1}(K^{\mathrm{cyc}}/\conj(K)) \cap W'$ is dense in $W'$. At every $w \in W'_{\mathrm{cyc}}$ we have $\rho(\gamma) \in K^{\mathrm{cyc}}$, so the Dehn twist orbit $\{\tau_\gamma^n(\Psi(w)) : n \in \bZ\} \subset S$ twists along $\gamma$ by the dense subgroup $\langle \rho(\gamma) \rangle \subset T_{\rho(\gamma)}$. By closedness of $S$ and continuity of $\widetilde{\Psi}$ we get $\widetilde{\Psi}(W' \times (-\delta, \delta)^{2r}) \subset S$.
+\end{proof}
+
+\section{Embedded Ribbon-Rose Submersion and Proof of \texorpdfstring{Theorem~\ref{thm:closed}}{Theorem 1.1} for All \texorpdfstring{$g \ge 2$}{g >= 2}}\label{sec:ribbon-rose}
+
+Here we work on the one-holed surface $\Sigma_{g,1}$ ($g \ge 2$) with central relation value $c \in Z(G) \subset K$ ($c_1 = c^{-1}$ under $\prod_{i=1}^g [a_i,b_i] c_1 = 1$), and we set $S_c := \overline{\im(\Hom_c(\pi_1(\Sigma_g), \Gamma))} \subset \cM_{K,c}(\Sigma_g)$, which is closed and $\Gamma_{g,1}$-invariant.
+
+\subsection{Ribbon-rose embedded simple curves and nonempty open ball in \texorpdfstring{$S_c$}{Sc}}\label{subsec:open-ball}
+
+We realize $\Sigma_{g,b}$ ($b = 1$ here; general $b = n$ in \S\ref{sec:punctured}) as a thickened ribbon rose formed from a basepoint disk $D_*$ with $g$ handle ribbons and $b$ boundary collars attached in cyclic order around $\partial D_*$,
+\begin{equation}\label{eq:ribbon-order}
+(a_1^+, b_1^-, a_1^-, b_1^+), \;\dots,\; (a_g^+, b_g^-, a_g^-, b_g^+), \;(c_1^+, c_1^-), \;\dots,\; (c_b^+, c_b^-),
+\end{equation}
+and we cap the complementary face to recover $\prod_{i=1}^g [a_i,b_i]\prod_{j=1}^b c_j = 1$. In every block, $a_i$ ($a_i^+ \to a_i^-$), $b_i^{-1}$ ($b_i^- \to b_i^+$), and $c_j$ ($c_j^+ \to c_j^-$) all have outgoing half-edge before incoming half-edge in~\eqref{eq:ribbon-order}. For any two letters $u, x$ from distinct blocks among $\{a_i, b_i^{-1}, c_j\}$, we join incoming ends to outgoing ends by two disjoint chords inside $D_*$ and realize $u x$ as an embedded simple closed curve (which is non-separating whenever at least one letter is from a handle). The one-handle Dehn twists~\cite[(2.1.3)]{PX00}
+\begin{equation}\label{eq:dehn-twist}
+\tau_{a_i} : (a_i, b_i) \longmapsto (a_i, b_i a_i^{-1}), \qquad \tau_{b_i} : (a_i, b_i) \longmapsto (a_i b_i^{-1}, b_i),
+\end{equation}
+fix $[a_i, b_i]$ and all other blocks. Applying $\tau_{a_i}^k$ ($b_i^{-1} \mapsto a_i^k b_i^{-1}$), we send $b_i^{-1} x$ to the embedded non-separating simple closed curve
+\begin{equation}\label{eq:twisted-curve}
+\tau_{a_i}^k(b_i^{-1} x) = a_i^k b_i^{-1} x \qquad (k \in \bZ)
+\end{equation}
+for every letter $x \in \{a_j, b_j^{-1}, c_\ell\}$ from any other block.
+
+\begin{theorem}[Nonempty open ball in $S_c$ for every $g \ge 2$ and $c \in Z(G)$]\label{thm:open-ball}
+For every simply connected almost simple Chevalley group $G/\bZ$, every $g \ge 2$, and every $c \in Z(G)$, the closed $\Gamma_{g,1}$-invariant subset $S_c \subset \cM_{K,c}(\Sigma_g)$ contains a nonempty Euclidean open subset of $\cM_{K,c}(\Sigma_g)^{\mathrm{good}}$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:open-ball} (Case $c = 1$, with Case $c \neq 1$ in Appendix~\ref{app:open-ball})]
+\emph{Case 1: $c = 1$.} For every tuple $a_1,\dots,a_g \in \Gamma$, the representation $(a_1,1,\dots,a_g,1)$ lies in $\Hom_1(\pi_1(\Sigma_g), \Gamma)$. Since $\overline{\iota_{v_1}(\Gamma)} = K$ by Proposition~\ref{prop:sl2-density}(3), the closed set $S_1$ contains the entire handlebody locus $\cH_{g,1}(K) := \{[g_1,1,\dots,g_g,1] : g_i \in K\}$. Write $W_0 \subset K^g$ for the open locus where $Z_K(g_1,\dots,g_g) = Z(K)$, and let $\Psi_0 : W_0 \to \cM_{K,1}(\Sigma_g)^{\mathrm{good}}$ denote the quotient map. We select a basepoint $w_0 = (g_1,\dots,g_g) \in W_0$ in three steps:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Choose $g_1 \in K^{\mathrm{cyc}}$, with maximal torus $T_1$ and Cartan subalgebra $\ft_1$.
+\item Using Theorem~\ref{thm:root-pole}(1) and Lemma~\ref{lem:cartan-trans}, choose $g_2 \in K^{\mathrm{cyc}} \cap U_{\mathrm{trans}}(T_1)$ (with torus $T_2$ and Cartan subalgebra $\ft_2$) such that $\ft_1 \cap \ft_2 = \{0\}$. Theorem~\ref{thm:root-pole}(3) then ensures $Z_K(g_1, g_2) = Z(K)$.
+\item When $g \ge 3$ and $3 \le j \le g$, choose $g_j \in K^{\mathrm{reg}} \cap U_{\mathrm{trans}}(T_1) \cap U_{\mathrm{trans}}(T_2)$ with $\ft_j \cap (\ft_1 + \ft_2) = \{0\}$. Such $g_j$ exist because $\dim(\ft_1 + \ft_2) = 2r$, so Theorem~\ref{thm:root-pole}(1) and Lemma~\ref{lem:cartan-trans} produce a nonempty dense open set.
+\end{itemize}
+
+Set $[\rho_0] := \Psi_0(w_0)$ and $L_1 := \im(d\Psi_0|_{w_0})$. Introduce the family of embedded simple closed curves from~\eqref{eq:twisted-curve}:
+\begin{equation}\label{eq:C1-curves}
+\cC_1 := \big\{a_1,\;\; a_1^k b_1^{-1} a_2 \; (k \in \bZ)\big\} \cup \big\{a_1^k b_1^{-1} a_j,\; a_2^\ell b_2^{-1} a_j \; (k,\ell \in \bZ,\; 3 \le j \le g)\big\}.
+\end{equation}
+Along $W_0$, where every $b_i = 1$, each curve $\gamma \in \cC_1$ evaluates to $g_1$, $g_1^k g_2$, $g_1^k g_j$, or $g_2^\ell g_j$. Since each expression depends freely with exponent $1$ on at least one coordinate $g_i$, the map $\ev_\gamma \circ \Psi_0$ is a submersion at $w_0$ whenever $\rho_0(\gamma) \in K^{\mathrm{reg}}$.
+
+Now let $[u] \in H^1(\Sigma_g, \Ad\rho_0)$ be $\omega$-orthogonal to $L_1$ and to every twist class $\delta_{\gamma, X}$ with $\gamma \in \cC_1$ and $\rho_0(\gamma) \in K^{\mathrm{reg}}$. We show that $[u] = 0$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item The curves $s \mapsto (\dots, g_i e^{s W_i}, 1, \dots)$ in $\Psi_0(W_0)$ have tangent vectors $\delta_{b_i, W_i} \in L_1$. Annulus duality~\eqref{eq:annulus-duality} therefore gives
+\begin{equation}\label{eq:ub-zero}
+u(b_1) = u(b_2) = \cdots = u(b_g) = 0.
+\end{equation}
+\item Orthogonality to $\delta_{a_1, X}$ ($X \in \ft_1$) places $u(a_1)$ in $\ft_1^\perp = \im(1 - \Ad_{g_1})$. Subtracting a coboundary $d Z_0$ preserves~\eqref{eq:ub-zero} and makes $u(a_1) = 0$.
+\item Evaluating on $a_1^k b_1^{-1} a_2$ ($g_1^k g_2 \in K^{\mathrm{reg}}$) gives $u(a_1^k b_1^{-1} a_2) = \Ad_{g_1^k}(u(a_2))$, so $u(a_2) \perp \fz_\fk(g_2 g_1^k)$. Since $\langle g_1 \rangle$ is dense in $T_1$ and $g_2 \in U_{\mathrm{trans}}(T_1)$, there is some $Z_1 \in \ft_1$ with $u(a_2) = (1 - \Ad_{g_2})(Z_1)$. Subtracting $d Z_1$ now makes $u(a_1) = u(a_2) = 0$.
+\item For each $3 \le j \le g$, testing $a_1^k b_1^{-1} a_j$ and $a_2^\ell b_2^{-1} a_j$ produces $Z_1 \in \ft_1$ and $Z_2 \in \ft_2$ such that $u(a_j) = (1 - \Ad_{g_j})(Z_1) = (1 - \Ad_{g_j})(Z_2)$. Then $Z_1 - Z_2$ lies in $\ft_j \cap (\ft_1 + \ft_2) = \{0\}$, so $Z_1 = Z_2 \in \ft_1 \cap \ft_2 = \{0\}$ and $u(a_j) = 0$.
+\end{enumerate}
+Hence $[u] = 0$. Choose finitely many curves $\gamma_1,\dots,\gamma_m \in \cC_1$ whose twist vectors span $H^1(\Sigma_g, \Ad\rho_0)$ modulo $L_1$. Iterating Proposition~\ref{prop:cyclic-transfer} on shrinking neighborhoods yields an open set $W' \subset W_0$ and $\delta > 0$ such that
+\begin{equation}\label{eq:iterated-psi}
+\Psi : W' \times (-\delta, \delta)^{2mr} \longrightarrow \cM_{K,1}(\Sigma_g)^{\mathrm{good}}, \qquad \Psi(w, \mathbf{t}^{(1)},\dots,\mathbf{t}^{(m)}) := \Xi_{\gamma_m}^{\mathbf{t}^{(m)}} \circ \cdots \circ \Xi_{\gamma_1}^{\mathbf{t}^{(1)}}(\Psi_0(w)),
+\end{equation}
+takes values in $S_1$ and is submersive at $(w_0, 0,\dots,0)$. Its image therefore contains a nonempty open ball in $S_1$.
+
+When $c \in Z(G) \setminus \{1\}$, we anchor Handle~$1$ at the regular Coxeter commutator seed $(a'_1, b'_1) = (t_0 n_0, n_0) \in \Gamma^2$ from Proposition~\ref{prop:coxeter-seed} and apply the same annulus-duality and Goldman-twist argument to the remaining $g - 1$ handles; see Appendix~\ref{app:open-ball} for the full Case~2 verification.
+\end{proof}
+
+\subsection{Upstairs real-form Zariski density and proof of \texorpdfstring{Theorem~\ref{thm:closed}}{Theorem 1.1}}\label{subsec:thm1-proof}
+
+\begin{lemma}[Upstairs real-form Zariski density]\label{lem:upstairs-zariski}
+Let $G$ be a connected simply connected almost simple complex algebraic group with compact real form $K \subset G(\bC)$, $g \ge 2$, and $c \in Z(G)$. For any nonempty Euclidean open subset $U \subset \cM_{K,c}(\Sigma_g)^{\mathrm{good}}$, its $K$-conjugation preimage $\widetilde{U} \subset \Hom_c(\pi_1(\Sigma_g), K)^{\mathrm{good}}$ is Zariski-dense in $\Phi_{G,g}^{-1}(c)$, and hence $U$ has Zariski-dense image in $X_{G,c}(\Sigma_g)_\bC$.
+\end{lemma}
+
+\begin{proof}
+The $K$-conjugation preimage $\widetilde{U} \subset \Hom_c(\pi_1(\Sigma_g), K)^{\mathrm{good}}$ is a nonempty open subset of a smooth real-analytic manifold of real dimension $N = (2g - 1)\dim K$. Since $\Hom_c(\pi_1(\Sigma_g), G(\bC)) = \Phi_{G,g}^{-1}(c)$ is cut out by the complexified commutator relation, the differential $d\Phi_{G,g}|_\rho$ at any $\rho \in \widetilde{U}$ is the complexification of the surjective map $d\Phi_{K,g}|_\rho$ (\S\ref{subsec:goldman-flows}). Thus $\rho$ is a smooth point of $\Phi_{G,g}^{-1}(c)$ with complex tangent space $T_\rho \widetilde{U} \otimes_\bR \bC$. In local holomorphic coordinates $(z_1,\dots,z_N)$ mapping $\widetilde{U}$ to an open subset of $\bR^N \subset \bC^N$, any $f \in \bC[\Phi_{G,g}^{-1}(c)]$ vanishing on $\widetilde{U}$ vanishes on the entire irreducible component through $\rho$. Since $\Phi_{G,g}^{-1}(c)$ is irreducible~\cite[Corollary~4.1.4]{AA16} and reduced (being a generically smooth flat local complete intersection), $f \equiv 0$. Pulling back regular functions along the dominant map $\Phi_{G,g}^{-1}(c) \to X_{G,c}(\Sigma_g)_\bC$ proves Zariski density.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:closed}]
+Let $\pi : \widetilde{G} \times_\bZ Z \to G$ be the central $\bZ$-isogeny~\eqref{eq:central-isogeny}, where $\widetilde{G} = \prod_{i=1}^m G_i$ and $d_G = \lcm_i |Z(G_i)|$. Choose the single field $L = E = F(\zeta_{4 d_G^2})$ from \S\ref{subsec:sl2-density}, with $M_G = 2d_G^2$ and $[L:\bQ] \le 4\varphi(4d_G^2) \le 8d_G^2$. Proposition~\ref{prop:sl2-density}(1) shows that $Z(\cO_L) \cap \Gamma_Z$ is Euclidean-dense in $Z(\bR_{\mathrm{cpt}})$ and Zariski-dense in $Z(\bC)$. For each simple factor $G_i$ and each $c_i \in Z(G_i)$, we invoke Theorem~\ref{thm:g1} when $g = 1$, and Theorem~\ref{thm:open-ball} together with Lemma~\ref{lem:upstairs-zariski} when $g \ge 2$. In either case, the image of $\Hom_{c_i}(\pi_1(\Sigma_g), \Gamma_i)$ has Euclidean closure containing a nonempty open subset of $\cM_{K_i, c_i}(\Sigma_g)$ (all of it for $g = 1$) and is Zariski-dense in $X_{G_i, c_i}(\Sigma_g)_\bC$. Pushing pairs $(\tilde{\rho}, \chi)$ forward along $\pi$ via Lemma~\ref{lem:isogeny-lift}(3) produces genuine representations in $\Hom(\pi_1(\Sigma_g), G(\cO_L)) \cap \Hom(\pi_1(\Sigma_g), K_G)$. Surjectivity of $\overline{\pi}_c$ from Lemma~\ref{lem:isogeny-lift}(1) establishes~(1). Finally, openness and surjectivity of the finite quotient $\cM_{\widetilde{K}, c}(\Sigma_g) \times Z(\bR_{\mathrm{cpt}})^{2g} \to \cM_{K_G, c}(\Sigma_g)$ from Lemma~\ref{lem:isogeny-lift}(2) establish~(2).
+\end{proof}
+
+\begin{remark}[Prospective full Euclidean density and dependence on Pickrell--Xia ergodicity]\label{rem:ergodicity}
+In Theorem~\ref{thm:closed} we do not use mapping class group ergodicity. For $\Sigma_{g,1}$ with central boundary class $\{c^{-1}\}$, \cite[Theorem~1.1]{PX02} relies on~\cite[Theorem~3.1]{PX00}, whose proof uses the codimension-$\ge 2$ claim~\cite[Lemma~2.1.34]{PX00} that we refuted in Remark~\ref{rem:px-counterexample}. Upgrading our nonempty open ball to full Euclidean density in $\cM_{K,c}(\Sigma_g)$ thus waits on an ergodicity proof that does not rely on~\cite[Lemma~2.1.34]{PX00}. If ergodicity holds on $\cM_{K,c}(\Sigma_g)$, then by local exponential linearization~\cite[Remark~3.3, \S\S 9.2--9.3]{AMM98} (or cross-sections~\cite{MW98}) and Sjamaar--Lerman~\cite[Theorem~5.9, Remark~5.10]{SL91}, we know that $\cM_{K,c}(\Sigma_g)^{\mathrm{good}}$ is connected and dense in $\cM_{K,c}(\Sigma_g)$, so any closed $\Gamma_{g,1}$-invariant subset containing an open ball is all of $\cM_{K,c}(\Sigma_g)$.
+\end{remark}
+
+\section{Punctured Curves via Unified Central-Block Submersion}\label{sec:punctured}
+
+Here we prove Theorem~\ref{thm:punctured} for punctured curves $\Sigma_{g,n}$ ($n \ge 1$). We cover all $g \ge 3$ with arbitrary quasi-unipotent or compact-realizable semisimple boundary classes, and we cover $g = 2$ whenever lifted classes admit toral representatives in $\widetilde{G}$ whose product is central, again with no use of ergodicity.
+
+\subsection{Irreducibility and dimension of punctured semisimple-class character varieties}\label{subsec:punctured-irred}
+
+Let $G/\bZ$ be simply connected almost simple, $g \ge 2$, $n \ge 1$, and $\cO = (\cO_1,\dots,\cO_n)$ an $n$-tuple of closed semisimple conjugacy classes in $G(\bC)$. We set
+\begin{equation}\label{eq:rel-rep}
+R_{G,\cO}(\Sigma_{g,n}) := \left\{(a_1,b_1,\dots,a_g,b_g,c_1,\dots,c_n) \in G(\bC)^{2g} \times \prod_{j=1}^n \cO_j : \prod_{i=1}^g [a_i,b_i]\prod_{j=1}^n c_j = 1\right\}
+\end{equation}
+and $\cM_{G,\cO}(\Sigma_{g,n})_{\bC,\mathrm{red}} := (R_{G,\cO}(\Sigma_{g,n}) \git G(\bC))_{\mathrm{red}}$.
+
+\begin{proposition}[Universal irreducibility and dimension for $g \ge 2$]\label{prop:punctured-irred}
+Let $G$ be a simply connected almost simple complex algebraic group, $g \ge 2$, $n \ge 1$, and $\cO_1,\dots,\cO_n \subset G(\bC)$ arbitrary semisimple conjugacy classes.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $R_{G,\cO}(\Sigma_{g,n})$ is irreducible of dimension $(2g - 1)\dim G + \sum_{j=1}^n \dim \cO_j$, and $\cM_{G,\cO}(\Sigma_{g,n})_{\bC,\mathrm{red}}$ is irreducible of dimension $(2g - 2)\dim G + \sum_{j=1}^n \dim \cO_j$.
+\item If $C = (C_1,\dots,C_n) \in (G \git_{\ad} G)^{\mathrm{reg}}(\bC)^n$ consists of regular semisimple classes with unique semisimple fibers $\cO_j = \chi_G^{-1}(C_j)_{\mathrm{red}}$, then $X_{G,C}(\Sigma_{g,n})_{\bC,\mathrm{red}} = \cM_{G,\cO}(\Sigma_{g,n})_{\bC,\mathrm{red}}$ is irreducible.
+\end{enumerate}
+\end{proposition}
+
+\emph{Proof overview.} When we pull back Aizenbud--Avni's flatness and fiber-irreducibility theorem~\cite[Corollary~4.1.4]{AA16} along the boundary product map, we obtain irreducibility and the dimension of $R_{G,\cO}(\Sigma_{g,n})$. We then build dense-generating pairs $(a_1, b_1) \in K^2$ and apply Steinberg's regular-semisimple criterion~\cite[\S 2.11]{Ste65} to get the quotient dimension and part~(2). We give the full proof in Appendix~\ref{app:punctured-proof}.
+
+\begin{remark}[Reduced structure and non-regular boundary classes]\label{rem:reduced}
+For general reductive groups in Theorem~\ref{thm:punctured}(2), we cannot omit reduction in general, even in characteristic zero. Already for $G = \PGL_2$, a regular semisimple involution has disconnected centralizer and invariant coordinate $\tr^2$, so we get a non-reduced doubled fiber at trace zero whose reduction is $\cM_{G,\cO^{\mathrm{ss}}}(\Sigma_{g,n})_{\bC,\mathrm{red}}$. When $C_j$ is not regular, the fiber $\chi_G^{-1}(C_j)$ has strictly larger dimension $\dim G - r > \dim \cO_j^{\mathrm{ss}}$ since nontrivial unipotent factors absent from $K$ enter. For compact-realizable data under the hypotheses of Theorem~\ref{thm:punctured}, the reduced semisimple-class locus $\cM_{G,\cO^{\mathrm{ss}}}(\Sigma_{g,n})_{\bC,\mathrm{red}}$ is exactly the Zariski closure of compact representations.
+\end{remark}
+
+\subsection{Mixed two-torus injectivity and unified central-block proof of \texorpdfstring{Theorem~\ref{thm:punctured}}{Theorem 1.2}}\label{subsec:punctured-proof}
+
+In the punctured-curve proof below, we isolate a closed-type block $\Sigma_{\mathrm{blk}}$ containing a generic handle pair $(A, B)$ and test an orthogonal cocycle $u$ on each exterior loop $x$ (holonomy $C = \rho_0(x)$) via the two families of twisted curves $A^k B x$ and $A B^\ell x$. Theorem~\ref{thm:root-pole} produces $Z_A \in \ft_A$ and $Z_B \in \ft_B$ such that $u(x) = (\Ad_{B^{-1}} - \Ad_C)(Z_A) = (1 - \Ad_{CA})(Z_B)$. Forcing $Z_A = Z_B = 0$ (and hence $u(x) = 0$) therefore comes down to injectivity of the mixed two-torus difference operator $\Lambda_{A,B,C}$ below.
+
+\begin{lemma}[Mixed two-torus boundary annihilator injectivity]\label{lem:mixed-torus}
+Let $K$ be a connected compact simply connected almost simple Lie group with Lie algebra $\fk$, and fix $C \in K$. For $(A, B) \in K^{\mathrm{reg}} \times K^{\mathrm{reg}}$ with Cartan subalgebras $\ft_A := \fz_\fk(A)$ and $\ft_B := \fz_\fk(B)$, define
+\begin{equation}\label{eq:lambda-map}
+\Lambda_{A,B,C} : \ft_A \times \ft_B \longrightarrow \fk, \qquad \Lambda_{A,B,C}(Z_A, Z_B) := \big(\Ad_{B^{-1}} - \Ad_C\big)(Z_A) - \big(1 - \Ad_{C A}\big)(Z_B).
+\end{equation}
+The locus of $(A, B) \in K^{\mathrm{reg}} \times K^{\mathrm{reg}}$ where $\Lambda_{A,B,C}$ is injective contains a nonempty Zariski-open (hence dense open) subset of $K \times K$.
+\end{lemma}
+
+\begin{proof}
+By means of the global real-analytic character gradients $F_i(A)$ and $F_i(B)$ from \S\ref{subsec:root-pole}, injectivity of $\Lambda_{A,B,C}$ is cut out by the nonvanishing of a sum of squared $2r \times 2r$ minors on the connected manifold $K^{\mathrm{reg}} \times K^{\mathrm{reg}}$. It therefore suffices to exhibit a single injective pair. Fix a maximal torus $T_0$ containing $C$ (so $\ft_0 \subset \fz_\fk(C)$), pick $Y_0 \in \ft_0^{\mathrm{reg}}$, and use Lemma~\ref{lem:cartan-trans} to choose $B \in K^{\mathrm{reg}}$ with $\ft_0 \cap \ft_B = \{0\}$. For small $\varepsilon > 0$, the element $A(\varepsilon) := e^{\varepsilon Y_0} C^{-1}$ lies in $T_0 \cap K^{\mathrm{reg}}$ and satisfies $\ft_{A(\varepsilon)} = \ft_0$ and $C A(\varepsilon) = e^{\varepsilon Y_0}$.
+
+Assume toward a contradiction that $\Lambda_{A(\varepsilon_m), B, C}(Z_A^{(m)}, Z_B^{(m)}) = 0$ with $\max(\|Z_A^{(m)}\|, \|Z_B^{(m)}\|) = 1$ along a sequence $\varepsilon_m \downarrow 0$. Since $\Ad_C(Z_A^{(m)}) = Z_A^{(m)}$, we obtain
+\begin{equation}\label{eq:lambda-asymp}
+\big(\Ad_{B^{-1}} - 1\big)(Z_A^{(m)}) = \big(1 - \Ad_{e^{\varepsilon_m Y_0}}\big)(Z_B^{(m)}) = -\varepsilon_m \ad_{Y_0}(Z_B^{(m)}) + O(\varepsilon_m^2).
+\end{equation}
+Letting $m \to \infty$ gives $(\Ad_{B^{-1}} - 1)(Z_A^{(\infty)}) = 0$, so $Z_A^{(\infty)} \in \ft_0 \cap \ft_B = \{0\}$. Hence $\|Z_B^{(m)}\| = 1$ for large $m$ and $\|Z_A^{(m)}\| = O(\varepsilon_m)$. Pass to a subsequence with limits $\widetilde{Z}_A := \lim \varepsilon_m^{-1} Z_A^{(m)} \in \ft_0$ and $Z_B := \lim Z_B^{(m)} \in \ft_B$ ($\|Z_B\| = 1$). Dividing~\eqref{eq:lambda-asymp} by $\varepsilon_m$ yields
+\begin{equation}\label{eq:lambda-lim}
+\big(\Ad_{B^{-1}} - 1\big)(\widetilde{Z}_A) = -\ad_{Y_0}(Z_B).
+\end{equation}
+We take the inner product of~\eqref{eq:lambda-lim} with $\widetilde{Z}_A \in \ft_0$. The right-hand side vanishes since $\langle [Y_0, Z_B], \widetilde{Z}_A \rangle = -\langle Z_B, [Y_0, \widetilde{Z}_A] \rangle = 0$, while the left-hand side is $-\frac{1}{2}\|(\Ad_{B^{-1}} - 1)(\widetilde{Z}_A)\|^2$. Thus $\widetilde{Z}_A \in \ft_0 \cap \ft_B = \{0\}$. Going back to~\eqref{eq:lambda-lim} we get $Z_B \in \ft_B \cap \fz_\fk(Y_0) = \ft_B \cap \ft_0 = \{0\}$, which contradicts $\|Z_B\| = 1$.
+\end{proof}
+
+\begin{theorem}[Unified proof of Theorem~\ref{thm:punctured} for punctured curves]\label{thm:punctured-proof}
+Under the hypotheses of Theorem~\ref{thm:punctured}, there exists a finite extension $L/K_0$ (with complex embedding extending $K_0 \hookrightarrow \bC$ and compatible with $K_G$) satisfying conclusions~(1) and~(2) of Theorem~\ref{thm:punctured}.
+\end{theorem}
+
+\emph{Proof overview.} When we lift along $\pi : \widetilde{G} \times_\bZ Z \to G$ and cut $\Sigma_{g,n}$ along a separating circle $\sigma_0$, we isolate a closed-type block $\Sigma_{\mathrm{blk}}$ of genus $g_{\mathrm{blk}} \ge 2$ with central relation value, so Theorem~\ref{thm:open-ball} gives a raw open block inside $\widetilde{S}_C$ with no ergodicity. We then pick a submersive handle pair $(A_0, B_0)$ satisfying Lemma~\ref{lem:mixed-torus} and kill every orthogonal cocycle via twisted curves $A^k B x$ and $A B^\ell x$, which gives an open ball in $S_C$ and Zariski density in $R_{G,\cO^{\mathrm{ss}}}(\Sigma_{g,n})$. In Appendix~\ref{app:punctured-proof} we give the complete five-step proof.
+
+\section{Abelian Varieties, Higher-Dimensional Corollaries, and Field-Degree Bounds}\label{sec:corollaries}
+
+\subsection{Complex abelian varieties and higher-dimensional corollaries}\label{subsec:abelian}
+
+\begin{corollary}[Abelian varieties, products of curves, and split fibrations]\label{cor:higher-dim}
+Let $G/\bZ$ be a connected reductive Chevalley group scheme.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(Abelian varieties.)} Given any complex abelian variety $A$ of dimension $m \ge 1$, there exists a finite extension $L/\bQ$ such that $X_G(A)(\cO_L)$ is Zariski-dense in every irreducible component of $X_G(A)_\bC$.
+\item \emph{(Products of curves.)} Let $Y = X_1 \times \cdots \times X_k$ be a product of smooth projective curves of genera $g_i \ge 1$. Suppose an irreducible component $V \subset X_G(Y)_\bC$ is dominated by a component of $\prod_{i=1}^k X_{H_i}(X_i)_\bC \to X_G(Y)_\bC$ arising from pairwise commuting connected reductive Chevalley $\bZ$-subgroups $H_i \subset G$, twisted by finite central characters $\chi_i : \pi_1(X_i) \to Z(G)(\overline{\bQ})$. Then $X_G(Y)(\cO_L)$ is Zariski-dense in $V$ for some finite extension $L/\bQ$.
+\item \emph{(Split fibrations.)} Let $f : Y \to X$ be a smooth projective morphism from a connected variety $Y$ onto a curve $X$ of genus $g \ge 1$ that admits a section $s : X \to Y$. Then $f^* : X_G(X) \hookrightarrow X_G(Y)$ is a closed immersion of affine $\bZ$-schemes, and its $\cO_L$-integral points are Zariski-dense in every irreducible component of $f^*(X_G(X))_\bC$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1)~Since $\pi_1(A) \cong \bZ^{2m}$, the scheme $X_G(A)$ is defined over $\bZ$ and breaks into finitely many geometric irreducible components $V_1,\dots,V_q$ over $\overline{\bQ}$. We fix one component $V = V_\nu$, put $\Omega := \overline{\overline{\bQ}(V)}$, and pick a closed $G(\Omega)$-orbit $(x_1,\dots,x_{2m}) \in \Hom(\bZ^{2m}, G(\Omega))$ representing the geometric generic point of $V$. By Bate--Martin--R\"ohrle~\cite[Corollary~3.7, \S 2.4]{BMR05}, the Zariski closure $D := \overline{\langle x_1,\dots,x_{2m} \rangle}^{\mathrm{Zar}} \subset G_\Omega$ is a commuting reductive (hence diagonalizable) group, so it splits as $D = S \times F$, where $S$ is a torus and $F$ is finite abelian of some exponent $e_\nu \ge 1$. Conjugating in $G(\Omega)$, we may assume $S \subset T$, so both $S$ and its centralizer $Z_G(S)$ are defined over $\bZ$. We write $x_i = s_i f_i$ with $s_i \in S(\Omega)$ and $f_i \in F \subset Z_G(S)(\Omega)$ satisfying $f_i^{e_\nu} = 1$. Since $F$ is finite and $\operatorname{char}(\Omega) = 0$, we have $H^1(F, \Lie Z_G(S)_\Omega) = 0$, so the $Z_G(S)_\Omega$-conjugacy orbit of $\rho_F : F \to Z_G(S)_\Omega$ is open in $\Hom(F, Z_G(S))_\Omega$. Since $\overline{\bQ}$-points stay Zariski-dense after base change to $\Omega$, $\rho_F$ is conjugate inside $Z_G(S)(\Omega)$ to a homomorphism defined over $\overline{\bQ}$, which moves every $f_i$ into $Z_G(S)(L_V)$ for a number field $L_V/\bQ$ while fixing all $s_i \in S(\Omega)$.
+
+It follows that the morphism $\psi_V : S^{2m} \to X_G(\bZ^{2m})$ defined over $L_V$ by $(t_1,\dots,t_{2m}) \mapsto [(t_1 f_1,\dots,t_{2m} f_{2m})]$ dominates $V$. We pick a single number field $L_0/\bQ$ containing $\sqrt{2}$ (so $\rk\cO_{L_0}^\times \ge 1$) together with all $L_{V_\nu}$, so $S(\cO_{L_0})^{2m}$ is Zariski-dense in $S(\bC)^{2m}$. For $e := e_\nu$, we consider the integral restriction morphism
+\begin{equation}\label{eq:res-e}
+\res_e : X_G(\bZ^{2m}) \longrightarrow X_G(\bZ^{2m}), \qquad [(g_1,\dots,g_{2m})] \longmapsto [(g_1^e,\dots,g_{2m}^e)],
+\end{equation}
+induced by the subgroup $e\bZ^{2m} \subset \bZ^{2m}$. By Cotner~\cite[Theorem~1.1 and Erratum]{Cot23}, $\res_e$ is a finite morphism of affine $\bZ$-schemes. For any $(t_1,\dots,t_{2m}) \in S(\cO_{L_0})^{2m}$ we have $(t_i f_i)^e = t_i^e \in S(\cO_{L_0}) \subset G(\cO_{L_0})$, so $\res_e(\psi_V(t_1,\dots,t_{2m}))$ belongs to $X_G(\bZ^{2m})(\cO_{L_0})$. Since $\res_e$ is finite over $\bZ$ and $\cO_{L_0}$ is integrally closed, every coordinate of $\psi_V(t_1,\dots,t_{2m}) \in X_G(\bZ^{2m})(L_0)$ is integral over $\cO_{L_0}$ and thus lies in $\cO_{L_0}$. Hence $\psi_V(S(\cO_{L_0})^{2m}) \subset X_G(A)(\cO_{L_0})$ is Zariski-dense in $V$, and taking the union over $\nu = 1,\dots,q$ proves~(1).
+
+(2)~We take a common field $L$ satisfying Theorem~\ref{thm:closed} for each $H_i$ and adjoin the roots of unity appearing in $\chi_i$, so the resulting integral representations $\pi_1(Y) \to G(\cO_L)$ dominate $V$.
+
+(3)~Since $f \circ s = \id_X$, the pullback $(f^*)^\sharp : \bZ[X_G(Y)] \to \bZ[X_G(X)]$ is split surjective via $(s^*)^\sharp$, so $f^*$ is a closed immersion of affine $\bZ$-schemes, and applying Theorem~\ref{thm:closed} gives~(3).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:abelian}]
+Part~(1) follows by combining Lemma~\ref{lem:isogeny-lift} with Theorem~\ref{thm:g1} on each simply connected factor $G_i$ (putting $S_c := \prod_{i=1}^m S_{c_i}$) and Proposition~\ref{prop:sl2-density}(1) on the central torus $Z$. Parts~(2) and~(3) are precisely Corollary~\ref{cor:higher-dim}(1)--(3).
+\end{proof}
+
+\subsection{Explicit field-degree bounds}\label{subsec:field-degree}
+
+\begin{proposition}[Explicit genus-independent field degree for closed curves]\label{prop:field-degree}
+Let $X$ be a closed smooth projective curve of genus $g \ge 1$, and let $G/\bZ$ be a connected reductive Chevalley group with $d_G = \lcm_i |Z(G_i)|$. The uniform field $E = F(\zeta_{4 d_G^2})$ of \S\ref{subsec:sl2-density} (with $M_G = 2 d_G^2$) has exact degree
+\begin{equation}\label{eq:field-deg-bound}
+[E:\bQ] = \begin{cases} 4\varphi(4 d_G^2) \le 8 d_G^2, & d_G \text{ odd}, \\ 2\varphi(4 d_G^2) \le 4 d_G^2, & d_G \text{ even}, \end{cases}
+\end{equation}
+independent of $g$ (Figure~\ref{fig:field-degree}). Specifically:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item for trivial-center types $G_2, F_4, E_8$ ($d_G = 1$), as well as for any simply connected group of any type (where only the closed component $c = 1$ occurs), the single octic field $E_1 = \bQ(\sqrt{2}, \sqrt{1+\sqrt{2}}, i)$ of degree $8$ suffices for all $g \ge 1$;
+\item for $d_G = 2$ ($\Sp_{2n}, \PSp_{2n}, \Spin_{2n+1}, \SO_{2n+1}, E_7, E_{7,\mathrm{ad}}$), a fixed field of degree $16$ works for all $g \ge 1$ and all components;
+\item for $d_G = 3$ ($E_6, E_{6,\mathrm{ad}}$), a fixed field of degree $48$ works for all $g \ge 1$ and all three components of $E_{6,\mathrm{ad}}$;
+\item for $d_G = 4$ (type $D_n$, including $\Spin_{2n}, \SO_{2n}, \mathrm{PSO}_{2n}$), a fixed field of degree $64$ works for all $g \ge 1$ and all components.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+From~\eqref{eq:E-degree} we have $[E:\bQ] = 4[F_0:\bQ]$ with $F_0 = \bQ(\zeta_{4 d_G^2}, \sqrt{2})^+$. Since the conductor of $\bQ(\sqrt{2})$ is $8$, we get $\sqrt{2} \in \bQ(\zeta_{4 d_G^2})^+$ if and only if $8 \mid 4 d_G^2$, that is, when $d_G$ is even. Hence $[F_0:\bQ] = \varphi(4 d_G^2)/2$ if $d_G$ is even and $\varphi(4 d_G^2)$ if $d_G$ is odd, which proves~\eqref{eq:field-deg-bound}. When we evaluate at $d_G = 1, 2, 3, 4$ we get $[E:\bQ] = 8$, $16$, $48$, and $2\varphi(64) = 64$. When $G$ is simply connected, $\pi_1(G_{\mathrm{der}})$ is trivial, so only $c = 1$ occurs. In that case $E_1$ already suffices for $g = 1$ (by Theorem~\ref{thm:g1} and Proposition~\ref{prop:sl2-density}(1)) and for $g \ge 2$ (by Proposition~\ref{prop:sl2-density}(3) and Case~1 of Theorem~\ref{thm:open-ball}).
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+In Sections~\ref{sec:isogeny}--\ref{sec:corollaries} we prove Coccia--Litt's potential integral density conjecture~\cite[Conjecture~1.1.1]{CL25} for all smooth projective curves of genus $g \ge 1$, all nine Killing--Cartan Lie types, and every connected component. By the same methods we settle punctured curves with compact-realizable or quasi-unipotent semisimple boundary classes ($g \ge 3$ and balanced $g = 2$), and by algebraic descent we cover all complex abelian varieties, with no use of Strong Approximation or mapping class group ergodicity.
+
+Four open questions remain for general reductive Chevalley groups $G/\bZ$:
+
+\begin{openquestion}[Low-genus and unbalanced punctured curves]\label{oq:low-genus}
+Can we prove potential integral density on punctured surfaces $\Sigma_{g,n}$ with $g \in \{0, 1\}$, and in genus $g = 2$ when the lifted boundary classes have no toral representatives whose product is central (beyond $\SL_2, \PGL_2$~\cite{CL25} and quasi-unipotent $\SL_r$~\cite{Ope26})?
+\end{openquestion}
+
+\begin{openquestion}[Non-regular unipotent boundary data]\label{oq:unipotent}
+For non-regular quasi-unipotent classes $C_j$ that carry nontrivial unipotent monodromy outside $\SL_r$, are algebraic-integer points potentially Zariski-dense in the full adjoint-quotient fiber $X_{G,C}(\Sigma_{g,n})_\bC$, where unipotent factors do not meet the compact real form $K$ (Remark~\ref{rem:reduced})?
+\end{openquestion}
+
+\begin{openquestion}[Non-compact boundary eigenvalues]\label{oq:noncompact}
+Does potential integral density hold for algebraic-integer boundary classes $C_j \in (G \git_{\ad} G)(\cO_{K_0})$ whose eigenvalues leave the unit circle $S^1$ at every archimedean place (beyond type $A_1$~\cite{CL25})? There we expect non-compact dynamics in $G(\bR)$ or $p$-adic groups to replace $K$.
+\end{openquestion}
+
+\begin{openquestion}[Mapping class group ergodicity without Pickrell--Xia's lemma]\label{oq:ergodicity}
+Can we prove mapping class group ergodicity on $\cM_{K,c}(\Sigma_g)$ without~\cite[Lemma~2.1.34]{PX00}? By Remark~\ref{rem:ergodicity}, any such proof upgrades Theorem~\ref{thm:closed}(2) to full Euclidean density.
+\end{openquestion}
+
+\appendix
+\section{Explicit Lie-Type Invariants and \texorpdfstring{$\SU(3)$}{SU(3)} Tangent-Space Verification}\label{app:invariants}
+
+Table~\ref{tab:lie-invariants} collects the Killing--Cartan invariants entering Lemma~\ref{lem:cartan-factor}, Theorem~\ref{thm:root-pole}, and Proposition~\ref{prop:field-degree} across all nine simple Lie families.
+
+\begin{table}[htb!]
+\centering
+\caption{Exact Killing--Cartan invariants across all nine simple Lie types entering Lemma~\ref{lem:cartan-factor}, Theorem~\ref{thm:root-pole}, and Proposition~\ref{prop:field-degree}.}
+\label{tab:lie-invariants}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Type & Rank $r$ & $|\Phi^+|$ & Non-simple $|\Phi^+| - r$ & $\dim K$ & Coxeter $h$ & $d = \det(A)$ & Closed $[L:\bQ]$ (adj / sc) \\
+\midrule
+$A_n$ ($n\ge 1$) & $n$ & $\frac{n(n+1)}{2}$ & $\frac{n(n-1)}{2}$ & $n(n+2)$ & $n+1$ & $n+1$ & $\le 8(n+1)^2$ / $8$ \\
+$B_n$ ($n\ge 2$) & $n$ & $n^2$ & $n(n-1)$ & $n(2n+1)$ & $2n$ & $2$ & $16$ / $8$ \\
+$C_n$ ($n\ge 3$) & $n$ & $n^2$ & $n(n-1)$ & $n(2n+1)$ & $2n$ & $2$ & $16$ / $8$ \\
+$D_n$ ($n\ge 4$) & $n$ & $n(n-1)$ & $n(n-2)$ & $n(2n-1)$ & $2n-2$ & $4$ & $64$ / $8$ \\
+$G_2$ & $2$ & $6$ & $4$ & $14$ & $6$ & $1$ & $8$ / $8$ \\
+$F_4$ & $4$ & $24$ & $20$ & $52$ & $12$ & $1$ & $8$ / $8$ \\
+$E_6$ & $6$ & $36$ & $30$ & $78$ & $12$ & $3$ & $48$ / $8$ \\
+$E_7$ & $7$ & $63$ & $56$ & $133$ & $18$ & $2$ & $16$ / $8$ \\
+$E_8$ & $8$ & $120$ & $112$ & $248$ & $30$ & $1$ & $8$ / $8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Explicit tangent-space verification of Remark~\ref{rem:px-counterexample}}
+In $K = \SU(3)$ ($\dim_\bR \fsu(3) = 8$) with diagonal torus $T$, put $\mathrm{Sym}_{\SU(3)} := \{S \in \SU(3) : S^T = S\}$. Take any $S \in \mathrm{Sym}_{\SU(3)}$ whose entries are all nonzero. A curve $S(u) = S e^{u X}$ with $X \in \fsu(3)$ preserves symmetry to first order if and only if $(S X)^T = S X$, or equivalently $X^T = S X S^{-1}$. Write $S = U^T U$ with $U \in \SU(3)$. Conjugation by $U$ transforms the equation into $(U X U^{-1})^T = U X U^{-1}$, which defines the $5$-dimensional real subspace of purely imaginary symmetric traceless $3 \times 3$ matrices inside $\fsu(3)$, complementary to the $3$-dimensional algebra $\mathfrak{so}(3)$. Thus $\dim_\bR T_S \mathrm{Sym}_{\SU(3)} = 5$. Right-multiplication by $T$ contributes the $2$-dimensional diagonal torus tangent space $\ft$. Whenever all entries of $S$ are nonzero, we have $T_S \mathrm{Sym}_{\SU(3)} \cap \ft = \{0\}$, because $D \in \ft$ satisfies $D = D^T = S D S^{-1}$ precisely when $D$ commutes with $S$, which forces $D = 0$ in $\fsu(3)$. Therefore
+\[
+\dim_\bR T_S\big(\mathrm{Sym}_{\SU(3)} \cdot T\big) = 5 + 2 = 7 = \dim_\bR \SU(3) - 1,
+\]
+confirming directly that the failure locus of~\eqref{eq:spanning-id} has real codimension~$1$ in $\SU(3)$.
+
+
+\section{Proof of Universal Root-Pole Transversality (Theorem~\ref{thm:root-pole})}\label{app:root-pole}
+
+\begin{proof}[Proof of Theorem~\ref{thm:root-pole}]
+For any $h \in K$, $t \in T$ with $h t \in K^{\mathrm{reg}}$, $Z \in \ft$, and $X \in \fz_\fk(h t)$, $\Ad_K$-invariance of $\langle \cdot, \cdot \rangle$ and $\Ad_t(Z) = Z$ yield
+\begin{equation}\label{eq:orth-inclusion}
+\langle (1 - \Ad_h)(Z), X \rangle = \langle Z, X \rangle - \langle \Ad_{h t}(Z), X \rangle = \langle Z, X - \Ad_{(h t)^{-1}}(X) \rangle = 0.
+\end{equation}
+Thus $(1 - \Ad_h)(\ft) \subseteq (\operatorname{span}_{h t \in K^{\mathrm{reg}}} \fz_\fk(h t))^\perp$ always holds, so~\eqref{eq:U-trans} is equivalent to the spanning identity~\eqref{eq:spanning-id}, which is plainly right-$T$-invariant.
+
+With the fundamental character variation maps $F_1,\dots,F_{2r} : K \to \fk$ from \S\ref{subsec:root-pole}, Steinberg~\cite[Theorems~6.1(b) and~8.1]{Ste65} shows that $\chi_1,\dots,\chi_r$ generate $\bC[G(\bC)]^{G(\bC)}$ freely and $x \in G(\bC)$ is regular iff $d\chi_1|_x,\dots,d\chi_r|_x$ are $\bC$-linearly independent, so $\{F_1(x),\dots,F_{2r}(x)\}$ spans $\fz_\fk(x)$ at every $x \in K^{\mathrm{reg}}$ (and lies in $\fz_\fk(x)$ for all $x \in K$). Choosing a basis $\{e_1,\dots,e_{\dim K}\}$ of $\fk$, the real-analytic function $\Delta_{\mathrm{reg}}(x) := \sum_{i_1<\dots<i_r} |\det(d\chi_j|_x(x e_{i_a}))|^2$ is positive iff $x \in K^{\mathrm{reg}}$. For fixed translates $t_1,\dots,t_m \in T$ and basis $H'_1,\dots,H'_r$ of $\ft$, the locus where every $h t_q \in K^{\mathrm{reg}}$ and $\{F_i(h t_q)\} \cup \{(1-\Ad_h)(H'_j)\}$ spans $\fk$ is cut out by the nonvanishing of the real-analytic function $\Phi(h)$ defined as $\prod_{q=1}^m \Delta_{\mathrm{reg}}(h t_q)$ times the sum of squared $\dim K \times \dim K$ minors on the connected real-analytic manifold $K$. Proving~(1) therefore reduces to exhibiting a single $h = h_{\tau,\varepsilon} \in K$ obeying~\eqref{eq:spanning-id}.
+
+For $\tau > 0$ and positive weights $\mathbf{c} = (c_\alpha)_{\alpha \in \Phi^+} \in \bR_{>0}^{|\Phi^+|}$ ($c_{-\alpha} := c_\alpha$), set
+\begin{equation}\label{eq:y-tau}
+y_\tau := \sum_{\alpha \in \Phi^+} c_\alpha \tau^{\htroot(\alpha)} A_\alpha = \sum_{\alpha \in \Phi} \sigma_\alpha c_{|\alpha|} \tau^{\htroot(|\alpha|)} E_\alpha \in \ft^\perp,
+\end{equation}
+where $\sigma_\alpha = \pm 1$ for $\alpha \in \Phi^\pm$ and $|\alpha| \in \{\alpha, -\alpha\} \cap \Phi^+$. Set $h_{\tau,\varepsilon} := e^{\varepsilon y_\tau} \in K$ and fix $x \in \ft^{\mathrm{reg}}$. The map $(u, H) \mapsto u e^{x+H} u^{-1}$ is a local real-analytic diffeomorphism near $(e, 0) \in \exp(\ft^\perp) \times \ft$. For sufficiently small $|\varepsilon|$, we therefore obtain unique real-analytic curves $Z(\varepsilon, x) = \varepsilon Z_1(x) + \varepsilon^2 Z_2(x) + O(\varepsilon^3) \in \ft^\perp$ and $H(\varepsilon, x) = \varepsilon H_1(x) + \varepsilon^2 H_2(x) + O(\varepsilon^3) \in \ft$ such that $u_\varepsilon(x) := \exp(Z(\varepsilon, x))$ satisfies
+\begin{equation}\label{eq:conj-diag}
+u_\varepsilon(x)\, e^{\varepsilon y_\tau}\, e^x\, u_\varepsilon(x)^{-1} = e^{x + H(\varepsilon, x)} \in T.
+\end{equation}
+Right-multiplying by $e^{-x}$ produces $e^{\varepsilon Z_1 + \varepsilon^2 Z_2} e^{\varepsilon y_\tau} e^{-\varepsilon W_1 - \varepsilon^2 W_2} = e^{\varepsilon H_1 + \varepsilon^2 H_2 + O(\varepsilon^3)}$, where $W_k := \Ad_{e^x}(Z_k)$. Two applications of the Baker--Campbell--Hausdorff formula give
+\begin{equation}\label{eq:bch-exp}
+\varepsilon(Z_1 + y_\tau - W_1) + \varepsilon^2\!\left(Z_2 - W_2 + \frac{1}{2}[Z_1, y_\tau] - \frac{1}{2}[Z_1 + y_\tau, W_1]\right) = \varepsilon H_1 + \varepsilon^2 H_2 + O(\varepsilon^3).
+\end{equation}
+Comparing coefficients at order $\varepsilon^1$ and using the invertibility of $1 - \Ad_{e^x}$ on $\ft^\perp$, we find
+\begin{equation}\label{eq:Z1-sol}
+H_1(x) = 0, \qquad Z_1(x) = -(1 - \Ad_{e^x})^{-1}(y_\tau), \qquad W_1(x) = Z_1(x) + y_\tau.
+\end{equation}
+Hence $[Z_1 + y_\tau, W_1]$ vanishes identically, and matching order $\varepsilon^2$ gives
+\begin{equation}\label{eq:Z2-sol}
+Z_2(x) = -\frac{1}{2}(1 - \Ad_{e^x})^{-1} \Pi_{\ft^\perp}\!\big([Z_1(x), y_\tau]\big).
+\end{equation}
+
+By~\eqref{eq:conj-diag}, for every $H \in \ft$, the centralizer vector
+\begin{equation}\label{eq:v-exp}
+v_{\tau,\varepsilon}(x, H) := \Ad_{u_\varepsilon(x)^{-1}}(H) = H - \varepsilon [Z_1(x), H] + \varepsilon^2 Q_\tau(x, H) + O_{\tau,x}(\varepsilon^3) \in \fz_\fk(e^{\varepsilon y_\tau} e^x)
+\end{equation}
+has quadratic coefficient
+\begin{equation}\label{eq:Q-def}
+Q_\tau(x, H) := -[Z_2(x), H] + \frac{1}{2}[Z_1(x), [Z_1(x), H]].
+\end{equation}
+Write $p_\alpha(x) := (1 - e^{i\alpha(x)})^{-1} = \frac{1}{2} + \frac{i}{2}\cot(\alpha(x)/2)$ for $\alpha \in \Phi$ (so $p_{-\alpha} = 1 - p_\alpha$). From~\eqref{eq:Z1-sol}, $(Z_1(x))_\alpha = -\sigma_\alpha c_{|\alpha|} \tau^{\htroot(|\alpha|)} p_\alpha(x)$, and~\eqref{eq:A-B-basis}--\eqref{eq:cartan-bracket} give
+\begin{equation}\label{eq:eps1-term}
+-[Z_1(x), H] = -\frac{1}{2}\sum_{\alpha \in \Phi^+} c_\alpha \tau^{\htroot(\alpha)} \alpha(H) B_\alpha + \frac{1}{2}\sum_{\alpha \in \Phi^+} c_\alpha \tau^{\htroot(\alpha)} \alpha(H) \cot\!\left(\frac{\alpha(x)}{2}\right) A_\alpha.
+\end{equation}
+Expanding~\eqref{eq:Z2-sol} and~\eqref{eq:Q-def} in the Chevalley basis using $[E_\alpha, H] = -i\alpha(H) E_\alpha$ and $N_{\beta,\alpha} = -N_{\alpha,\beta}$ yields, for each $\gamma' \in \Phi^+$,
+\begin{equation}\label{eq:Q-exact}
+Q_\tau(x, H)_{\gamma'} = \frac{i}{2} \sum_{\substack{\alpha'+\beta'=\gamma' \\ \alpha',\beta' \in \Phi}} c_{|\alpha'|} c_{|\beta'|} \tau^{\htroot(|\alpha'|)+\htroot(|\beta'|)} \sigma_{\alpha'}\sigma_{\beta'} \Big(\gamma'(H) p_{\gamma'}(x) p_{\alpha'}(x) - \beta'(H) p_{\alpha'}(x) p_{\beta'}(x)\Big) N_{\alpha',\beta'}.
+\end{equation}
+Whenever $\alpha' + \beta' = \gamma' \in \Phi^+$, the height inequality
+\begin{equation}\label{eq:height-ineq}
+\htroot(|\alpha'|) + \htroot(|\beta'|) \ge \htroot(\gamma')
+\end{equation}
+holds, with equality iff both $\alpha', \beta' \in \Phi^+$ (otherwise $\alpha' = -\delta$, $\beta' = \gamma' + \delta$ gives excess $2\htroot(\delta) \ge 2$). In the rescaled basis $\widetilde{A}_\delta := \tau^{\htroot(\delta)} A_\delta$, $\widetilde{B}_\delta := \tau^{\htroot(\delta)} B_\delta$, writing $Q_\tau(x, H)_{\gamma'} = \tau^{\htroot(\gamma')} \widetilde{Q}(x, H)_{\gamma'} + O(\tau^{\htroot(\gamma')+2})$ restricts the leading term to positive pairs:
+\begin{equation}\label{eq:Q-lead}
+\widetilde{Q}(x, H)_{\gamma'} = \frac{i}{4} \sum_{\substack{\alpha'+\beta'=\gamma' \\ \alpha',\beta' \in \Phi^+}} c_{\alpha'} c_{\beta'} \Big(\gamma'(H) p_{\gamma'}(x)\big(p_{\alpha'}(x) - p_{\beta'}(x)\big) + \big(\alpha'(H) - \beta'(H)\big) p_{\alpha'}(x) p_{\beta'}(x)\Big) N_{\alpha',\beta'}.
+\end{equation}
+In particular, $\widetilde{Q}(x, H)_{\gamma'} = 0$ for every simple root $\gamma' \in \Delta$, and the leading $\tau$-rescaled vector in $\ft^\perp$,
+\[
+\widetilde{Q}(x, H) := \sum_{\gamma' \in \Phi^+} \big(\operatorname{Re}\widetilde{Q}(x, H)_{\gamma'} \widetilde{A}_{\gamma'} + \operatorname{Im}\widetilde{Q}(x, H)_{\gamma'} \widetilde{B}_{\gamma'}\big),
+\]
+has $\widetilde{B}_{\gamma'}$-coordinate $\operatorname{Im} \widetilde{Q}(x, H)_{\gamma'}$.
+
+We now exhibit $\dim K = r + 2|\Phi^+|$ vectors in $\operatorname{span}_{x\in\ft^{\mathrm{reg}}} \fz_\fk(e^{\varepsilon y_\tau} e^x) + (1-\Ad_{e^{\varepsilon y_\tau}})(\ft)$ expressed in $\{H'_j\} \cup \{\widetilde{A}_\delta\} \cup \{\widetilde{B}_\delta\}$:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Cartan directions ($r$ vectors):} Fix $x_* \in \ft^{\mathrm{reg}}$. By~\eqref{eq:v-exp}, $v_{\tau,\varepsilon}(x_*, H'_j) \to H'_j$ as $\varepsilon \downarrow 0$.
+\item \emph{Root $A$-directions ($|\Phi^+|$ vectors):} Since $\{1\} \cup \{\cot(\alpha(x)/2) : \alpha \in \Phi^+\}$ have simple poles on distinct hyperplanes $\ker(\alpha)$, they are linearly independent on $\ft^{\mathrm{reg}}$. Fix $x_1,\dots,x_{|\Phi^+|+1} \in \ft^{\mathrm{reg}}$ making the $(|\Phi^+|+1)\times(|\Phi^+|+1)$ matrix $M_{\mathrm{cot}}$ with rows $(1, (\cot(\alpha(x_k)/2))_{\alpha\in\Phi^+})$ invertible. For each $\gamma \in \Phi^+$, pick $H_\gamma \in \ft$ with $\gamma(H_\gamma) = 1$ and solve $M_{\mathrm{cot}}^T \mu^{(\gamma)} = (0, e_\gamma)$. Then
+\begin{equation}\label{eq:a-vec}
+a_{\gamma,\tau,\varepsilon} := \frac{2}{\varepsilon}\sum_{k=1}^{|\Phi^+|+1} \mu_k^{(\gamma)} v_{\tau,\varepsilon}(x_k, H_\gamma) \xrightarrow{\;\varepsilon \downarrow 0\;} c_\gamma \widetilde{A}_\gamma \qquad (c_\gamma > 0).
+\end{equation}
+\item \emph{Simple-root $B$-directions ($r$ vectors):} By~\eqref{eq:cartan-bracket} and~\eqref{eq:y-tau}, for $1 \le j \le r$,
+\begin{equation}\label{eq:w-vec}
+w_{j,\tau,\varepsilon} := \frac{1}{\varepsilon}(1 - \Ad_{e^{\varepsilon y_\tau}})(H'_j) = \sum_{\delta \in \Phi^+} c_\delta \delta(H'_j) \widetilde{B}_\delta + O_\tau(\varepsilon) \in (1 - \Ad_{e^{\varepsilon y_\tau}})(\ft).
+\end{equation}
+\item \emph{Non-simple-root $B$-directions ($|\Phi^+| - r$ vectors, empty for $A_1$):} Fix $\gamma \in \Phi^+ \setminus \Delta$, pick $\alpha \in \Delta$ with $\langle \gamma, \alpha^\vee \rangle > 0$ (so $\beta := \gamma - \alpha \in \Phi^+$ and $N_{\alpha,\beta} \neq 0$), and pick $H_\gamma \in \ft$ with $\gamma(H_\gamma) = 1$. Since $\alpha, \gamma$ are linearly independent, for small $u > 0$ choose $x_0(\gamma, u) \in \ft^{\mathrm{reg}}$ near a generic point $z_0 \in \ker(\gamma) \cap \ker(\alpha)$ (outside $\bigcup_{\delta \notin \bQ\alpha+\bQ\gamma} (\ker(\delta) + 2\pi\bZ)$) with
+\begin{equation}\label{eq:x0-pole}
+\gamma(x_0(\gamma, u)) = u^3, \qquad \alpha(x_0(\gamma, u)) = u,
+\end{equation}
+so that $|\delta(x_0(\gamma, u)) - 2\pi\bZ| \ge c_0 > 0$ (uniformly $O(1)$) for all $\delta \in \Phi^+ \setminus (\bQ\alpha + \bQ\gamma)$, while every $\delta \in (\Phi^+ \cap (\bQ\alpha + \bQ\gamma)) \setminus \{\gamma\}$ satisfies $\delta(x_0(\gamma, u)) = q_\delta u + O(u^3)$ with $q_\delta \in \bQ \setminus \{0\}$. Solve $M_{\mathrm{cot}}^T \lambda(\gamma, u) = -(1, (\cot(\alpha'(x_0(\gamma, u))/2))_{\alpha'\in\Phi^+})$ and set $\lambda_0(\gamma, u) := 1$. Both $\varepsilon^0$ and $\varepsilon^1$ terms cancel identically in
+\begin{equation}\label{eq:b-vec}
+b_{\gamma, u, \tau, \varepsilon} := \frac{u^4}{\varepsilon^2}\sum_{k=0}^{|\Phi^+|+1} \lambda_k(\gamma, u) v_{\tau,\varepsilon}(x_k, H_\gamma) \in \operatorname{span}_{0\le k\le |\Phi^+|+1} \fz_\fk(e^{\varepsilon y_\tau} e^{x_k}),
+\end{equation}
+whose $\varepsilon \downarrow 0$ limit in $\{\widetilde{A}_\delta, \widetilde{B}_\delta\}$ is $u^4 \widetilde{Q}(x_0, H_\gamma) + u^4 \sum_{k=1}^{|\Phi^+|+1} \lambda_k(\gamma, u) \widetilde{Q}(x_k, H_\gamma) + O_u(\tau^2)$ modulo $\ft$. Inspecting each $\widetilde{B}_{\gamma'}$-entry:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Since $|\cot(\gamma(x_0)/2)| = 2u^{-3} + O(u^3)$ and $|\cot(\alpha'(x_0)/2)| = O(u^{-1})$ for $\alpha' \neq \gamma$, we have $|\lambda_k(\gamma, u)| \le C_1 u^{-3}$, so the fixed-point sum is $O(u)$.
+\item For $\gamma' \in \Delta$, $\widetilde{Q}(x_0, H_\gamma)_{\gamma'} = 0$.
+\item For $\gamma' \in \Phi^+ \setminus \{\gamma\}$ with $\htroot(\gamma') \le \htroot(\gamma)$, no root in $\alpha'+\beta'=\gamma'$ equals $\gamma$, giving $u^4 \widetilde{Q}(x_0, H_\gamma)_{\gamma'} = O(u^2)$.
+\item For $\htroot(\gamma') > \htroot(\gamma)$, each term multiplies two distinct-root $p$-factors (at most one equal to $\gamma$), giving $O(1)$ uniformly as $u \downarrow 0$.
+\item For $\gamma' = \gamma$, the second term in~\eqref{eq:Q-lead} is $O(u^{-2})$. In the first term, we have $p_\gamma(x_0) = i u^{-3} + O(1)$. A pair $\alpha' + \beta' = \gamma$ contributes at order $u^{-4}$ precisely when $\alpha', \beta' \in \Phi^+ \cap (\bQ\alpha + \bQ\gamma)$; in that case $\alpha'(x_0) = q_{\alpha'} u + O(u^3)$, $q_{\beta'} = -q_{\alpha'} \neq 0$, and $p_{\alpha'} - p_{\beta'} = 2i q_{\alpha'}^{-1} u^{-1} + O(1)$. Because $N_{\beta',\alpha'}/q_{\beta'} = N_{\alpha',\beta'}/q_{\alpha'}$, pairing $(\alpha',\beta')$ with $(\beta',\alpha')$ yields
+\begin{equation}\label{eq:P-gamma}
+u^4 \widetilde{Q}(x_0(\gamma, u), H_\gamma)_\gamma = -i P_\gamma(\mathbf{c}) + O(u), \qquad P_\gamma(\mathbf{c}) := \sum_{\substack{\{\alpha',\beta'\}\subset \Phi^+\cap(\bQ\alpha+\bQ\gamma) \\ \alpha'+\beta'=\gamma}} c_{\alpha'} c_{\beta'} \frac{N_{\alpha',\beta'}}{q_{\alpha'}}.
+\end{equation}
+Since the unordered pair $\{\alpha,\beta\}$ gives a distinct monomial $c_\alpha c_\beta$ with $q_\alpha = 1$ and $N_{\alpha,\beta} \neq 0$, the polynomial $P_\gamma(\mathbf{c})$ does not vanish identically. Pick $\mathbf{c} \in \bR_{>0}^{|\Phi^+|}$ outside the union $\bigcup_{\gamma\in\Phi^+\setminus\Delta} \{P_\gamma(\mathbf{c})=0\}$; then $-P_\gamma(\mathbf{c}) \neq 0$ for every $\gamma \in \Phi^+ \setminus \Delta$.
+\end{itemize}
+\end{enumerate}
+
+Order $\{\widetilde{B}_\delta\}$ by placing $\Delta$ first and then $\Phi^+ \setminus \Delta$ in nondecreasing order of height. Modulo $\ft \oplus \operatorname{span}\{\widetilde{A}_\delta\}$, the columns $\{w_{j,\tau,0}\}_{j=1}^r \cup \{b_{\gamma,u,\tau,0}\}_{\gamma\in\Phi^+\setminus\Delta}$ assemble at $\tau = 0$ into the block matrix
+\begin{equation}\label{eq:block-matrix}
+\begin{pmatrix}
+\big(c_{\alpha_i} \alpha_i(H'_j)\big)_{1 \le i,j \le r} & 0 \\
+* & D_{\mathrm{lt}}(u)
+\end{pmatrix} + O(u).
+\end{equation}
+The upper-left $r \times r$ block is invertible, while the lower-triangular block $D_{\mathrm{lt}}(u)$ has uniformly $O(1)$ subdiagonal entries and nonzero diagonal entries $-P_\gamma(\mathbf{c})$. Choosing first $u > 0$ small, then $\tau > 0$ small, and finally $\varepsilon > 0$ small keeps the full rank $\dim K$. This establishes~(1).
+
+Next we prove~(2). For $g \in K^{\mathrm{reg}}$, define $F : K \times T \to K$ by $F(k, t) = k^{-1} g k t$. Left-translating the differential $dF_{(k,e)}$ to $\fk$ gives $\im(1 - \Ad_{(k^{-1}gk)^{-1}}) + \ft = \fz_\fk(k^{-1}gk)^\perp + \ft$, whose orthogonal complement is $\fz_\fk(k^{-1}gk) \cap \ft^\perp$. Choose $k_0 \in K$ with $\fz_\fk(k_0^{-1} g k_0) = \ft$. At $(k_0, e)$, the differential $dF_{(k_0,e)}$ is surjective, so $\cO_g \cdot T$ contains a nonempty open set that meets $\{\Phi \neq 0\} \subset U_{\mathrm{trans}}$. Pick $(k_1, t_1) \in K \times T$ with $\Phi(k_1^{-1} g k_1 t_1) \neq 0$. The real-analytic function $k \mapsto \Phi(k^{-1} g k t_1)$ is then nonzero on a dense open subset of $K$. By right-$T$-invariance of $U_{\mathrm{trans}}$, this dense open set lies inside $\{k \in K : k^{-1} g k \in U_{\mathrm{trans}}\}$, proving~(2).
+
+Finally, for~(3), let $h \in U_{\mathrm{trans}}$, $g \in T \cap K^{\mathrm{cyc}}$, and $z \in Z_K(g, h)$. Since $\langle g \rangle$ is dense in $T$, we must have $z \in Z_K(T) = T$. Because $z \in T$ commutes with $h$, $\Ad_z$ fixes $(1 - \Ad_h)(\ft)$ pointwise. Whenever $t \in T$ satisfies $h t \in K^{\mathrm{reg}}$, the element $z$ also commutes with $h t$. By $\Ad_K$-equivariance of $F_i$, it follows that $\Ad_z(F_i(h t)) = F_i(h t)$, so $\Ad_z$ fixes all of $\fz_\fk(h t)$ pointwise by~\cite[Theorem~8.1]{Ste65}. From~\eqref{eq:spanning-id}, we conclude that $\Ad_z = \id_\fk$, and therefore $z \in Z(K)$.
+\end{proof}
+
+\section{Proofs of Theorem~\ref{thm:g1} and Theorem~\ref{thm:open-ball} (Case~\texorpdfstring{$c \neq 1$}{c != 1})}\label{app:open-ball}
+
+\begin{proof}[Proof of Theorem~\ref{thm:g1}]
+We treat $c = 1$ first. Take any commuting pair $(x, y) \in G(\bC)^2$, and write its Jordan decompositions $x = x_s x_u$ and $y = y_s y_u$. All four factors commute with one another. The Zariski closure $\overline{\langle x_s, y_s \rangle}^{\mathrm{Zar}}$ is diagonalizable and therefore reductive, so the identity component $Z_G(x_s, y_s)^\circ$ is connected and reductive. Because we work in characteristic zero, the commuting unipotent elements $x_u$ and $y_u$ lie in $Z_G(x_s, y_s)^\circ$ via their polynomial one-parameter subgroups. They therefore sit inside the unipotent radical of some Borel subgroup of $Z_G(x_s, y_s)^\circ$, and a cocharacter of that Borel simultaneously contracts both to $1$. Hence $[(x, y)] = [(x_s, y_s)]$ in $X_{G,1}(\Sigma_1)(\bC)$.
+
+Choose a maximal torus $S \subset Z_G(x_s, y_s)^\circ$ and set $M_S := Z_G(S)$. The derived subgroup $(M_S)_{\mathrm{der}}$ is simply connected because its coroot lattice $Q_I^\vee$ is a direct summand of $Q^\vee = X_*(T)$. Since $x_s, y_s \in M_S$, we have $Z(M_S)^\circ \subset Z_G(x_s, y_s)^\circ$, and maximality of $S$ forces $Z(M_S)^\circ = S$. Write $x_s = s_1 \tilde{x}_0$ and $y_s = s_2 \tilde{y}_0$ with $s_1, s_2 \in S(\bC)$ and commuting elements $\tilde{x}_0, \tilde{y}_0 \in (M_S)_{\mathrm{der}}(\bC)$. Now $\Lie Z_{M_S}(x_s, y_s) = \Lie S$, and $(M_S)_{\mathrm{der}} \to M_S/S$ is a finite central isogeny. Both $\langle \tilde{x}_0, \tilde{y}_0 \rangle$ and $Z_{(M_S)_{\mathrm{der}}}(\tilde{x}_0, \tilde{y}_0)$ must therefore be finite. Conjugate $S$ into $T$ so that $S$ is defined over $\bZ$ and $\tau$-invariant; then $K \cap (M_S)_{\mathrm{der}}$ is maximal compact in $(M_S)_{\mathrm{der}}(\bC)$, and we may further conjugate the finite group $\langle \tilde{x}_0, \tilde{y}_0 \rangle$ into $K \cap (M_S)_{\mathrm{der}}$. By Steinberg's connectedness theorem for centralizers in simply connected groups~\cite{Ste65} and~\cite[\S 1.2]{BFM02}, the centralizer $Z_{K \cap (M_S)_{\mathrm{der}}}(\tilde{x}_0)$ is connected. A maximal torus of $Z_{K \cap (M_S)_{\mathrm{der}}}(\tilde{x}_0)$ containing $\tilde{y}_0$ therefore contains both $\tilde{x}_0$ and $\tilde{y}_0$. Its centralizer in $(M_S)_{\mathrm{der}}$ can be finite only when $(M_S)_{\mathrm{der}} = \{1\}$. Consequently, $(x_s, y_s)$ is conjugate into $T(\bC)^2$. It follows that $\Phi_1 : T(\bC)^2 \to X_{G,1}(\Sigma_1)(\bC)$ is surjective and restricts to a surjection $T(\bR_{\mathrm{cpt}})^2 \to \cM_{K,1}(\Sigma_1)$. Proposition~\ref{prop:sl2-density}(1) then finishes the case $c = 1$.
+
+Now take a nontrivial central element $c \in Z(G) \setminus \{1\}$ of order $k \mid d$, with $k > 1$. Write $c = \exp(2\pi i \sum_{\alpha \in \Delta} r_\alpha \alpha^\vee)$ with $r_\alpha \in \frac{1}{d}\bZ$, and let $I_c := \{\alpha \in \Delta : r_\alpha \notin \bZ\}$. Let $S_c \subset T$ be the saturated split $\bZ$-subtorus defined by $X^*(S_c) = X^*(T)/\sat(\bZ I_c)$, that is, the maximal subtorus of $\bigcap_{\alpha\in I_c} \ker\alpha$~\cite[Remark~B.1.2]{Con14}. Write $Z_G(S_c)$ for its Levi centralizer and put $L_c := D(Z_G(S_c))$. According to Borel--Friedman--Morgan~\cite[Proposition~4.1.1, Corollary~4.1.2, Proposition~4.2.1]{BFM02}, $L_c \cong \prod_{j=1}^q \SL_{n_j,\bZ}$ ($n_j \ge 2$) is a product of type-$A$ factors, $c = c_1 \cdots c_q$ where each $c_j$ generates $Z(\SL_{n_j})(\bC) \cong \bZ/n_j\bZ$ ($n_j \mid k \mid d$), and every $c_j$-pair in $\SL_{n_j}$ is rank-zero and unique up to $\SL_{n_j}$-conjugacy. Applying Proposition~\ref{prop:coxeter-seed} to each $\SL_{n_j}$ gives $h_j := (I - c_{\mathrm{Cox}, j})^{-1}(v_j) \in \frac{1}{n_j^2} Q^\vee(\SL_{n_j}) \subset \frac{1}{2M} Q^\vee(G)$. Thus $x_0 := \prod_{j=1}^q \exp(2\pi i h_j) \in T(\mu_{2M}) \subset \Gamma$ and $y_0 := \prod_{j=1}^q n_{c_{\mathrm{Cox}, j}} \in \widetilde{W} \subset \Gamma$ define an integral rank-zero pair $(x_0, y_0) \in (L_c(\cO_E) \cap \Gamma)^2$ satisfying $[x_0, y_0] = c$.
+
+Consider the map
+\begin{equation}\label{eq:phi-c}
+\Phi_c : S_c(\bC) \times S_c(\bC) \longrightarrow X_{G,c}(\Sigma_1)(\bC), \qquad (s_1, s_2) \longmapsto [(s_1 x_0, s_2 y_0)].
+\end{equation}
+For the compact locus, \cite[Corollary~4.2.2]{BFM02} identifies $\cM_{K,c}(\Sigma_1)$ with the Weyl quotient of $\overline{S}_c(\bR_{\mathrm{cpt}})^2$, where $\overline{S}_c = S_c/(S_c \cap L_c)$. The map $\Phi_c$ therefore carries $S_c(\bR_{\mathrm{cpt}})^2$ surjectively onto $\cM_{K,c}(\Sigma_1)$, and $\cM_{K,c}(\Sigma_1)$ is connected.
+
+To see that $\Phi_c$ is also surjective onto $X_{G,c}(\Sigma_1)(\bC)$, let $(x, y) \in G(\bC)^2$ satisfy $[x, y] = c$, and write $x = x_s x_u$ and $y = y_s y_u$. Because $x y x^{-1} = c y$ and $c$ is central, uniqueness of Jordan decomposition yields $x y_s x^{-1} = c y_s$, $x y_u x^{-1} = y_u$, $y x_s y^{-1} = c^{-1} x_s$, and $y x_u y^{-1} = x_u$. Thus $x_u$ and $y_u$ commute with each other and with both $x_s$ and $y_s$, while $[x_s, y_s] = c$. The subgroup $\langle x_s, y_s \rangle$ is a finite extension of the diagonalizable group $\langle x_s^k, y_s^k \rangle$. Its Zariski closure $H$ is therefore reductive, and so is $Z_G(x_s, y_s) = Z_G(H)$. Contracting $(x_u, y_u)$ to $(1,1)$ inside a Borel subgroup of $Z_G(x_s, y_s)^\circ$ shows that $[(x, y)] = [(x_s, y_s)]$.
+
+Next, pick a maximal torus $S \subset Z_G(x_s, y_s)^\circ$ and put $M_S := Z_G(S)$. As before, $Z(M_S)^\circ = S$ and $(M_S)_{\mathrm{der}} \to M_S/S$ is a finite central isogeny. Decompose $x_s = s_1 \tilde{x}_0$ and $y_s = s_2 \tilde{y}_0$ with $s_1, s_2 \in S(\bC)$ and $\tilde{x}_0, \tilde{y}_0 \in (M_S)_{\mathrm{der}}(\bC)$ satisfying $[\tilde{x}_0, \tilde{y}_0] = c$. Since $\Lie Z_{M_S}(x_s, y_s) = \Lie S$, the images $(\bar{x}, \bar{y})$ in $M_S/S$ have finite centralizer. In addition, $\bar{x}^k$ and $\bar{y}^k$ lie in $Z_{M_S/S}(\bar{x}, \bar{y})$ and therefore have finite order, while $[\bar{x}, \bar{y}] = \bar{c}$ is central of order dividing $k$; hence $\langle \bar{x}, \bar{y} \rangle$ is finite. Lifting back along $(M_S)_{\mathrm{der}} \to M_S/S$, both $\langle \tilde{x}_0, \tilde{y}_0 \rangle$ and $Z_{(M_S)_{\mathrm{der}}}(\tilde{x}_0, \tilde{y}_0)$ are finite, and $S$ is a maximal torus of $Z_G(\tilde{x}_0, \tilde{y}_0)^\circ$. Conjugate $S$ into $T$ so that $S$ is $\tau$-invariant, and conjugate $\langle \tilde{x}_0, \tilde{y}_0 \rangle$ into $K \cap (M_S)_{\mathrm{der}}$. This produces a compact $c$-pair whose centralizer has maximal compact torus $S(\bR_{\mathrm{cpt}})$. By~\cite[Proposition~4.1.1, Corollary~4.1.2, Proposition~4.2.1]{BFM02}, some $k \in K$ conjugates $S$ to $S_c$, after which $(k\tilde{x}_0 k^{-1}, k\tilde{y}_0 k^{-1})$ conjugates to $(x_0, y_0)$ inside $L_c$ while fixing $S_c$ pointwise. Setting $s'_i := k s_i k^{-1} \in S_c(\bC)$ gives $[(x, y)] = \Phi_c(s'_1, s'_2)$.
+
+Because $S_c(\bC)^2$ is irreducible and $\Phi_c$ is surjective, $X_{G,c}(\Sigma_1)_\bC$ is irreducible. The pair $(x_0, y_0) \in \Gamma^2$ commutes with $S_c$. Proposition~\ref{prop:sl2-density}(1) therefore shows that $\Phi_c((S_c(\cO_E) \cap \Gamma)^2) \subset \im(\Hom_c(\bZ^2, \Gamma))$ is both Euclidean-dense in $\cM_{K,c}(\Sigma_1)$ and Zariski-dense in $X_{G,c}(\Sigma_1)_\bC$, even when $\dim S_c = 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:open-ball} (Case~2: $c \in Z(G) \setminus \{1\}$)]
+\emph{Case 2: $c \in Z(G) \setminus \{1\}$.} Start with the Coxeter seed $(t_0, n_0) \in \Gamma^2$ from Proposition~\ref{prop:coxeter-seed}, where $n_0 = n_{c_{\mathrm{Cox}}}$ and $[t_0, n_0] = c$, and set
+\begin{equation}\label{eq:seed-handle}
+a'_1 := t_0 n_0 \in \Gamma, \qquad b'_1 := n_0 \in \Gamma, \qquad [a'_1, b'_1] = c.
+\end{equation}
+Both $a'_1$ and $b'_1$ are regular in $K$. Indeed, $c_{\mathrm{Cox}}$ has order $h$ and acts freely on $\Phi$ with $r = |\Phi|/h$ orbits while $\ft^{c_{\mathrm{Cox}}} = 0$ by Lemma~\ref{lem:cartan-factor}; this gives $\dim \fz_\fg(n_0) \le r$, forcing $\dim \fz_\fk(n_0) = r$ (see also~\cite[Theorems~1.4 and~8.1]{Ste65}). Moreover, surjectivity of $I - c_{\mathrm{Cox}}$ on $\ft$ writes $t_0 = s n_0 s^{-1} n_0^{-1}$ for some $s \in T$, so $a'_1 = s n_0 s^{-1}$ is also regular.
+
+By Proposition~\ref{prop:sl2-density}(3), $S_c$ contains the family $\cH_{g,c}(K) := \{[a'_1, b'_1, g_2, 1, \dots, g_g, 1] : g_j \in K\}$. Let $W_0 \subset K^{g-1}$ be the good locus with quotient map $\Psi_0 : W_0 \to \cM_{K,c}(\Sigma_g)^{\mathrm{good}}$. Because $\dim(\fz_\fk(a'_1) + \fz_\fk(b'_1)) \le 2r$, Theorem~\ref{thm:root-pole}(2) and Lemma~\ref{lem:cartan-trans} supply $k_2 \in K$ such that $T_2 := k_2 T k_2^{-1}$ satisfies $a'_1, (b'_1)^{-1} \in U_{\mathrm{trans}}(T_2)$ and $\ft_2 \cap (\fz_\fk(a'_1) + \fz_\fk(b'_1)) = \{0\}$. Choose $g_2 \in T_2 \cap K^{\mathrm{cyc}}$; Theorem~\ref{thm:root-pole}(3) then ensures $Z_K(g_2, a'_1) = Z(K)$. When $g \ge 3$ and $3 \le j \le g$, fix $t_* \in T \cap K^{\mathrm{cyc}}$ and intersect three dense open subsets of $k_j \in K$: the sets from Theorem~\ref{thm:root-pole}(2) for $t_*$ relative to $T_2$ (via $k \mapsto k^{-1}$) and for $a'_1$ relative to $T$, together with Lemma~\ref{lem:cartan-trans} for $\ft_2 + \fz_\fk(a'_1)$. Setting $g_j = k_j t_* k_j^{-1}$ then gives $g_j \in T_j \cap K^{\mathrm{cyc}} \cap U_{\mathrm{trans}}(T_2)$ with $a'_1 \in U_{\mathrm{trans}}(T_j)$ and $\ft_j \cap (\ft_2 + \fz_\fk(a'_1)) = \{0\}$.
+
+Consider the embedded non-separating curves~\eqref{eq:twisted-curve}:
+\begin{equation}\label{eq:Cc-curves}
+\cC_c := \big\{a_2,\; a_2^k b_2^{-1} a_1,\; a_2^k b_2^{-1} b_1^{-1}\;(k \neq 0)\big\} \cup \big\{a_2^k b_2^{-1} a_j\;(k \in \bZ),\; a_j^k b_j^{-1} a_1\;(k \neq 0,\; 3 \le j \le g)\big\}.
+\end{equation}
+Fix $k \neq 0$ and consider the power map $P_k(g) = g^k$. For $k > 0$, its right-translated differential is $dP_k|_g(X) = \sum_{s=0}^{k-1} \Ad_{g^s}(X)$, with the analogous sum for $k < 0$. At any topologically cyclic element $g = e^x \in K^{\mathrm{cyc}}$, this linear operator acts with eigenvalue $(1 - e^{i k \alpha(x)})/(1 - e^{i\alpha(x)}) \neq 0$ on each root space $\fg_\alpha$ and eigenvalue $k \neq 0$ on $\ft$. Thus $P_k$ is a local diffeomorphism at $g_2$ and $g_j$, so $\ev_\gamma \circ \Psi_0$ is a submersion at $w_0$ whenever $\rho_0(\gamma) \in K^{\mathrm{reg}}$.
+
+Let $[u] \in H^1_{\mathrm{par}}(\Sigma_{g,1}, \Ad\rho_0)$ be $\omega$-orthogonal to $L_c := \im(d\Psi_0|_{w_0})$ and all $\delta_{\gamma, X}$ ($\gamma \in \cC_c$, $\rho_0(\gamma) \in K^{\mathrm{reg}}$):
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item Annulus duality~\eqref{eq:annulus-duality} on $L_c$ forces $u(b_2) = \cdots = u(b_g) = 0$. Since $\prod_{i=1}^g [a_i,b_i] = c$ is fixed and $u([a_j,b_j]) = 0$ ($j \ge 2$), the surface relation gives (using $\Ad_c = \id$)
+\begin{equation}\label{eq:handle1-rel}
+u([a_1, b_1]) = (1 - \Ad_{b'_1}) u(a_1) + (\Ad_{a'_1} - 1) u(b_1) = 0.
+\end{equation}
+\item Testing $a_2$ and subtracting $d Z_0$ sets $u(a_2) = 0$ while keeping $u(b_2) = \cdots = u(b_g) = 0$.
+\item Testing $a_2^k b_2^{-1} a_1$ and $a_2^k b_2^{-1} b_1^{-1}$ ($k \neq 0$) with density of $\{g_2^k : k \neq 0\}$ in $T_2$ gives $Z_1, Z_2 \in \ft_2$ with $u(a_1) = (1 - \Ad_{a'_1})(Z_1)$ and $u(b_1) = (1 - \Ad_{b'_1})(Z_2)$. Since $\Ad_{a'_1}$ and $\Ad_{b'_1}$ commute, \eqref{eq:handle1-rel} yields
+\begin{equation}\label{eq:Z1-Z2}
+(1 - \Ad_{b'_1})(1 - \Ad_{a'_1})(Z_1 - Z_2) = 0.
+\end{equation}
+For commuting orthogonal operators, $\ker((1-\Ad_{b'_1})(1-\Ad_{a'_1})) = \fz_\fk(a'_1) + \fz_\fk(b'_1)$, forcing $Z_1 - Z_2 \in \ft_2 \cap (\fz_\fk(a'_1) + \fz_\fk(b'_1)) = \{0\}$. Subtracting $d Z_1$ sets $u(a_1) = u(b_1) = u(a_2) = 0$.
+\item For $3 \le j \le g$, testing $a_2^k b_2^{-1} a_j$ gives $u(a_j) = (1 - \Ad_{g_j})(Z_j)$ ($Z_j \in \ft_2$). Then $u(a_j^k b_j^{-1} a_1) = (1 - \Ad_{g_j^k})(Z_j)$, and for $g_j^k a'_1 \in K^{\mathrm{reg}}$ and $X \in \fz_\fk(g_j^k a'_1)$ with $Y := \Ad_{a'_1}(X) \in \fz_\fk(a'_1 g_j^k)$,
+\begin{equation}\label{eq:handlej-dual}
+0 = \langle (1 - \Ad_{g_j^k})(Z_j), X \rangle = \langle Z_j, (1 - \Ad_{a'_1})(X) \rangle = \langle (\Ad_{a'_1} - 1)(Z_j), Y \rangle.
+\end{equation}
+Density of $\{g_j^k : k \neq 0\}$ in $T_j$ and $a'_1 \in U_{\mathrm{trans}}(T_j)$ give $(1 - \Ad_{a'_1})(Z_j) \in (1 - \Ad_{a'_1})(\ft_j)$, so $Z_j = V_j + W'_1$ ($V_j \in \ft_j$, $W'_1 \in \fz_\fk(a'_1)$). Thus $V_j \in \ft_j \cap (\ft_2 + \fz_\fk(a'_1)) = \{0\}$ and $Z_j = W'_1 \in \ft_2 \cap \fz_\fk(a'_1) = \{0\}$, giving $u(a_j) = 0$.
+\end{enumerate}
+Hence $[u] = 0$. Selecting finitely many $\gamma_1,\dots,\gamma_m \in \cC_c$ and applying Proposition~\ref{prop:cyclic-transfer} inductively places a nonempty Euclidean open ball inside $S_c \cap \cM_{K,c}(\Sigma_g)^{\mathrm{good}}$.
+\end{proof}
+
+\section{Proofs for Punctured Curves (Proposition~\ref{prop:punctured-irred} and Theorem~\ref{thm:punctured-proof})}\label{app:punctured-proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:punctured-irred}]
+The boundary projection $\pi_\cO : R_{G,\cO}(\Sigma_{g,n}) \to B := \cO_1 \times \cdots \times \cO_n$ is the base change of the commutator map $\Phi_{G,g} : G^{2g} \to G$ along $(c_1,\dots,c_n) \mapsto (c_1\cdots c_n)^{-1}$. By Aizenbud--Avni~\cite[Corollary~4.1.4]{AA16}, $\Phi_{G,g}$ is flat and all its geometric fibers are irreducible of dimension $(2g - 1)\dim G$. Flatness (and hence openness) and fiber irreducibility are preserved under base change to the smooth irreducible variety $B$. Two nonempty open subsets $V_1, V_2 \subset R_{G,\cO}(\Sigma_{g,n})$ therefore have intersecting open images in $B$, so they meet inside an irreducible fiber. It follows that $R_{G,\cO}(\Sigma_{g,n})$ is irreducible of dimension $(2g - 1)\dim G + \sum_{j=1}^n \dim \cO_j$.
+
+To compute the quotient dimension, fix $(c_1,\dots,c_n) \in B$ and set $c_{\mathrm{tot}} := (c_1\cdots c_n)^{-1}$. Every element of $K$ is conjugate into $T$. Since $I - c_{\mathrm{Cox}}$ is invertible on $\ft$ (Lemma~\ref{lem:cartan-factor}), any element of $T$ has the form $[t, n_{c_{\mathrm{Cox}}}] = t c_{\mathrm{Cox}}(t)^{-1}$, so $[K, K] = K$. Because $g \ge 2$, the map $\Phi_{G, g-1} : G^{2(g-1)} \to G$ covers $K$; it is therefore dominant onto $G(\bC)$ and its image contains a nonempty Zariski-open set $W \subset G(\bC)$.
+
+We next construct dense-generating pairs $(a_1, b_1) \in K^2$. Fix $a_1 \in T_1 \cap K^{\mathrm{cyc}}$ and $H_2 \in \ft_1^{\mathrm{reg}}$. Since $\fk$ is simple, the orbit $\Ad_K(H_2)$ spans $\fk$. On a dense open set of $k \in K$, the vector $Y := \Ad_k(H_2)$ therefore has nonzero component along every root line $\fg_\alpha$. Iterated bracketing of $Y$ with a generic $H_1 \in \ft_1$ (having distinct nonzero root values), followed by Vandermonde interpolation, isolates every $\fg_\alpha$. Thus $\ft_1$ and $\ft_2 := \Ad_k(\ft_1)$ generate $\fk$, and any choice of $b_1 \in T_2 \cap K^{\mathrm{cyc}}$ makes $(a_1, b_1)$ generate a dense subgroup of $K$. The condition that $\ft_{a_1}$ and $\ft_{b_1}$ generate $\fk$ is open on $K^{\mathrm{reg}} \times K^{\mathrm{reg}}$, being cut out by iterated brackets of the real-analytic gradients $F_i(a_1)$ and $F_j(b_1)$. Since this open set is nonempty and meets $K^{\mathrm{cyc}} \times K^{\mathrm{cyc}}$ densely, dense-generating pairs are dense in a nonempty open subset of $K^2$, and therefore Zariski-dense in $G(\bC)^2$. We may pick such a pair with $[a_1, b_1]^{-1} c_{\mathrm{tot}} \in W$, and extend it by a $(g-1)$-handle tuple in $\Phi_{G,g-1}^{-1}([a_1,b_1]^{-1} c_{\mathrm{tot}})$. The resulting representation is $G$-irreducible (so its $G(\bC)$-orbit is closed by~\cite[Corollary~3.7]{BMR05}) with exact stabilizer $Z(G)$ and orbit dimension $\dim G$. Hence $\dim \cM_{G,\cO}(\Sigma_{g,n})_{\bC,\mathrm{red}} = (2g - 2)\dim G + \sum_{j=1}^n \dim \cO_j$.
+
+For~(2), suppose every $C_j$ is regular semisimple. For any $g = g_s g_u \in \chi_G^{-1}(C_j)(\bC)$, the connected centralizer $Z_G(g_s)^\circ$ is a maximal torus. In characteristic zero we have $g_u \in Z_G(g_s)^\circ$, forcing $g_u = 1$ and $g = g_s \in \cO_j$~\cite[\S 2.11]{Ste65}. Thus $\Hom_C(\pi_1(\Sigma_{g,n}), G(\bC))$ coincides with $R_{G,\cO}(\Sigma_{g,n})$ set-theoretically. Because $G(\bC)$ is linearly reductive in characteristic zero, taking $G$-invariants is exact. Hence $p_D^{-1}(C) \cong \Hom_C(\pi_1(\Sigma_{g,n}), G)_\bC \git G(\bC)$, and passing to reduced rings commutes with $(-)^G$, giving $X_{G,C}(\Sigma_{g,n})_{\bC,\mathrm{red}} = \cM_{G,\cO}(\Sigma_{g,n})_{\bC,\mathrm{red}}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:punctured-proof}]
+We proceed in five steps.
+
+\emph{Step 1 (Central $\bZ$-isogeny lifting, quotient openness, and field construction).}
+Consider the central $\bZ$-isogeny $\pi : \widetilde{G} \times_\bZ Z \to G$, where $\widetilde{G} = \prod_{\nu=1}^m G_\nu$ and $\mu := \ker(\pi)$. Since the images of $C_1,\dots,C_n$ multiply to $1$ in $(G/G_{\mathrm{der}})(\bC)$, the compact space $\cM_{K_G, C^{\mathrm{ss}}}(\Sigma_{g,n})$ is nonempty~\cite[Theorem~3]{HL04}. Given any $\rho \in \Hom_{\cO^{\mathrm{ss}}}(\pi_1(\Sigma_{g,n}), G(\bC))$, lift it along $\pi(\bC)$ and absorb $(z_{\mathrm{ss}}^{-1}, z_{\mathrm{tor}}^{-1}) \in \mu(\bC)$ into $(\tilde{c}_n, z_n)$ so that $\prod_{j=1}^n z_j = 1$ in $Z(\bC)$ and $\prod_{i=1}^g [\tilde{a}_i, \tilde{b}_i]\prod_{j=1}^n \tilde{c}_j = 1$ in $\widetilde{G}(\bC)$. Both $\cM_{G,\cO^{\mathrm{ss}}}(\Sigma_{g,n})_{\bC,\mathrm{red}}$ and $\cM_{K_G, C^{\mathrm{ss}}}(\Sigma_{g,n})$ are therefore covered by finitely many admissible lift families indexed by $\alpha = ((\widetilde{\cO}_j, z_j))_{j=1}^n$ (or $\alpha = ((\widetilde{C}_j, z_j))_{j=1}^n$) satisfying $\pi(\widetilde{C}_j \times \{z_j\}) = C_j^{\mathrm{ss}}$ and $\prod_{j=1}^n z_j = 1$:
+\[
+\cF_\bC(\alpha) := \prod_{\nu=1}^m \cM_{G_\nu, \widetilde{\cO}^{(\nu)}}(\Sigma_{g,n})_{\bC,\mathrm{red}} \times Z(\bC)^{2g},
+\qquad
+\cF_K(\alpha) := \prod_{\nu=1}^m \cM_{K_\nu, \widetilde{C}^{(\nu)}}(\Sigma_{g,n}) \times Z(\bR_{\mathrm{cpt}})^{2g}.
+\]
+Each factor is irreducible by Proposition~\ref{prop:punctured-irred}(1) and connected by~\cite[Theorem~3]{HL04}. In Case~B ($g = 2$), the balanced toral-product assumption does not depend on $\alpha$, since any two lifts differ by central elements of $\widetilde{G}$. On the compact side, the finite group $H := \Hom(\pi_1(\Sigma_{g,n}), \mu(\bC))$ acts on $\cU_K := \bigsqcup_\alpha \cF_K(\alpha)$, inducing a continuous bijection $\cU_K/H \xrightarrow{\sim} \cM_{K_G, C^{\mathrm{ss}}}(\Sigma_{g,n})$ between compact Hausdorff spaces, hence a homeomorphism. Because quotients by finite groups are open, every map $\cF_K(\alpha) \to \cM_{K_G, C^{\mathrm{ss}}}(\Sigma_{g,n})$ is open onto a connected component.
+
+Begin with the field $K_0 E$, where $E = F(\zeta_{4 d_G^2}) \supset E_1$. Pick a compact toral representative $t_j \in T_G(\bC) \cap K_G$ of $C_j \in (G \git_{\ad} G)(\cO_{K_0})$. The characteristic polynomials of $\Ad : G \to \GL(\fg)$ and its dual have coefficients in $\bZ[G]^G$, so every root value $\alpha(t_j)^{\pm 1}$ is an algebraic integer and thus a unit. Likewise, the quotient $G \to G/G_{\mathrm{der}}$ forces every abelianization character at $t_j$ to be a unit. Because $\Phi$ and pullbacks of $X^*(G/G_{\mathrm{der}})$ have finite index in $X^*(T_G)$, every toral coordinate of $t_j$ is an algebraic unit on $S^1$. When each $C_j$ is quasi-unipotent of order dividing $N$, injectivity of $\mu \hookrightarrow Z(\widetilde{G})$ (as $\mu \cap (\{1\} \times Z) = \{1\}$) forces $\exp(\mu) \mid d_G$, so every lifted $(\tilde{c}_j, z_j)$ has order dividing $N d_G$. Taking $M := 2 N d_G^3$ places all $\tilde{c}_j$, $z_j$, and Coxeter seeds $t_0$ in $\cO_L$ for $L = K_0 E_1(\zeta_{2M})$. For general compact-realizable $C_j$, applying Smith normal form over $\bZ$ to $\widetilde{T} \times Z \to T_G$ and to $I - c_{\mathrm{Cox}}$ (Lemma~\ref{lem:cartan-factor}) lifts all finitely many admissible tuples $(\tilde{c}_j, z_j)$ and seeds $t_0$ to algebraic units on $S^1$ over a single finite extension $L \supset K_0 E$. By Proposition~\ref{prop:sl2-density}(3), $\Gamma_{L,\nu} := K_\nu \cap G_\nu(\cO_L)$ is dense in $K_\nu$, while $U_1(E_1/F_1)^s \subset Z(\cO_L) \cap Z(\bR_{\mathrm{cpt}})$ is dense in $Z(\bR_{\mathrm{cpt}})$ and Zariski-dense in $Z(\bC)$.
+
+This reduces the proof to a single simply connected simple factor $G/\bZ$ with toral representatives $c_1,\dots,c_n \in T \cap \Gamma_L$ and a Coxeter seed $(t_0, n_0) \in \Gamma_L^2$ obeying $[t_0, n_0] = c_{\mathrm{tot}} := (c_1\cdots c_n)^{-1}$. Set $\widetilde{S}_C := \overline{\Hom_C(\pi_1(\Sigma_{g,n}), \Gamma_L)}$ upstairs and write $S_C \subset \cM_{K,C}(\Sigma_{g,n})$ for its image downstairs.
+
+\emph{Step 2 (Unified raw open central-relation block without ergodicity).}
+Cut $\Sigma_{g,n}$ along a separating interior circle $\sigma_0$ into a closed-type block $\Sigma_{\mathrm{blk}}$ of genus $g_{\mathrm{blk}} \ge 2$ with central relation value $c_{\mathrm{blk}} \in Z(K)$ and an exterior piece $\Sigma_{\mathrm{ext}}$:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Case A ($g \ge 3$, arbitrary $c_1,\dots,c_n$):} Fix Handle~$1$ at $(a'_1, b'_1) := (t_0 n_0, n_0) \in \Gamma_L^2$ (so $[a'_1, b'_1] = c_{\mathrm{tot}}$) and the boundary loops at $(c_1,\dots,c_n)$. Let $\Sigma_{\mathrm{blk}}$ consist of Handles $2,\dots,g$ ($g_{\mathrm{blk}} = g - 1 \ge 2$, $c_{\mathrm{blk}} = 1$), with exterior letters $\cE = \{a_1, b_1^{-1}, c_1,\dots,c_n\}$.
+\item \emph{Case B ($g = 2$, simultaneous toral $c_1,\dots,c_n$ with $c_{\mathrm{tot}} \in Z(K)$):} Fix the boundary loops at $(c_1,\dots,c_n)$, and take $\Sigma_{\mathrm{blk}}$ to be Handles $1, 2$ ($g_{\mathrm{blk}} = 2$, $c_{\mathrm{blk}} = c_{\mathrm{tot}} \in Z(K)$), with $\cE = \{c_1,\dots,c_n\}$.
+\end{itemize}
+In both cases, Theorem~\ref{thm:open-ball} produces a nonempty open set $U_{\mathrm{blk}} \subset \cM_{K, c_{\mathrm{blk}}}(\Sigma_{\mathrm{blk}})^{\mathrm{good}}$ contained in the integral closure on $\Sigma_{\mathrm{blk}}$. Because $c_{\mathrm{blk}}$ is central in $K$, conjugating the block tuple by any $h \in \Gamma_L$ fixes $c_{\mathrm{blk}}$ and leaves $\rho_{\mathrm{ext}}$ unchanged. By density $\overline{\Gamma_L} = K$ (Proposition~\ref{prop:sl2-density}(3)), the full $K$-saturated preimage
+\begin{equation}\label{eq:raw-block}
+\widetilde{U}_{\mathrm{blk}} \times \{\rho_{\mathrm{ext}}\} \subset \Hom_{c_{\mathrm{blk}}}(\pi_1(\Sigma_{\mathrm{blk}}), K)^{\mathrm{good}} \times \{\rho_{\mathrm{ext}}\}
+\end{equation}
+lies inside $\widetilde{S}_C$, without invoking ergodicity.
+
+\emph{Step 3 (Free handle pair $(A, B)$ inside $\widetilde{U}_{\mathrm{blk}}$ via maximal reality).}
+Choose a handle $i_0$ in $\Sigma_{\mathrm{blk}}$ ($i_0 = 2$ in Case~A; $i_0 = 1$ in Case~B), and set $A := a_{i_0}$ and $B := b_{i_0}^{-1}$. Since $g_{\mathrm{blk}} \ge 2$ and $[K, K] = K$, the projection $\pr_{A,B} : \Phi_{G, g_{\mathrm{blk}}}^{-1}(c_{\mathrm{blk}}) \to G(\bC)^2$ hits all of $K^2$ and is therefore dominant. By irreducibility~\cite[Corollary~4.1.4]{AA16} and characteristic-zero generic smoothness, $d\pr_{A,B}$ is surjective on a nonempty Zariski-open subset, which meets $\widetilde{U}_{\mathrm{blk}}$ by Lemma~\ref{lem:upstairs-zariski}. The submersion locus $\widetilde{U}'_{\mathrm{blk}} \subset \widetilde{U}_{\mathrm{blk}}$ of $\pr_{A,B}|_{\widetilde{U}_{\mathrm{blk}}}$ is nonempty, open, and $K$-conjugation saturated, and $\pr_{A,B}(\widetilde{U}'_{\mathrm{blk}})$ contains a nonempty open ball in $K^2$.
+
+Put $C_x := \rho_{\mathrm{ext}}(x)$ for $x \in \cE$, and choose $\rho_0 \in \widetilde{U}'_{\mathrm{blk}} \times \{\rho_{\mathrm{ext}}\}$ with $(A_0, B_0) = (\rho_0(A), \rho_0(B))$ such that:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item $\pr_{A,B}|_{\widetilde{U}'_{\mathrm{blk}}}$ is a submersion at $\rho_0$, and $A_0, B_0 \in K^{\mathrm{cyc}}$ (with Cartan subalgebras $\ft_A, \ft_B$);
+\item for every $x \in \cE$, we have $B_0 C_x \in K^{\mathrm{reg}} \cap U_{\mathrm{trans}}(T_A)$ and $C_x A_0 \in K^{\mathrm{reg}} \cap U_{\mathrm{trans}}(T_B)$; this condition defines a nonempty dense open subset of $K^{\mathrm{reg}} \times K^{\mathrm{reg}}$, because the witnessing translates $t_q(A) = \exp(\sum_{i=1}^{2r} c_{q,i} F_i(A)) \in T_A$ vary real-analytically in $A$;
+\item for every $x \in \cE$, the linear map $\Lambda_{A_0, B_0, C_x} : \ft_A \times \ft_B \to \fk$ of Lemma~\ref{lem:mixed-torus} is injective.
+\end{enumerate}
+Then $Z_K(\rho_0) \subset Z_K(\rho_0|_{\Sigma_{\mathrm{blk}}}) = Z(K)$, so $[\rho_0]$ lies in $\cM_{K,C}(\Sigma_{g,n})^{\mathrm{good}}$.
+
+\emph{Step 4 (Killing block and exterior cocycles via ribbon-rose curves).}
+Write $L_{\mathrm{blk}} \subset H^1_{\mathrm{par}}(\Sigma_{g,n}, \Ad\rho_0)$ for the tangent image of $\widetilde{U}'_{\mathrm{blk}} \times \{\rho_{\mathrm{ext}}\}$. Applying the one-handle Dehn twists~\eqref{eq:dehn-twist} to $B x$ and $A x$ yields the embedded non-separating simple closed curves
+\begin{equation}\label{eq:punctured-curves}
+\gamma_{x,k}^{(1)} := A^k B x, \qquad \gamma_{x,\ell}^{(2)} := A B^\ell x \qquad (x \in \cE,\; k,\ell \in \bZ).
+\end{equation}
+Because $\pr_{A,B}$ is submersive onto $K^2$, varying $B$ makes $\ev_{\gamma_{x,k}^{(1)}}$ submersive at $\rho_0$, and varying $A$ makes $\ev_{\gamma_{x,\ell}^{(2)}}$ submersive at $\rho_0$, whenever the corresponding holonomy is regular.
+
+Let $[u] \in H^1_{\mathrm{par}}(\Sigma_{g,n}, \Ad\rho_0)$ be $\omega$-orthogonal to $L_{\mathrm{blk}}$ and to every $\delta_{\gamma, X}$ for $\gamma$ in~\eqref{eq:punctured-curves} with $\rho_0(\gamma) \in K^{\mathrm{reg}}$.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Vanishing on $\sigma_0$ and $\Sigma_{\mathrm{blk}}$:} Since $\widetilde{U}'_{\mathrm{blk}}$ is $K$-conjugation saturated, $L_{\mathrm{blk}}$ contains $\delta_{\sigma_0, X}$ for every $X \in \fk = \fz_\fk(c_{\mathrm{blk}})$. By annulus duality~\eqref{eq:annulus-duality}, we get $u(\sigma_0) = 0$. The restriction $u|_{\Sigma_{\mathrm{blk}}}$ therefore descends to a class in $H^1(\widehat{\Sigma}_{\mathrm{blk}}, \Ad\rho_0)$ on the capped closed surface $\widehat{\Sigma}_{\mathrm{blk}}$. Since $\rho_0|_{\Sigma_{\mathrm{blk}}}$ is good, $L_{\mathrm{blk}}$ maps surjectively onto $H^1(\widehat{\Sigma}_{\mathrm{blk}}, \Ad\rho_0)$ and pairs with $u$ under the nondegenerate capped Poincar\'e pairing; any collar primitive ambiguity shifts only by a class $\delta_{\sigma_0, X}$, which $u$ already annihilates. Hence $u|_{\Sigma_{\mathrm{blk}}}$ is a coboundary. Subtracting a global coboundary sets $u(\alpha) = 0$ for every $\alpha \in \pi_1(\Sigma_{\mathrm{blk}})$, and therefore $u(A) = u(B) = 0$.
+\item \emph{Vanishing on every $x \in \cE$:} Fix $x \in \cE$ and set $C := C_x$. From $u(A) = u(B) = 0$, we have $u(A^k B x) = \Ad_{A_0^k B_0}(u(x))$ and $u(A B^\ell x) = \Ad_{A_0 B_0^\ell}(u(x))$. Testing $\gamma_{x,k}^{(1)}$ gives $\Ad_{B_0}(u(x)) \perp \fz_\fk(B_0 C A_0^k)$. Density of $\langle A_0 \rangle$ in $T_A$ and the property $B_0 C \in U_{\mathrm{trans}}(T_A)$ produce $Z_A \in \ft_A$ satisfying
+\begin{equation}\label{eq:ux-A}
+u(x) = \big(\Ad_{B_0^{-1}} - \Ad_C\big)(Z_A).
+\end{equation}
+Similarly, testing $\gamma_{x,\ell}^{(2)}$ gives $u(x) \perp \fz_\fk(C A_0 B_0^\ell)$. Density of $\langle B_0 \rangle$ in $T_B$ and $C A_0 \in U_{\mathrm{trans}}(T_B)$ produce $Z_B \in \ft_B$ satisfying
+\begin{equation}\label{eq:ux-B}
+u(x) = \big(1 - \Ad_{C A_0}\big)(Z_B).
+\end{equation}
+Comparing~\eqref{eq:ux-A} and~\eqref{eq:ux-B} yields $\Lambda_{A_0, B_0, C}(Z_A, Z_B) = 0$. Lemma~\ref{lem:mixed-torus} forces $Z_A = Z_B = 0$, so $u(x) = 0$.
+\end{enumerate}
+Thus $[u] = 0$. Restricting to the connected component of $\rho_0|_{\Sigma_{\mathrm{blk}}}$ in $\widetilde{U}'_{\mathrm{blk}}$ and applying Proposition~\ref{prop:cyclic-transfer} to finitely many curves from~\eqref{eq:punctured-curves} places a nonempty Euclidean open ball $U$ inside $S_C$.
+
+\emph{Step 5 (Upstairs Zariski density, descent, and regular semisimple fibers).}
+Saturating $U$ under $K$-conjugation yields a nonempty open set $\widetilde{U} \subset \Hom_C(\pi_1(\Sigma_{g,n}), K)^{\mathrm{good}}$ whose real dimension agrees with $\dim_\bC R_{G,\cO^{\mathrm{ss}}}(\Sigma_{g,n})$:
+\[
+\dim_\bR \widetilde{U} = (2g - 1)\dim K + \sum_{j=1}^n \dim C_j = \dim_\bC R_{G,\cO^{\mathrm{ss}}}(\Sigma_{g,n}).
+\]
+At any $\rho \in \widetilde{U}$, we have $T_{c_j}\cO_j^{\mathrm{ss}} = T_{c_j} C_j \otimes_\bR \bC$, and the real relation differential is surjective because its cokernel is $\fz_\fk(\rho) = 0$. Its complexification is therefore also surjective, so $\rho$ is a smooth point of $R_{G,\cO^{\mathrm{ss}}}(\Sigma_{g,n})$. By Proposition~\ref{prop:punctured-irred}(1), $R_{G,\cO^{\mathrm{ss}}}(\Sigma_{g,n})$ is irreducible. Complexifying tangent spaces shows that $\widetilde{U}$ is Zariski-dense in $R_{G,\cO^{\mathrm{ss}}}(\Sigma_{g,n})$. Since Zariski-closed sets are Euclidean-closed, $\Hom_C(\pi_1(\Sigma_{g,n}), \Gamma_L)$ is itself Zariski-dense in $R_{G,\cO^{\mathrm{ss}}}(\Sigma_{g,n})$. Pushing forward along $\pi$ across every admissible lift family $\alpha$ and invoking openness of $\cF_K(\alpha) \to \cM_{K_G, C^{\mathrm{ss}}}(\Sigma_{g,n})$ from Step~1 establishes~(1). Finally, suppose every $C_j$ is regular semisimple in general reductive $G$. Because $Z_G(g_s)^\circ$ is a maximal torus, any commuting unipotent factor must satisfy $g_u = 1$. Exactness of taking $G$-invariants in characteristic zero then gives $X_{G,C}(\Sigma_{g,n})_{\bC,\mathrm{red}} = \cM_{G,\cO^{\mathrm{ss}}}(\Sigma_{g,n})_{\bC,\mathrm{red}}$, establishing~(2).
+\end{proof}
+
+\FloatBarrier
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem{AA16}
+A.~Aizenbud and N.~Avni,
+\emph{Representation growth and rational singularities of the moduli space of local systems},
+Invent.\ Math.\ \textbf{204} (2016), 245--316.
+
+\bibitem{AMM98}
+A.~Alekseev, A.~Malkin, and E.~Meinrenken,
+\emph{Lie group valued moment maps},
+J.\ Differential Geom.\ \textbf{48} (1998), 445--495.
+
+\bibitem{BMR05}
+M.~Bate, B.~Martin, and G.~R\"ohrle,
+\emph{A geometric approach to complete reducibility},
+Invent.\ Math.\ \textbf{161} (2005), 177--218.
+
+\bibitem{BFM02}
+A.~Borel, R.~Friedman, and J.~W. Morgan,
+\emph{Almost commuting elements in compact Lie groups},
+Mem.\ Amer.\ Math.\ Soc.\ \textbf{157} (2002), no.~747.
+
+\bibitem{CL25}
+S.~Coccia and D.~Litt,
+\emph{Density of integral points in the Betti moduli of quasi-projective varieties},
+arXiv:2507.00167v1 (2025).
+
+\bibitem{Con14}
+B.~Conrad,
+\emph{Reductive group schemes},
+in \emph{Autour des sch\'emas en groupes}, Vol.~I, Panor.\ Synth\`eses \textbf{42/43}, Soc.\ Math.\ France, Paris, 2014, pp.~93--444.
+
+\bibitem{Cot23}
+S.~Cotner,
+\emph{Morphisms of character varieties},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2024}, no.~16, 11540--11548 (together with the author's erratum to Lemma~4.3).
+
+\bibitem{dJE24}
+A.~J. de~Jong and H.~Esnault,
+\emph{Integrality of the Betti moduli space},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{377} (2024), no.~1, 431--448.
+
+\bibitem{EG18}
+H.~Esnault and M.~Groechenig,
+\emph{Cohomologically rigid local systems and integrality},
+Selecta Math.\ (N.S.) \textbf{24} (2018), 4279--4292.
+
+\bibitem{FvdK08}
+V.~Franjou and W.~van~der~Kallen,
+\emph{Power reductivity over an arbitrary base},
+Doc.\ Math.\ (2010), Extra Vol.: Andrei A.~Suslin's Sixtieth Birthday, 171--195.
+
+\bibitem{Gol86}
+W.~M. Goldman,
+\emph{Invariant functions on Lie groups and Hamiltonian flows of surface group representations},
+Invent.\ Math.\ \textbf{85} (1986), 263--302.
+
+\bibitem{HL03}
+N.-K. Ho and C.-C.~M. Liu,
+\emph{Connected components of the space of surface group representations},
+Int.\ Math.\ Res.\ Not.\ \textbf{2003}, no.~44, 2359--2372.
+
+\bibitem{HL04}
+N.-K. Ho and C.-C.~M. Liu,
+\emph{Connected components of spaces of surface group representations II},
+Int.\ Math.\ Res.\ Not.\ \textbf{2005}, no.~16, 959--979.
+
+\bibitem{KP22}
+C.~Klevdal and S.~Patrikis,
+\emph{$G$-cohomologically rigid local systems are integral},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{375} (2022), 4153--4175.
+
+\bibitem{LS05}
+M.~W. Liebeck and A.~Shalev,
+\emph{Character degrees and random walks in finite groups of Lie type},
+Proc.\ London Math.\ Soc.\ (3) \textbf{90} (2005), 61--86.
+
+\bibitem{Lit24}
+D.~Litt,
+\emph{Motives, mapping class groups, and monodromy},
+arXiv:2409.02234v1 (2024).
+
+\bibitem{MW98}
+E.~Meinrenken and C.~Woodward,
+\emph{Hamiltonian loop group actions and Verlinde factorization},
+J.\ Differential Geom.\ \textbf{50} (1998), 417--469.
+
+\bibitem{Ope26}
+OpenAI,
+\emph{Integral points on character varieties of curves},
+September 25, 2026, \url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Integral-points-on-character-varieties-of-curves-September-25-2026/paper.pdf}
+
+\bibitem{PX00}
+D.~Pickrell and E.~Z. Xia,
+\emph{Ergodicity of mapping class group actions on representation varieties, I. Closed surfaces},
+Comment.\ Math.\ Helv.\ \textbf{77} (2002), 339--362.
+
+\bibitem{PX02}
+D.~Pickrell and E.~Z. Xia,
+\emph{Ergodicity of mapping class group actions on representation varieties, II. Surfaces with boundary},
+Transform.\ Groups \textbf{8} (2003), 397--402.
+
+\bibitem{Sim92}
+C.~T. Simpson,
+\emph{Higgs bundles and local systems},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{75} (1992), 5--95.
+
+\bibitem{SL91}
+R.~Sjamaar and E.~Lerman,
+\emph{Stratified symplectic spaces and reduction},
+Ann.\ of Math.\ (2) \textbf{134} (1991), 375--422.
+
+\bibitem{Ste65}
+R.~Steinberg,
+\emph{Regular elements of semi-simple algebraic groups},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{25} (1965), 49--80.
+
+\end{thebibliography}
+
+\end{document}

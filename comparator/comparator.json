@@ -1,0 +1,40 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "RedChar",
+  "definition_names": [],
+  "theorem_names": [
+    "RedChar.sec3_3_simpleRefl_coroot",
+    "RedChar.lem_3_3_coxeter_matrix",
+    "RedChar.lem_3_3_cartan_factor",
+    "RedChar.lem_3_3_det",
+    "RedChar.lem_3_3_inverse",
+    "RedChar.eq_10_index",
+    "RedChar.prop_3_4_1_seed",
+    "RedChar.prop_3_4_2_commutator",
+    "RedChar.prop_3_4_2_typeA",
+    "RedChar.prop_3_4_3_no_fixed",
+    "RedChar.sec3_3_coreflection",
+    "RedChar.sec3_3_coxeter_action",
+    "RedChar.lem_3_3_root_system_det",
+    "RedChar.prop_3_4_3_root_system",
+    "RedChar.prop_7_2_det_exceptional",
+    "RedChar.prop_7_2_det_classical",
+    "RedChar.prop_3_2_3_rotation",
+    "RedChar.prop_3_2_3_sigma",
+    "RedChar.prop_3_2_3_integral",
+    "RedChar.prop_3_2_3_cos_sin",
+    "RedChar.prop_3_2_1_dense",
+    "RedChar.prop_3_2_1_zariski",
+    "RedChar.sec3_2_E1_degree",
+    "RedChar.thm_1_1_degree_bound",
+    "RedChar.prop_7_2_bounds",
+    "RedChar.prop_7_2_values",
+    "RedChar.lem_6_3_injective"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
