@@ -1,7 +1,8 @@
 # Coccia–Litt's (2025) Conjecture Is True for Closed Curves Across All Nine Symmetry Families
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1.08` (December 16, 2026)
+**Release:** `v1.08` (December 16, 2026)  
+**Zenodo Concept DOI:** [10.5281/zenodo.25313968](https://doi.org/10.5281/zenodo.25313968)
 
 This repository contains the frozen manuscript (`v1.08`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Coccia–Litt's (2025) Conjecture Is True for Closed Curves Across All Nine Symmetry Families*.
 
