@@ -1,11 +1,11 @@
 # Coccia–Litt's (2025) Conjecture Is True for Closed Curves Across All Nine Symmetry Families
 
-**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1.08` (December 16, 2026)  
-**Zenodo Concept DOI:** [10.5281/zenodo.25313968](https://doi.org/10.5281/zenodo.25313968)  
-**Hexagon:** [hexagon:2612.03229](https://hexagonmath.org/2612.03229)
-
-This repository contains the frozen manuscript (`v1.08`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Coccia–Litt's (2025) Conjecture Is True for Closed Curves Across All Nine Symmetry Families*.
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** v2  
+**Permanent record:** https://mathpreprints.org/FOGIQ.AOHSQ  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25563858  
+**Zenodo (all versions):** https://doi.org/10.5281/zenodo.25313968  
+**Hexagon:** https://hexagonmath.org/2612.03229  
 
 ## Summary
 
@@ -13,21 +13,14 @@ We prove Coccia and Litt's potential integral density conjecture for every smoot
 
 ## Repository Contents
 
-| Path | Description |
-| --- | --- |
-| `paper/reductive_character_integral_density_v1.08.pdf` | Frozen `v1.08` manuscript PDF (30 pages) |
-| `paper/reductive_character_integral_density.tex` | Public LaTeX source for `v1.08` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`RedChar`, `25` unconditional `PROVED` + `2` conditional `PROVED GIVEN` = `27` mapped declarations, `0` custom axioms) |
-| `comparator/` | Sandboxed `lake comparator` challenge file and configuration (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
+- `paper/reductive_character_integral_density_v2.pdf` — Frozen `v2` manuscript PDF (30 pages).
+- `paper/reductive_character_integral_density_v2.tex` — Standalone public LaTeX source for `v2`.
+- `lean/`, `comparator/` — Pure-Mathlib Lean 4 companion and `lake comparator` challenge harness (pinned at tag [`v1.08`](https://github.com/david44hello/paper_reductive-character-integral-density/tree/v1.08/lean), Apache License 2.0).
+- Earlier release: tag [`v1.08`](https://github.com/david44hello/paper_reductive-character-integral-density/tree/v1.08).
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **Elementary proof steps (`lean/` & `comparator/` — `25` unconditional `PROVED` + `2` conditional `PROVED GIVEN`, `0` custom axioms):** Covers Lemma 3.3, the lattice index in eq. (10), the Cartan determinants, the seed denominator, torsion and fixed-vector calculations in Proposition 3.4, the matrix identities and density of powers given a point of infinite order in Proposition 3.2, the octic degree, and the totient bounds; checked with `lake comparator` using `nanoda 0.4.32`.
-- **Conditional steps & scope boundary:** Theorems 1.1–1.3 themselves remain outside the formalization. The commutator calculation assumes the lift's action on the torus (proved explicitly for complex special linear groups; membership in the arithmetic subgroup lies outside the formalization), and the injectivity step of Lemma 6.3 assumes the fixed-space conditions at the exhibited pair.
-- **Equation-number note for `v1.08`:** Equation `(71)` in [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) corresponds to equation `(43)` in frozen `v1.08`; all other cited numbers (Theorems 1.1–1.3, Proposition 3.2, Lemma 3.3, eq. (10), Proposition 3.4, Lemma 6.3, and Proposition 7.2) are identical.
-
-See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`lean/AUDIT.md`](lean/AUDIT.md) for verification instructions and theorem-by-theorem mappings.
+Lean 4 source: https://github.com/david44hello/paper_reductive-character-integral-density/tree/v1.08/lean (checked with `lake comparator` using `nanoda` 0.4.32). 25 of 27 checked statements are proved unconditionally (the arithmetic degree and totient bounds in Theorem 1.1 and Proposition 7.2, the octic field-degree computation of Sections 1.1 and 3.2 and Proposition 7.2, the lattice index in display 10, Euclidean and Zariski density of powers of an infinite-order element in Proposition 3.2 part 1, the matrix identities of Proposition 3.2 part 3, the Cartan, Coxeter-matrix, determinant, inverse, and crystallographic root-system identities of Lemma 3.3, the seed-denominator, type-A matrix-commutator, and fixed-vector steps of Proposition 3.4, and the classical and exceptional Cartan determinants in Proposition 7.2), and 2 (the general-group commutator identity of Proposition 3.4 part 2 and the injectivity step of Lemma 6.3) are proved from the Tits-lift conjugation action of Section 3.1 cited from Conrad, 2014 for the first and, for the second, the unformalized fixed-space properties at the exhibited pair established in Lemma 4.3 and Section 6.3, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems 1.1–1.3, 3.5, 4.1, 5.1, and 6.4, Lemmas 2.1, 3.1, 4.3, 5.2, and 6.3 on a Zariski-open locus, Propositions 3.2, 4.4, and 6.1, Corollary 7.1, Remark 4.2, the unit-rank and field-degree formulas, and the character-variety, Chevalley-group, compact-Lie-group, and Goldman-flow arguments are not formalized as stated.
 
 ## How to Verify
 

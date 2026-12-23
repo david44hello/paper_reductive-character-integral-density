@@ -87,20 +87,29 @@
 \subjclass[2020]{Primary 14D20, 20G30; Secondary 14G05, 22E46, 53D30}
 \keywords{Character varieties, Betti moduli spaces, integral points, Chevalley group schemes, Goldman twist flows, Coxeter elements, Zariski density}
 
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 16, 2026. This version: December 16, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.25313969}{December 16, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/FOGIQ.AOHSQ}{mathpreprints.org/FOGIQ.AOHSQ}
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We prove Coccia and Litt's potential integral density conjecture for every smooth projective curve $X$ of genus $g \ge 1$ and every connected reductive Chevalley group scheme $G/\bZ$, across all nine Killing--Cartan types and all components. Representations $\pi_1(X) \to G(\cO_L)$ over one explicit genus-independent number field $L$, whose degree is bounded solely in terms of the root system of $G$ (a fixed octic field for every simply connected group), are Zariski-dense in every complex component and dense in a nonempty open subset of every compact component. The same method covers punctured curves of genus $g \ge 3$ and balanced genus $2$ with quasi-unipotent or compact-realizable semisimple boundary data (yielding the full reduced fiber when all boundary classes are regular semisimple). A separate algebraic descent settles all complex abelian varieties, and an explicit $\SU(3)$ example refutes an auxiliary lemma of Pickrell and Xia. Elementary steps of the proofs are verified in Lean.\footnotemark
+We prove Coccia and Litt's potential integral density conjecture for every smooth projective curve $X$ of genus $g \ge 1$ and every connected reductive Chevalley group scheme $G/\bZ$, across all nine Killing--Cartan types and all components. Representations $\pi_1(X) \to G(\cO_L)$ over one explicit genus-independent number field $L$, whose degree is bounded solely in terms of the root system of $G$ (a fixed octic field for every simply connected group), are Zariski-dense in every complex component and dense in a nonempty open subset of every compact component. The same method covers punctured curves of genus $g \ge 3$ and balanced genus $2$ with quasi-unipotent or compact-realizable semisimple boundary data (yielding the full reduced fiber when all boundary classes are regular semisimple). A separate algebraic descent settles all complex abelian varieties, and an explicit $\SU(3)$ example refutes an auxiliary lemma of Pickrell and Xia.\footnotemark[2]
 \end{abstract}
-\footnotetext{Parts of the proofs are formalized in Lean~4; Theorems~1.1--1.3 themselves remain outside the formalization. The formalization was checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. It covers Lemma~3.3, the lattice index in~(10), the Cartan determinants, the seed denominator, torsion and fixed-vector calculations in Proposition~3.4, the matrix identities and density of powers given a point of infinite order in Proposition~3.2, the octic degree, and the totient bounds. The commutator calculation assumes the lift's action on the torus, which is proved explicitly for complex special linear groups; membership in the arithmetic subgroup lies outside the formalization. The injectivity step of Lemma~6.3 assumes the fixed-space conditions at the exhibited pair. Lean source: \url{https://github.com/david44hello/paper_reductive-character-integral-density/tree/v1.08/lean}}
+{\renewcommand{\footnotesize}{\fontsize{5.9}{6.7}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_reductive-character-integral-density/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-17, 03:25 UTC} --- v1.08: \href{https://doi.org/10.5281/zenodo.25313969}{doi:10.5281/zenodo.25313969} (latest \href{https://doi.org/10.5281/zenodo.25313968}{25313968}) $\cdot$ \href{https://github.com/david44hello/paper_reductive-character-integral-density/tree/v1.08}{GitHub v1.08} $\cdot$ \href{https://hexagonmath.org/2612.03229}{Hexagon 2612.03229}
+\item \textbf{2026-12-23, 11:45 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25563858}{doi:10.5281/zenodo.25563858} $\cdot$ \href{https://github.com/david44hello/paper_reductive-character-integral-density/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_reductive-character-integral-density/tree/v1.08/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 25 of 27 checked statements are proved unconditionally (the arithmetic degree and totient bounds in~Theorem~1.1 and~Proposition~7.2, the octic field-degree computation of~Sections~1.1 and~3.2 and~Proposition~7.2, the lattice index in display~10, Euclidean and Zariski density of powers of an infinite-order element in~Proposition~3.2 part~1, the matrix identities of~Proposition~3.2 part~3, the Cartan, Coxeter-matrix, determinant, inverse, and crystallographic root-system identities of~Lemma~3.3, the seed-denominator, type-A matrix-commutator, and fixed-vector steps of~Proposition~3.4, and the classical and exceptional Cartan determinants in~Proposition~7.2), and 2 (the general-group commutator identity of~Proposition~3.4 part~2 and the injectivity step of~Lemma~6.3) are proved from the Tits-lift conjugation action of~Section~3.1 cited from~\cite{Con14} for the first and, for the second, the unformalized fixed-space properties at the exhibited pair established in~Lemma~4.3 and~Section~6.3, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems~1.1--1.3, 3.5, 4.1, 5.1, and~6.4, Lemmas~2.1, 3.1, 4.3, 5.2, and~6.3 on a Zariski-open locus, Propositions~3.2, 4.4, and~6.1, Corollary~7.1, Remark~4.2, the unit-rank and field-degree formulas, and the character-variety, Chevalley-group, compact-Lie-group, and Goldman-flow arguments are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
 
@@ -1342,7 +1351,7 @@ At any $\rho \in \widetilde{U}$, we have $T_{c_j}\cO_j^{\mathrm{ss}} = T_{c_j} C
 
 \FloatBarrier
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
 
